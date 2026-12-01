@@ -9,8 +9,8 @@ import { LanguageSelectEffects } from '../../components/LanguageSelectEffects';
 import { absoluteUrl, breadcrumbSchema, company, organizationSchema, pageMetadata, supportPhone } from '../../seo';
 
 const path = '/about';
-const title = 'About Samaan Bol — voice billing for kirana and small shops';
-const description = 'Samaan Bol is a voice billing, stock and customer dues app for kirana and other small shops in India, made in Bengaluru. What it does and how to reach us.';
+const title = 'About Samaan Bol — voice billing for small shops';
+const description = 'Samaan Bol is a voice billing, stock and customer dues app for small shops in India, made in Bengaluru. What it does and how to reach us.';
 
 export const metadata: Metadata = pageMetadata({ title, description, path, languages: pathLanguageAlternates(path) });
 
@@ -27,12 +27,12 @@ export default function AboutPage() {
           <nav aria-label="Breadcrumb" className="gd-crumbs"><Link href="/">Samaan Bol</Link><i>/</i><span>About</span></nav>
           <p className="section-label">About</p>
           <h1>About Samaan Bol</h1>
-          <p className="gd-lead">Samaan Bol is a billing app for kirana stores and other small shops in India. The shopkeeper says what the customer took, checks the bill, and chooses cash, UPI or udhaar. Stock updates with the completed sale. The name means “say the goods” in Hindi.</p>
+          <p className="gd-lead">Samaan Bol is a billing app for small shops in India. The shopkeeper says what the customer took, checks the bill, and chooses cash, UPI or udhaar. Stock updates with the completed sale. The name means “say the goods” in Hindi.</p>
         </header>
         <section className="gd-row">
           <h2>Who it is for</h2>
           <div className="gd-body">
-            <p>Samaan Bol was built for the kirana counter, where one person serves, weighs, bills and takes payment at the same time. It also suits general and provision stores, stationery shops and other small retailers that sell from a product list at a counter.</p>
+            <p>Samaan Bol is for the small shop where one person serves, bills and takes payment at the same time. It began at the kirana counter and now has eight shop types: general, food, fashion, electronics, stationery, medical, hardware and services.</p>
             <p>It runs on iPhone and Android, and the same shop opens in a browser on a laptop. An owner, managers and helpers can work in one shop with access suited to their role.</p>
           </div>
         </section>

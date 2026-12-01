@@ -1,6 +1,6 @@
 # Pricing — Samaan Bol
 
-Samaan Bol is a billing, stock and customer dues app for kirana stores and other small shops in India. Prices are in Indian rupees and are per shop. Last updated: 1 December 2026. The pricing page at https://samaanbol.space/pricing is the authoritative version.
+Samaan Bol is a billing, stock and customer dues app for small shops in India. Prices are in Indian rupees and are per shop. Last updated: 1 December 2026. The pricing page at https://samaanbol.space/pricing is the authoritative version.
 
 ## Free
 

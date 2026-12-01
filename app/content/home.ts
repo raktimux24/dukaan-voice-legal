@@ -567,7 +567,7 @@ ${proofSectionHtml}
           <div class="logo-mark"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><defs><mask id="stencil-footer"><rect x="0" y="0" width="100" height="100" fill="white"/><rect x="24" y="18" width="52" height="8" rx="4" fill="black"/><rect x="38" y="18" width="24" height="36" rx="12" fill="black"/><path d="M 28 42 A 22 22 0 0 0 72 42" fill="none" stroke="black" stroke-width="8" stroke-linecap="round"/><rect x="46" y="72" width="8" height="10" rx="4" fill="black"/><rect x="36" y="32" width="28" height="4" fill="white"/><rect x="36" y="44" width="28" height="4" fill="white"/></mask></defs><circle cx="50" cy="50" r="50" fill="#ea580c" mask="url(#stencil-footer)"/></svg></div>
           <div class="logo-text">Samaan<span>Bol</span></div>
         </a>
-        <p>For the kirana counter. You say what they took. The bill keeps up.</p>
+        <p>For the shop counter. You say what they took. The bill keeps up.</p>
       </div>
       <div class="footer-col">
         <h4>Product</h4>

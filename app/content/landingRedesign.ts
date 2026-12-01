@@ -8,6 +8,7 @@ import workflows from './shopWorkflowsLocales.json';
 import completion from './landingCompletionCopy.json';
 import preview from './browserPreviewCopy.json';
 import { getLocaleHomeSlots } from './localeHomeSlots';
+import shopTypes from './shopTypesCopy.json';
 import { phoneLinkHtml } from './socialIcons';
 
 type Copy = (typeof copy)['en'];
@@ -192,6 +193,27 @@ function languages(original: string, locale: Locale, t: Copy) {
   </div></section>`;
 }
 
+/** One drawing per shop type, in the order the app lists them. */
+const shopIcons = [
+  icon('<path d="M4 9h16l-1.5 10h-13zM8 9l3-5M16 9l-3-5M9.5 13v3M14.5 13v3"/>'),
+  icon('<path d="M4 12h16a8 8 0 0 1-16 0zM8 20h8M9 8c0-1.5 1.5-1.5 1.5-3M13.5 8c0-1.5 1.5-1.5 1.5-3"/>'),
+  icon('<path d="M8 4 3 7l2 4 2-1v10h10V10l2 1 2-4-5-3a3 3 0 0 1-6 0z"/>'),
+  icon('<rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 17.5h2"/>'),
+  icon('<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11M9 8h6"/>'),
+  icon('<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/>'),
+  icon('<path d="M14.5 6.5a4 4 0 0 0 5 5L11 20a2.1 2.1 0 0 1-3-3l8.5-8.5"/><path d="m14.5 6.5 2-2"/>'),
+  icon('<circle cx="12" cy="12" r="3"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.800 1.800M16.6 16.6l1.800 1.800M5.6 18.4l1.800-1.800M16.6 7.4l1.800-1.800"/>'),
+];
+
+/** Who it is for: the eight shop types a shop can be set up as. */
+function shops(locale: Locale) {
+  const t = (shopTypes as Record<string, { label: string; heading: string; sub: string; types: string[][] }>)[locale] ?? shopTypes.en;
+  return `<section class="lr-shops" id="shops" aria-labelledby="shops-title"><div class="container">
+    <div class="lr-section-head"><div class="section-label">${esc(t.label)}</div><h2 class="section-heading" id="shops-title">${esc(t.heading)}</h2><p class="section-sub">${esc(t.sub)}</p></div>
+    <ul class="lr-shops-grid">${t.types.map(([name, text], index) => `<li><span class="lr-shop-icon">${shopIcons[index]}</span><strong>${esc(name)}</strong><span>${esc(text)}</span></li>`).join('')}</ul>
+  </div></section>`;
+}
+
 function pricingValue(t: Copy) {
   const monthly = Number(planCopy.monthly.price.replace(/\D/g, ''));
   const annual = Number(planCopy.annual.price.replace(/\D/g, ''));
@@ -224,6 +246,7 @@ export function redesignLanding(html: string, locale: Locale) {
     .replace(/<section class="hero hero-counter"[\s\S]*?<\/section>/, original => hero(original, locale, t))
     .replace(/(<section class="how-it-works" id="how">[\s\S]*?<h2 class="section-heading">)[\s\S]*?(<\/h2>\s*<p class="section-sub">)[\s\S]*?(<\/p>)/, `$1${esc(t.howHeading)}$2${esc(t.trust)}$3`)
     .replace(/(<div class="step reveal reveal-delay-3">\s*<div class="step-number">03<\/div>\s*<h3>)[\s\S]*?(<\/h3>)/, `$1${esc(t.step3)}$2`)
+    .replace('<section class="how-it-works" id="how">', `${shops(locale)}<section class="how-it-works" id="how">`)
     .replace(/<section class="shop-workflows"[\s\S]*?<\/section>/, () => bento(locale, t))
     .replace(/<section class="features" id="features"[\s\S]*?<\/section>/, '')
     .replace(/<section class="ai-section" id="ai"[\s\S]*?<\/section>/, original => ask(original, locale, t))

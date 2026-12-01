@@ -10,8 +10,8 @@ import { guides } from '../../content/guides';
 import { absoluteUrl, breadcrumbSchema, organizationSchema, pageMetadata } from '../../seo';
 
 const path = '/guides';
-const title = 'Guides for kirana and small shop owners — Samaan Bol';
-const description = 'Practical guides on billing, GST bills, stock and choosing a billing app, written for kirana stores and other small shops in India.';
+const title = 'Guides for shop owners — Samaan Bol';
+const description = 'Practical guides on billing, GST bills, stock and choosing a billing app, for small shops in India.';
 
 export const metadata: Metadata = pageMetadata({ title, description, path, languages: pathLanguageAlternates(path) });
 
@@ -27,7 +27,7 @@ export default function GuidesPage() {
         <nav aria-label="Breadcrumb" className="gd-crumbs"><Link href="/">Samaan Bol</Link><i>/</i><span>Guides</span></nav>
         <p className="section-label">Guides</p>
         <h1>Guides for shop owners</h1>
-        <p className="gd-lead">Short, practical guides on billing, GST bills and stock. They are written for kirana stores first, and they apply to general stores, provision stores and other small shops that sell from a counter.</p>
+        <p className="gd-lead">Short, practical guides on billing, GST bills and stock, written for small shops of every kind.</p>
       </header>
       <div className="gd-cards">{guides.map((guide) => <GuideCard key={guide.path} href={guide.path} slug={guide.path.replace('/guides/', '')} title={guide.title} summary={guide.summary} />)}</div>
     </main>

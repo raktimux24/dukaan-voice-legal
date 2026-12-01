@@ -10,7 +10,7 @@ import { pathLanguageAlternates } from '../../../i18n';
 import { absoluteUrl, pageMetadata, faqPageSchema, organizationSchema } from '../../../seo';
 
 const path = '/guides/voice-billing-for-kirana';
-const title = 'How to use voice billing in a kirana store — Samaan Bol';
+const title = 'How to use voice billing in your shop — Samaan Bol';
 const description = 'A practical Samaan Bol guide: set up products, speak a sale, check quantities, take cash or UPI, record udhaar and share the bill. Voice needs internet.';
 const faq = [
   { q: 'What should I check before completing a voice bill?', a: 'Check the matched product, quantity, unit, price and customer. A spoken command can be misheard, especially in a noisy shop. Correct the cart before you complete the sale.' },
@@ -34,12 +34,12 @@ export default function VoiceBillingGuide() {
         <header className="gd-hero">
           <nav aria-label="Breadcrumb" className="gd-crumbs"><Link href="/">Samaan Bol</Link><i>/</i><Link href="/guides">Guides</Link><i>/</i><span>Voice billing guide</span></nav>
           <p className="section-label">Guide</p>
-          <h1>How to use voice billing in a kirana store</h1>
+          <h1>How to use voice billing in your shop</h1>
           <p className="gd-lead">Voice billing turns the items you say into a draft bill. With Samaan Bol, you speak on your phone, review the cart, choose cash, UPI or udhaar, then complete and share the bill. Stock updates with the completed sale. Voice processing needs an internet connection.</p>
           <p className="gd-meta"><span>By <Link href="/about">Samaan Bol</Link></span><span>Updated 15 October 2026</span></p>
         </header>
         <div className="gd-layout">
-        <GuideToc label="How to use voice billing in a kirana store" />
+        <GuideToc label="How to use voice billing in your shop" />
         <div className="gd-prose" data-guide-body>
         <section className="subscription-section">
           <AppDownloadLinks />

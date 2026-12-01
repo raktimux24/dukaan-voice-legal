@@ -195,7 +195,7 @@ function adaptHome(html: string, locale: Locale) {
     .replace(/<div class="lang-grid reveal">[\s\S]*?<\/div>/, `<div class="lang-grid reveal">${locales.map(item => `<a class="lang-chip" href="${localizedPath(item.code, 'home')}" lang="${item.hreflang}">${item.nativeLabel}</a>`).join('')}</div>`)
 
     .replace('</nav>', '</nav><main id="main-content">')
-    .replace('<footer>', `${productAnswersHtml(locale)}<section class="guide-discovery"><div class="container"><a href="${localHref(locale, '/guides/voice-billing-for-kirana')}">${guideLabels[locale]?.voiceGuide ?? 'How to use voice billing in your kirana store'} →</a></div></section></main><footer>`)
+    .replace('<footer>', `${productAnswersHtml(locale)}<section class="guide-discovery"><div class="container"><a href="${localHref(locale, '/guides/voice-billing-for-kirana')}">${guideLabels[locale]?.voiceGuide ?? 'How to use voice billing in your shop'} →</a></div></section></main><footer>`)
     .replace(/(<section class="web-section"[\s\S]*?<p class="section-sub">)[\s\S]*?(<\/p>)/, (_match, before, after) => `${before}${offerCorrections[locale].laptopAnswer}${after}`)
     .replace(/<h4>/g, '<h2>').replace(/<\/h4>/g, '</h2>')
     .replace(/(<div class="footer-col">\s*)<h2>([^<]*)<\/h2>/g, '$1<p class="footer-heading">$2</p>')
