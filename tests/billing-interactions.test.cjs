@@ -30,7 +30,7 @@ async function harness({role='OWNER',shops,invoiceFail=false}={}){
    return require(id);
   }},{filename:file});return m.exports;
  }
- const {AccountDashboard}=load(path.resolve('app/account/AccountClient.tsx'));
+ const {AccountDashboard}=load(path.resolve('app/(en)/account/AccountClient.tsx'));
  const root=createRoot(document.getElementById('root'));
  await act(async()=>{root.render(React.createElement(AccountDashboard,{locale:'en',lockedShopId:'shop',embedded:true}));});
  const button=(text,scope=document)=>[...scope.querySelectorAll('button')].find(b=>b.textContent.trim()===text);

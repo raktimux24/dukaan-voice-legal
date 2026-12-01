@@ -11,6 +11,7 @@ const mic = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-w
 /** A localized, explicitly illustrative sale, with no pretend product controls. */
 export function refineLandingOpening(html: string, locale: Locale) {
   const t = copy[locale];
+  const heroAlt = locale === 'en' ? 'Illustration of a shopkeeper at a kirana counter holding a phone, with sacks of rice and shelves behind.' : '';
   const seeHow = getLocaleHomeSlots(locale)?.ctaSeeHow ?? 'See how a sale works';
   return html.replace(/<section class="hero">[\s\S]*?<\/section>/, original => {
     const languageNote = original.match(/<p class="language-support-note">[\s\S]*?<\/p>/)?.[0] ?? '';
@@ -26,7 +27,7 @@ export function refineLandingOpening(html: string, locale: Locale) {
         </div>
         <figure class="counter-hero-scene">
           <div class="counter-spoken"><span class="counter-voice-mark">${mic}</span><div><span class="counter-scene-label">${esc(t.phone)}</span><p lang="hi-IN">“चावल 5 किलो बेचा”</p></div></div>
-          <div class="counter-illustration"><img src="/illustrations/kirana-hero.webp" width="1536" height="1024" alt="" fetchpriority="high" decoding="async"/>
+          <div class="counter-illustration"><img src="/illustrations/kirana-hero.webp" width="1536" height="1024" alt="${esc(heroAlt)}" fetchpriority="high" decoding="async"/>
             <div class="counter-sample-bill"><p class="counter-bill-heading">${esc(t.review)}</p><div class="counter-bill-item"><div><strong>${esc(t.rice)}</strong><small>5 kg × ₹50</small></div></div><div class="counter-bill-total"><span>${esc(t.total)}</span><strong>₹250</strong></div><p class="counter-bill-note">${esc(t.payment)}</p></div>
           </div>
           <figcaption>${esc(offer[locale].exampleLabel)}</figcaption>

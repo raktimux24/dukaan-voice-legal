@@ -1,11 +1,28 @@
 # Samaan Bol
 
-> Voice billing and inventory tools for Indian kirana stores, with the same shop on phone and browser.
+> Voice billing, stock and customer dues for kirana stores and other small shops in India, with the same shop on phone and browser.
+
+Samaan Bol is a billing app made in Bengaluru, India. A shopkeeper speaks, searches or scans the items, reviews the bill, and chooses cash, UPI or udhaar. Tracked stock updates with the completed sale. It is built first for kirana stores and also suits general stores, provision stores and other small retail counters.
+
+## Pages
 
 - [Home](https://samaanbol.space/): Product overview and visible questions and answers.
+- [About](https://samaanbol.space/about): What Samaan Bol is, who it is for, where it is made and how to contact the team.
 - [Pricing](https://samaanbol.space/pricing): Free download and manual plan. Premium is ₹499/month or ₹3,999/year. New shops receive a 7-day in-app Premium trial without a card.
-- [Voice billing guide](https://samaanbol.space/guides/voice-billing-for-kirana): Review products, quantities and prices before completing a sale. Phone-app voice needs internet. Use search or barcode scanning for browser billing.
+- [Pricing as plain text](https://samaanbol.space/pricing.md): Plans, prices, limits and conditions in Markdown.
+- [Udhaar on the bill](https://samaanbol.space/udhaar): How a credit sale stays attached to the customer and the bill. Udhaar is a Premium feature.
 - [Contact](https://samaanbol.space/contact): Product support.
+- [Refund policy](https://samaanbol.space/refund-policy): Subscription payments, cancellation and refund timelines.
+
+## Guides
+
+- [All guides](https://samaanbol.space/guides): Index of guides for shop owners.
+- [How to choose a billing app for a kirana or small shop](https://samaanbol.space/guides/how-to-choose-a-billing-app-for-your-shop): Speaking, typing, barcode and paper billing compared, and eight things to check.
+- [Voice billing guide](https://samaanbol.space/guides/voice-billing-for-kirana): Review products, quantities and prices before completing a sale. Phone-app voice needs internet. Use search or barcode scanning for browser billing.
+- [GST billing for a kirana or small shop](https://samaanbol.space/guides/gst-billing-for-small-shops): What to set up before the first GST bill and what to check on each bill.
+- [How to keep stock right](https://samaanbol.space/guides/stock-tracking-for-small-shops): The five things that change stock and how to record each one.
+
+## Conditions to keep when describing the product
 
 Voice choices: Hindi, Bengali, Tamil, Telugu, Marathi, Kannada, Gujarati, Malayalam, English and Hinglish. Website reading is available in eleven languages, including Punjabi and Odia; this does not imply Punjabi or Odia voice or app-interface support.
 

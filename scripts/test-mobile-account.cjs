@@ -35,7 +35,7 @@ function render(status,{role='OWNER',pending=false,managementOnly=true,invoiceSc
     }},{filename:file});
     return module.exports;
   }
-  const {AccountDashboard}=load(path.resolve('app/account/AccountClient.tsx'));
+  const {AccountDashboard}=load(path.resolve('app/(en)/account/AccountClient.tsx'));
   return renderToStaticMarkup(AccountDashboard({locale:'en',managementOnly}));
 }
 

@@ -7,6 +7,14 @@ export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://samaanbol.sp
 export const appStoreUrl = 'https://apps.apple.com/in/app/samaan-bol/id6759739444';
 export const playStoreUrl = 'https://play.google.com/store/apps/details?id=com.samaan.bol';
 
+export const supportEmailAddress = 'samaan-bol@outlook.com';
+export const businessAddress = {
+  street: '3/1, 1st Main, Mahadevpura, Outer Ring Road',
+  locality: 'Bengaluru',
+  region: 'Karnataka',
+  postalCode: '560048',
+};
+
 export const seoKeywords = [
   'voice billing app kirana',
   'kirana billing app',
@@ -24,7 +32,7 @@ export const seoKeywords = [
 export const defaultDescription =
   'Voice billing, stock and customer dues for Indian shops. Import records, manage purchasing and review cash. GST tools depend on your shop setup.';
 
-export const defaultTitle = 'Samaan Bol — Kirana voice billing, phone and browser';
+export const defaultTitle = 'Samaan Bol — Voice billing app for kirana and small shops';
 
 export const defaultOpenGraphImage = '/opengraph-image';
 
@@ -128,10 +136,43 @@ export const organizationSchema = {
   '@type': 'Organization',
   '@id': absoluteUrl('/#organization'),
   name: 'Samaan Bol',
+  alternateName: ['SamaanBol', 'समान बोल'],
   url: siteUrl,
-  logo: absoluteUrl('/opengraph-image'),
+  logo: absoluteUrl('/logo1.svg'),
+  image: absoluteUrl('/opengraph-image'),
+  description: 'Samaan Bol makes a voice billing, stock and customer dues app for kirana stores and other small shops in India.',
+  email: supportEmailAddress,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: businessAddress.street,
+    addressLocality: businessAddress.locality,
+    postalCode: businessAddress.postalCode,
+    addressRegion: businessAddress.region,
+    addressCountry: 'IN',
+  },
+  contactPoint: {
+    '@type': 'ContactPoint',
+    contactType: 'customer support',
+    email: supportEmailAddress,
+    url: absoluteUrl('/contact'),
+    areaServed: 'IN',
+  },
+  areaServed: { '@type': 'Country', name: 'India' },
   sameAs: [appStoreUrl, playStoreUrl],
 };
+
+export function breadcrumbSchema(trail: Array<[name: string, path: string]>) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: trail.map(([name, path], index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name,
+      item: absoluteUrl(path),
+    })),
+  };
+}
 
 export const softwareApplicationSchema = {
   '@context': 'https://schema.org',

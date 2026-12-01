@@ -73,7 +73,19 @@ const browserFeature: Partial<Record<Locale, string>> = {
   or: 'ବ୍ରାଉଜରରେ ସେହି ଦୋକାନ: ବିକ୍ରି, ଷ୍ଟକ୍, ବିଲ୍',
 };
 
-export function getLocaleSeo(locale: Locale): (LocaleSeo & { websiteDescription: string }) | undefined {
+/** Whole sentences only, so a search result never ends mid-thought. */
+export function metaDescription(text: string, limit = 160) {
+  const sentences = text.match(/[^।.!?]+[।.!?]+/g) ?? [text];
+  let out = '';
+  for (const sentence of sentences) {
+    const next = `${out}${sentence.trim()}`;
+    if (out && next.length > limit) break;
+    out = `${next} `;
+  }
+  return out.trim();
+}
+
+export function getLocaleSeo(locale: Locale): (LocaleSeo & { websiteDescription: string; metaDescription: string }) | undefined {
   const seo = localeSeo[locale];
   if (!seo) return undefined;
   const description = productAnswers(locale)[0].a;
@@ -83,5 +95,6 @@ export function getLocaleSeo(locale: Locale): (LocaleSeo & { websiteDescription:
     description,
     featureList: [...seo.featureList.slice(0, -1), ...(feature ? [feature] : []), productAnswers(locale)[1].a, productAnswers(locale)[3].a, productAnswers(locale)[6].a],
     websiteDescription: description,
+    metaDescription: metaDescription(description),
   };
 }
