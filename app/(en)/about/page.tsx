@@ -7,7 +7,7 @@ import { absoluteUrl, breadcrumbSchema, businessAddress, organizationSchema, pag
 
 const path = '/about';
 const title = 'About Samaan Bol — voice billing for kirana and small shops';
-const description = 'Samaan Bol is a voice billing, stock and customer dues app for kirana stores and other small shops in India, made in Bengaluru. What it does and how to reach us.';
+const description = 'Samaan Bol is a voice billing, stock and customer dues app for kirana and other small shops in India, made in Bengaluru. What it does and how to reach us.';
 
 export const metadata: Metadata = pageMetadata({ title, description, path, languageAlternates: false });
 
