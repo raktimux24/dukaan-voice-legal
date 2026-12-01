@@ -258,7 +258,7 @@
 
 /* ── Footer additions ────────────────────────────── */
 .lr-footer-extra { display: grid; grid-template-columns: 1.4fr 1fr; gap: 24px 48px; margin-top: 40px; padding-top: 28px; border-top: 1px solid var(--story-rule); }
-.lr-footer-extra h2 { margin: 0 0 12px; font-size: 13px; font-weight: 600; color: var(--story-paper); }
+.lr-footer-extra .footer-heading { margin: 0 0 12px; font-size: 13px; font-weight: 600; color: var(--story-paper); }
 .lr-footer-langs { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 18px; }
 .lr-footer-langs a { color: var(--story-muted); text-decoration: none; font-size: 13px; }
 .lr-footer-langs a:hover, .lr-footer-langs a[aria-current="page"] { color: var(--story-accent); }

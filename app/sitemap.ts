@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { absoluteUrl } from './seo';
-import { localizedLanguageAlternates, localizedPath, locales, type PageKind } from './i18n';
+import { defaultLocale, localizedLanguageAlternates, localizedPath, locales, pathLanguageAlternates, type PageKind } from './i18n';
 import { guides } from './content/guides';
 
 const pages: Array<{ page: PageKind; changeFrequency: 'weekly' | 'monthly'; priority: number }> = [
@@ -16,20 +16,39 @@ const englishPages: Array<{ path: string; changeFrequency: 'weekly' | 'monthly';
   { path: '/refund-policy', changeFrequency: 'monthly', priority: 0.4 },
 ];
 
-// Only dates of substantive, verified content changes; omit unknown dates.
-const updatedPages = new Set<PageKind>(['home', 'udhaar']);
-const contentUpdated = new Date('2026-10-01T00:00:00+05:30');
-const newPagesAdded = new Date('2026-12-01T00:00:00+05:30');
+const day = (iso: string) => new Date(`${iso}T00:00:00+05:30`);
+// The date of each page's last change to its visible content, taken from the commit that made it.
+// Update a date only when the page's content changes, not for layout or code moves.
+const contentUpdated: Partial<Record<PageKind, Date>> = {
+  home: day('2026-12-01'), // title, hero heading and intro
+  pricing: day('2026-11-07'), // multilingual pricing copy refresh
+  udhaar: day('2026-11-07'), // feature coverage expanded
+  contact: day('2026-11-11'), // support email changed
+  privacy: day('2026-11-11'), // support email changed; photo disclosure 3 Nov
+  terms: day('2026-11-11'), // support email changed
+};
+const refundUpdated = day('2026-11-11'); // support email changed
+const translationsAdded = day('2026-12-01'); // About and guides published in every language; About gained the company name
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
-    ...guides.map((guide) => ({ url: absoluteUrl(guide.path), lastModified: new Date(`${guide.modified}T00:00:00+05:30`), changeFrequency: 'monthly' as const, priority: 0.7 })),
-    { url: absoluteUrl('/guides'), lastModified: newPagesAdded, changeFrequency: 'monthly', priority: 0.6 },
-    { url: absoluteUrl('/about'), lastModified: newPagesAdded, changeFrequency: 'monthly', priority: 0.5 },
+    ...[...guides.map((guide) => ({ path: guide.path as string, lastModified: day(guide.modified), priority: 0.7 })),
+      { path: '/guides', lastModified: translationsAdded, priority: 0.6 },
+      { path: '/about', lastModified: translationsAdded, priority: 0.5 },
+    ].flatMap(({ path, lastModified, priority }) =>
+      locales.map((locale) => ({
+        url: absoluteUrl(locale.code === defaultLocale ? path : `/${locale.code}${path}`),
+        // A translation is new on the day it was published, whatever the English page's date.
+        lastModified: locale.code === defaultLocale || lastModified > translationsAdded ? lastModified : translationsAdded,
+        changeFrequency: 'monthly' as const,
+        priority,
+        alternates: { languages: pathLanguageAlternates(path, absoluteUrl) },
+      })),
+    ),
     ...pages.flatMap(({ page, changeFrequency, priority }) =>
       locales.map((locale) => ({
         url: absoluteUrl(localizedPath(locale.code, page)),
-        ...(updatedPages.has(page) ? { lastModified: contentUpdated } : {}),
+        ...(contentUpdated[page] ? { lastModified: contentUpdated[page] } : {}),
         changeFrequency,
         priority,
         alternates: {
@@ -39,6 +58,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ),
     ...englishPages.map(({ path, changeFrequency, priority }) => ({
       url: absoluteUrl(path),
+      lastModified: refundUpdated,
       changeFrequency,
       priority,
     })),

@@ -16,7 +16,7 @@ Final edit prompt:
 
 ## Hero illustration
 
-`kirana-hero.webp` (1536 × 1024, approximately 292 KiB) is an original, decorative illustration of a fictional merchant, generated with the built-in image tool using the triptych as a style reference. It has alpha transparency and is not a photograph, product screenshot or testimonial. The receipt and all product claims are separate, localized HTML. WebP conversion preserves alpha at quality 100, with color quality 88.
+`kirana-hero.webp` (1536 × 1024, approximately 292 KiB) is an original, decorative illustration of a fictional merchant, generated with the built-in image tool using the triptych as a style reference. It has alpha transparency and is not a photograph, product screenshot or testimonial. The receipt and all product claims are separate, localized HTML. WebP conversion preserves alpha at quality 100, with color quality 88. `kirana-hero-640.webp` and `kirana-hero-960.webp` are resized copies (quality 80) served to smaller screens through `srcset`; regenerate both when the original changes.
 
 Generation prompt:
 

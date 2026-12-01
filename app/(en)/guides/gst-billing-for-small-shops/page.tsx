@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { GuideArticle } from '../../../components/GuideArticle';
 import { guideFor } from '../../../content/guides';
+import { pathLanguageAlternates } from '../../../i18n';
 import { pageMetadata } from '../../../seo';
 
 const guide = guideFor('/guides/gst-billing-for-small-shops');
@@ -14,7 +15,7 @@ const faq = [
   { q: 'Can I make a GST bill from the browser?', a: 'Yes. The same shop opens in the phone app and in a browser. Search or scan the items, check prices and quantities, choose the payment method and complete the sale.' },
 ];
 
-export const metadata: Metadata = pageMetadata({ title: `${guide.title} — Samaan Bol`, description, path: guide.path, languageAlternates: false });
+export const metadata: Metadata = pageMetadata({ title: `${guide.title} — Samaan Bol`, description, path: guide.path, languages: pathLanguageAlternates(guide.path) });
 
 export default function GstBillingGuide() {
   return (

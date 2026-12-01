@@ -9,7 +9,7 @@ const displayDate = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateSt
 
 type Faq = Array<{ q: string; a: string }>;
 
-/** Shared frame for an English guide: schema, breadcrumb, byline, questions and links to the other guides. */
+/** Shared frame for an English guide (translations render through LocalizedGuide): schema, breadcrumb, byline, questions and links to the other guides. */
 export function GuideArticle({ guide, description, lead, faq, faqHeading, children }: {
   guide: Guide;
   description: string;
@@ -31,7 +31,7 @@ export function GuideArticle({ guide, description, lead, faq, faqHeading, childr
       <nav aria-label="Breadcrumb"><Link href="/">Samaan Bol</Link> / <Link href="/guides">Guides</Link> / {guide.title}</nav>
       <article>
         <header className="subscription-section">
-          <p className="guide-byline">By <Link href="/about">Samaan Bol</Link> · Updated {displayDate(guide.modified)} · English guide</p>
+          <p className="guide-byline">By <Link href="/about">Samaan Bol</Link> · Updated {displayDate(guide.modified)}</p>
           <h1>{guide.title}</h1>
           <p className="subscription-lead">{lead}</p>
         </header>

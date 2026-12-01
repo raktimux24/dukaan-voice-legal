@@ -1,5 +1,7 @@
-import {storeMetadata} from "../../../lib/store-metadata";
+import {notFound} from 'next/navigation';
+import {storeMetadata,storeMissing} from "../../../lib/store-metadata";
 import {Storefront} from '../../../components/store/storefront';
-export default function Page(){return <Storefront/>}
+type Props={params:Promise<{storeId:string}>};
+export default async function Page({params}:Props){const {storeId}=await params;if(await storeMissing(storeId))notFound();return <Storefront/>}
 
-export async function generateMetadata({params}:{params:Promise<{storeId:string}>}){const {storeId}=await params;return storeMetadata(storeId);}
+export async function generateMetadata({params}:Props){const {storeId}=await params;return storeMetadata(storeId);}

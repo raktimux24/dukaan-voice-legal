@@ -4,6 +4,7 @@ import Image from 'next/image';
 import { JsonLd } from '../../../components/JsonLd';
 import { SubscriptionNav, SubscriptionFooter, AppDownloadLinks } from '../../../components/SubscriptionChrome';
 import { HomeEffects } from '../../../components/HomeEffects';
+import { pathLanguageAlternates } from '../../../i18n';
 import { absoluteUrl, pageMetadata, faqPageSchema, organizationSchema } from '../../../seo';
 
 const path = '/guides/voice-billing-for-kirana';
@@ -15,7 +16,7 @@ const faq = [
   { q: 'Can a spoken command confirm UPI payment?', a: 'No. Showing a UPI QR and receiving payment are separate steps. Confirm the payment yourself before marking the sale as paid.' },
   { q: 'Can the owner use a laptop while a helper uses a phone?', a: 'Yes. Use the same shop with the appropriate team membership. Use search or barcode scanning in the browser, or voice in the phone app. Phone and browser sales belong to the same shop; review the bill before checkout.' },
 ];
-export const metadata: Metadata = pageMetadata({ title, description, path, languageAlternates: false });
+export const metadata: Metadata = pageMetadata({ title, description, path, languages: pathLanguageAlternates(path) });
 
 export default function VoiceBillingGuide() {
   return <>
@@ -30,7 +31,7 @@ export default function VoiceBillingGuide() {
       <nav aria-label="Breadcrumb"><Link href="/">Samaan Bol</Link> / <Link href="/guides">Guides</Link> / Voice billing guide</nav>
       <article>
         <header className="subscription-section">
-          <p className="guide-byline">By Samaan Bol · Updated 15 October 2026 · English guide</p>
+          <p className="guide-byline">By Samaan Bol · Updated 15 October 2026</p>
           <h1>How to use voice billing in a kirana store</h1>
           <p className="subscription-lead">Voice billing turns the items you say into a draft bill. With Samaan Bol, you speak on your phone, review the cart, choose cash, UPI or udhaar, then complete and share the bill. Stock updates with the completed sale. Voice processing needs an internet connection.</p>
           <AppDownloadLinks />

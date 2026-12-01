@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { GuideArticle } from '../../../components/GuideArticle';
 import { guideFor } from '../../../content/guides';
+import { pathLanguageAlternates } from '../../../i18n';
 import { pageMetadata } from '../../../seo';
 
 const guide = guideFor('/guides/stock-tracking-for-small-shops');
@@ -14,7 +15,7 @@ const faq = [
   { q: 'Is stock tracking free?', a: 'Yes. Products and stock are part of the Free plan, along with manual and barcode billing.' },
 ];
 
-export const metadata: Metadata = pageMetadata({ title: `${guide.title} — Samaan Bol`, description, path: guide.path, languageAlternates: false });
+export const metadata: Metadata = pageMetadata({ title: `${guide.title} — Samaan Bol`, description, path: guide.path, languages: pathLanguageAlternates(guide.path) });
 
 export default function StockTrackingGuide() {
   return (

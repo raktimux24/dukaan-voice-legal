@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { GuideArticle } from '../../../components/GuideArticle';
 import { guideFor } from '../../../content/guides';
+import { pathLanguageAlternates } from '../../../i18n';
 import { pageMetadata } from '../../../seo';
 
 const guide = guideFor('/guides/how-to-choose-a-billing-app-for-your-shop');
@@ -14,7 +15,7 @@ const faq = [
   { q: 'How much does Samaan Bol cost?', a: 'The app is free to download and the Free plan includes manual and barcode billing, products and stock, cash and UPI QR bills and GST-enabled billing. Premium adds voice billing on the phone, udhaar and customer balances, and full sales reports. Premium costs ₹499 a month or ₹3,999 a year per shop.' },
 ];
 
-export const metadata: Metadata = pageMetadata({ title: `${guide.title} — Samaan Bol`, description, path: guide.path, languageAlternates: false });
+export const metadata: Metadata = pageMetadata({ title: `${guide.title} — Samaan Bol`, description, path: guide.path, languages: pathLanguageAlternates(guide.path) });
 
 export default function ChooseBillingAppGuide() {
   return (

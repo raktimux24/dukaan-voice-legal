@@ -1,5 +1,5 @@
 import { localizedPath, locales, type Locale } from '../i18n';
-import { appStoreUrl, playStoreUrl } from '../seo';
+import { appStoreUrl, playStoreUrl, socialProfiles } from '../seo';
 import { planCopy } from '../lib/subscriptions';
 import copy from './landingRedesignCopy.json';
 import opening from './landingOpeningCopy.json';
@@ -8,6 +8,8 @@ import workflows from './shopWorkflowsLocales.json';
 import completion from './landingCompletionCopy.json';
 import preview from './browserPreviewCopy.json';
 import { getLocaleHomeSlots } from './localeHomeSlots';
+import { guideLabels } from './guidesLocales/labels';
+import { localHref } from './guidesLocales/types';
 
 type Copy = (typeof copy)['en'];
 
@@ -47,18 +49,32 @@ const wave = `<div class="sale-wave" aria-hidden="true">${[8, 15, 24, 12, 32, 43
 /** public/get-app-qr.svg encodes https://samaanbol.space/get-app, which sends each phone to its own store. */
 const appQr = () => '<img src="/get-app-qr.svg" width="72" height="72" alt="" loading="lazy" decoding="async"/>';
 
+/** Describes public/illustrations/kirana-hero.webp for people who cannot see it. */
+const heroAlt: Record<Locale, string> = {
+  en: "Illustration of a shopkeeper at a kirana counter holding a phone, with sacks of rice and shelves behind.",
+  hi: "किराना काउंटर पर फ़ोन पकड़े दुकानदार का चित्र, पीछे चावल की बोरियाँ और अलमारियाँ।",
+  bn: "মুদি দোকানের কাউন্টারে ফোন হাতে দোকানদারের ছবি, পেছনে চালের বস্তা আর তাক।",
+  ta: "மளிகைக் கடை கவுண்டரில் போனைப் பிடித்திருக்கும் கடைக்காரரின் ஓவியம்; பின்னால் அரிசி மூட்டைகளும் அலமாரிகளும்.",
+  te: "కిరాణా కౌంటర్ వద్ద ఫోన్ పట్టుకున్న దుకాణదారుడి చిత్రం; వెనుక బియ్యం బస్తాలు, అరలు.",
+  mr: "किराणा काउंटरवर फोन हातात घेतलेल्या दुकानदाराचे चित्र; मागे तांदळाची पोती आणि कपाटे.",
+  kn: "ಕಿರಾಣಿ ಕೌಂಟರ್‌ನಲ್ಲಿ ಫೋನ್ ಹಿಡಿದಿರುವ ಅಂಗಡಿಯವರ ಚಿತ್ರ; ಹಿಂದೆ ಅಕ್ಕಿ ಚೀಲಗಳು ಮತ್ತು ಕಪಾಟುಗಳು.",
+  gu: "કરિયાણાના કાઉન્ટર પર ફોન પકડેલા દુકાનદારનું ચિત્ર; પાછળ ચોખાની ગૂણો અને છાજલીઓ.",
+  ml: "പലചരക്ക് കടയുടെ കൗണ്ടറിൽ ഫോൺ പിടിച്ചുനിൽക്കുന്ന കടക്കാരന്റെ ചിത്രം; പിന്നിൽ അരിച്ചാക്കുകളും ഷെൽഫുകളും.",
+  pa: "ਕਰਿਆਨੇ ਦੇ ਕਾਊਂਟਰ 'ਤੇ ਫ਼ੋਨ ਫੜੀ ਦੁਕਾਨਦਾਰ ਦੀ ਤਸਵੀਰ; ਪਿੱਛੇ ਚੌਲਾਂ ਦੀਆਂ ਬੋਰੀਆਂ ਅਤੇ ਸ਼ੈਲਫ਼ਾਂ।",
+  or: "କିରାଣା କାଉଣ୍ଟରରେ ଫୋନ୍ ଧରିଥିବା ଦୋକାନୀଙ୍କ ଚିତ୍ର; ପଛରେ ଚାଉଳ ବସ୍ତା ଓ ଥାକ।",
+};
+
 function hero(original: string, locale: Locale, t: Copy) {
   const o = opening[locale];
   const languageNote = original.match(/<p class="language-support-note">[\s\S]*?<\/p>/)?.[0] ?? '';
   const seeHow = getLocaleHomeSlots(locale)?.ctaSeeHow ?? 'See how a sale works';
-  const heroAlt = locale === 'en' ? 'Illustration of a shopkeeper at a kirana counter holding a phone, with sacks of rice and shelves behind.' : '';
+  const alt = heroAlt[locale];
   const spoken = spokenSale[locale] ?? spokenSale.hi!;
   const spokenLang = locale in spokenSale ? locales.find(item => item.code === locale)!.hreflang : 'hi-IN';
   return `<section class="hero hero-counter lr-hero" aria-labelledby="hero-title"><div class="container">
     <div class="counter-hero-grid">
       <div class="counter-hero-copy">
-        <p class="section-label">${esc(t.eyebrow)}</p>
-        <h1 id="hero-title"><span>${esc(o.headline[0])}</span><span>${esc(o.headline[1])}</span></h1>
+        <h1 id="hero-title"><span class="section-label hero-eyebrow">${esc(t.eyebrow)}</span> <span>${esc(o.headline[0])}</span> <span>${esc(o.headline[1])}</span></h1>
         <p class="counter-hero-intro">${esc(o.intro)}</p>${languageNote}
         <div class="counter-hero-actions" data-device-cta data-ios="${appStoreUrl}" data-android="${playStoreUrl}" data-app-label="${esc(t.getApp)}">
           <a href="/shop" class="btn-primary" data-cta-primary><span data-cta-label>${esc(workflows[locale].open)}</span> <span aria-hidden="true">→</span></a>
@@ -70,7 +86,7 @@ function hero(original: string, locale: Locale, t: Copy) {
         </div>
       </div>
       <figure class="counter-hero-scene lr-scene">
-        <div class="counter-illustration"><img src="/illustrations/kirana-hero.webp" width="1536" height="1024" alt="${esc(heroAlt)}" fetchpriority="high" decoding="async"/></div>
+        <div class="counter-illustration"><img src="/illustrations/kirana-hero.webp" srcset="/illustrations/kirana-hero-640.webp 640w, /illustrations/kirana-hero-960.webp 960w, /illustrations/kirana-hero.webp 1536w" sizes="(max-width: 1000px) min(92vw, 600px), 46vw" width="1536" height="1024" alt="${esc(alt)}" fetchpriority="high" decoding="async"/></div>
         <div class="lr-demo voice-motion" data-voice-motion data-hero-demo>
           <div class="lr-demo-voice">
             <span class="counter-voice-mark">${mic}</span>
@@ -187,8 +203,8 @@ function pricingValue(t: Copy) {
 
 function footerExtra(locale: Locale, t: Copy) {
   return `<div class="lr-footer-extra">
-    <div><h2>${esc(t.readSite)}</h2><ul class="lr-footer-langs">${locales.map(item => `<li><a href="${localizedPath(item.code, 'home')}" lang="${item.hreflang}"${item.code === locale ? ' aria-current="page"' : ''}>${item.nativeLabel}</a></li>`).join('')}</ul></div>
-    <div class="lr-footer-contact"><a href="mailto:samaan-bol@outlook.com">${esc(t.email)} · samaan-bol@outlook.com</a><p>${esc(t.payments)}</p><p class="lr-footer-more"><a href="/about" lang="en">About</a> · <a href="/guides" lang="en">Guides${locale === 'en' ? '' : ' (English)'}</a></p></div>
+    <div><p class="footer-heading">${esc(t.readSite)}</p><ul class="lr-footer-langs">${locales.map(item => `<li><a href="${localizedPath(item.code, 'home')}" lang="${item.hreflang}"${item.code === locale ? ' aria-current="page"' : ''}>${item.nativeLabel}</a></li>`).join('')}</ul></div>
+    <div class="lr-footer-contact"><a href="mailto:samaan-bol@outlook.com">${esc(t.email)} · samaan-bol@outlook.com</a><p>${esc(t.payments)}</p><p class="lr-footer-more"><a href="${localHref(locale, '/about')}">${esc(guideLabels[locale]?.about ?? 'About')}</a> · <a href="${localHref(locale, '/guides')}">${esc(guideLabels[locale]?.guides ?? 'Guides')}</a></p><p class="lr-footer-more">${socialProfiles.map(profile => `<a href="${profile.url}" rel="noopener">${profile.name}</a>`).join(' · ')}</p></div>
   </div>`;
 }
 

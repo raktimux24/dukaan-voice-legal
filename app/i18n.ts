@@ -51,6 +51,17 @@ export function webAppHref(locale: Locale) {
   return `${localizedPath(locale, 'home')}#web`;
 }
 
+/** hreflang map for a page that lives at the same path under every language prefix, such as /about or a guide. */
+export function pathLanguageAlternates(path: string, absoluteUrl: (path: string) => string = (value) => value) {
+  return locales.reduce<Record<string, string>>(
+    (acc, locale) => {
+      acc[locale.hreflang] = absoluteUrl(locale.code === defaultLocale ? path : `/${locale.code}${path}`);
+      return acc;
+    },
+    { 'x-default': absoluteUrl(path) },
+  );
+}
+
 export function localizedLanguageAlternates(page: PageKind, absolute = false, absoluteUrl?: (path: string) => string) {
   return locales.reduce<Record<string, string>>(
     (acc, locale) => {

@@ -1,15 +1,16 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { pathLanguageAlternates } from '../../i18n';
 import { JsonLd } from '../../components/JsonLd';
 import { SubscriptionNav, SubscriptionFooter, AppDownloadLinks } from '../../components/SubscriptionChrome';
 import { HomeEffects } from '../../components/HomeEffects';
-import { absoluteUrl, breadcrumbSchema, businessAddress, organizationSchema, pageMetadata, supportEmailAddress } from '../../seo';
+import { absoluteUrl, breadcrumbSchema, businessAddress, company, organizationSchema, pageMetadata, socialProfiles, supportEmailAddress } from '../../seo';
 
 const path = '/about';
 const title = 'About Samaan Bol — voice billing for kirana and small shops';
 const description = 'Samaan Bol is a voice billing, stock and customer dues app for kirana and other small shops in India, made in Bengaluru. What it does and how to reach us.';
 
-export const metadata: Metadata = pageMetadata({ title, description, path, languageAlternates: false });
+export const metadata: Metadata = pageMetadata({ title, description, path, languages: pathLanguageAlternates(path) });
 
 export default function AboutPage() {
   return <>
@@ -50,9 +51,10 @@ export default function AboutPage() {
         </section>
         <section className="subscription-section">
           <h2>Where we are</h2>
-          <p>Samaan Bol is made in Bengaluru, India.</p>
+          <p>Samaan Bol is made by <a href={company.url} rel="noopener">{company.name}</a> in Bengaluru, India.</p>
           <p>{businessAddress.street}, {businessAddress.locality} {businessAddress.postalCode}, {businessAddress.region}, India</p>
           <p>Email: <a href={`mailto:${supportEmailAddress}`}>{supportEmailAddress}</a> · <Link href="/contact">Contact support</Link></p>
+          <p>Follow Samaan Bol: {socialProfiles.map((profile, index) => <span key={profile.url}>{index ? ' · ' : ''}<a href={profile.url} rel="noopener">{profile.name}</a></span>)}</p>
           <AppDownloadLinks />
         </section>
         <section className="subscription-section">

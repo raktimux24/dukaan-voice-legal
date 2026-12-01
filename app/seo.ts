@@ -6,6 +6,14 @@ export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://samaanbol.sp
 
 export const appStoreUrl = 'https://apps.apple.com/in/app/samaan-bol/id6759739444';
 export const playStoreUrl = 'https://play.google.com/store/apps/details?id=com.samaan.bol';
+/** The company that makes Samaan Bol. */
+export const company = { name: 'Karao Digital', url: 'https://karaodigital.com' };
+/** Samaan Bol's own public profiles, shown in the footer and listed as sameAs. */
+export const socialProfiles = [
+  { name: 'Instagram', url: 'https://www.instagram.com/samaan_bol/' },
+  { name: 'Facebook', url: 'https://www.facebook.com/profile.php?id=61594443663292' },
+  { name: 'YouTube', url: 'https://www.youtube.com/@Samaan-BolVoicePOS' },
+] as const;
 
 export const supportEmailAddress = 'samaan-bol@outlook.com';
 export const businessAddress = {
@@ -158,7 +166,8 @@ export const organizationSchema = {
     areaServed: 'IN',
   },
   areaServed: { '@type': 'Country', name: 'India' },
-  sameAs: [appStoreUrl, playStoreUrl],
+  parentOrganization: { '@type': 'Organization', name: company.name, url: company.url },
+  sameAs: [...socialProfiles.map((profile) => profile.url), appStoreUrl, playStoreUrl],
 };
 
 export function breadcrumbSchema(trail: Array<[name: string, path: string]>) {

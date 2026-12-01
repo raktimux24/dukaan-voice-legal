@@ -22,6 +22,8 @@ Samaan Bol is a billing app made in Bengaluru, India. A shopkeeper speaks, searc
 - [GST billing for a kirana or small shop](https://samaanbol.space/guides/gst-billing-for-small-shops): What to set up before the first GST bill and what to check on each bill.
 - [How to keep stock right](https://samaanbol.space/guides/stock-tracking-for-small-shops): The five things that change stock and how to record each one.
 
+The About page and every guide are also published in Hindi, Bengali, Tamil, Telugu, Marathi, Kannada, Gujarati, Malayalam, Punjabi and Odia, at the same path under the language code, for example https://samaanbol.space/hi/guides.
+
 ## Conditions to keep when describing the product
 
 Voice choices: Hindi, Bengali, Tamil, Telugu, Marathi, Kannada, Gujarati, Malayalam, English and Hinglish. Website reading is available in eleven languages, including Punjabi and Odia; this does not imply Punjabi or Odia voice or app-interface support.
