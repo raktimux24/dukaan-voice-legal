@@ -3,6 +3,8 @@ import { absoluteUrl } from './seo';
 import { defaultLocale, localizedLanguageAlternates, localizedPath, locales, pathLanguageAlternates, type PageKind } from './i18n';
 import { guideLanguageAlternates, guideLocaleCodes, guides } from './content/guides';
 import { compareModified, comparePath, comparisons, hub as compareHub } from './content/comparisons';
+import { shopHref, shopHubPath, shopLocales, shopPagesUpdated, shopSlugs, voicePagePath } from './content/shopPages/slugs';
+import { pathLanguageAlternatesFor } from './i18n';
 
 const pages: Array<{ page: PageKind; changeFrequency: 'weekly' | 'monthly'; priority: number }> = [
   { page: 'home', changeFrequency: 'weekly', priority: 1 },
@@ -56,6 +58,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
         alternates: {
           languages: localizedLanguageAlternates(page, true, absoluteUrl),
         },
+      })),
+    ),
+    // The voice page, the shop-types hub and the eight shop-type pages: English and Hindi only.
+    ...[{ path: voicePagePath, priority: 0.8 }, { path: shopHubPath, priority: 0.7 }, ...shopSlugs.map((slug) => ({ path: `${shopHubPath}/${slug}`, priority: 0.7 }))].flatMap(({ path, priority }) =>
+      shopLocales.map((locale) => ({
+        url: absoluteUrl(shopHref(locale, path)),
+        lastModified: day(shopPagesUpdated),
+        changeFrequency: 'monthly' as const,
+        priority,
+        alternates: { languages: pathLanguageAlternatesFor(path, shopLocales, absoluteUrl) },
       })),
     ),
     ...englishPages.map(({ path, changeFrequency, priority }) => ({

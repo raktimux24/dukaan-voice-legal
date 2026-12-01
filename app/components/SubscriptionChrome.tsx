@@ -8,6 +8,7 @@ import { localHref } from '../content/guidesLocales/types';
 import { languageSwitcher } from '../content/localized';
 import { appStoreUrl, playStoreUrl } from '../seo';
 import { phoneLinkHtml, socialButtonsHtml } from '../content/socialIcons';
+import { hasShopPages, shopHref, shopHubPath, shopNavLabels, voicePagePath } from '../content/shopPages/slugs';
 
 export const appStoreLinkUrl = appStoreUrl;
 export const supportEmail = 'samaan-bol@outlook.com';
@@ -45,6 +46,7 @@ export function SubscriptionNav({ locale = defaultLocale, page, showLanguageSwit
             <li>
               <Link href={pricingHref}>{t.nav.pricing}</Link>
             </li>
+            {hasShopPages(locale) ? <li><Link href={shopHref(locale, shopHubPath)}>{shopNavLabels[locale].shops}</Link></li> : null}
             <li>
               <Link href={localHref(locale, '/guides')}>{guideLabels[locale]?.guides ?? 'Guides'}</Link>
             </li>
@@ -110,6 +112,10 @@ export function SubscriptionFooter({ locale = defaultLocale, page }: ChromeProps
               <li>
                 <Link href={udhaarHref}>{getUdhaarCopy(locale).navLabel}</Link>
               </li>
+              {hasShopPages(locale) ? <>
+                <li><Link href={shopHref(locale, shopHubPath)}>{shopNavLabels[locale].hub}</Link></li>
+                <li><Link href={shopHref(locale, voicePagePath)}>{shopNavLabels[locale].voice}</Link></li>
+              </> : null}
               <li>
                 <Link href={pricingHref}>{t.footer.pricing}</Link>
               </li>

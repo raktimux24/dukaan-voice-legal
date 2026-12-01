@@ -1,0 +1,74 @@
+{
+  "title": "Billing software for mobile shops and electronics stores",
+  "description": "Samaan Bol bills a mobile or electronics shop by scanning the box, with GST invoices for business buyers. No IMEI or warranty tracking. Billing is free.",
+  "h1": "Billing software for mobile and electronics shops",
+  "card": { "name": "Mobile and electronics shops", "summary": "Scan the box, give a GST bill to business buyers, and keep accessories in stock." },
+  "lead": [
+    "Samaan Bol is a billing app for mobile shops and electronics stores: scan the barcode on the box or search the model, check the bill, and take cash or UPI while stock falls. Scanning fits this shop best, because every box carries a barcode and model names are long. Voice helps only with quick accessory sales.",
+    "Barcode and search billing, products and stock are free. Voice billing and udhaar are Premium features with a 7-day trial for eligible new shops, and voice needs internet."
+  ],
+  "sections": [
+    {
+      "h": "What a mobile or electronics shop sells and how to bill it",
+      "blocks": [
+        { "table": {
+          "caption": "Electronics goods, the fastest way to bill each, and what to set up first",
+          "head": ["What you sell", "Fastest way to bill it", "Set up first"],
+          "rows": [
+            ["Boxed phones, earbuds and power banks", "Scan the barcode on the box.", "One product per model and memory option, with MRP and selling price."],
+            ["Accessories: chargers, cables, covers, tempered glass", "Scan, search, or use a short code.", "Unit piece, and a short code for the fast sellers."],
+            ["Appliances: mixers, irons, fans", "Search by model.", "The product’s tax details, if your shop is registered for GST."],
+            ["Small services: glass fitting, data transfer", "Search or use a short code.", "Save it as a product with stock tracking turned off."],
+            ["Cells, bulbs and other small counted items", "Say the count or scan.", "Unit piece, or a pack size for a full box."]
+          ]
+        } }
+      ]
+    },
+    {
+      "h": "A mobile shop bill, worked through",
+      "blocks": [
+        { "p": "A customer buys a phone and three accessories. You scan the four barcodes." },
+        { "table": {
+          "caption": "The bill after four scans (example prices)",
+          "head": ["Item", "Quantity", "Rate", "Amount"],
+          "rows": [
+            ["Smartphone, 6 GB / 128 GB", "1", "₹13,499", "₹13,499"],
+            ["Tempered glass", "1", "₹199", "₹199"],
+            ["Back cover", "1", "₹249", "₹249"],
+            ["20 W charger", "1", "₹599", "₹599"]
+          ],
+          "foot": ["Total", "", "", "₹14,546"]
+        } },
+        { "p": "The customer pays ₹10,000 by UPI and ₹4,546 in cash, recorded as a split payment. You confirm the UPI amount yourself before completing the sale, then share the bill on WhatsApp so the customer has a copy. Stock falls by one for each of the four products. The phone’s IMEI is not captured by the app; write it on the customer’s copy yourself if you need it there." }
+      ]
+    },
+    {
+      "h": "What works well in a mobile or electronics shop",
+      "blocks": [
+        { "ul": [
+          "**Barcode billing on phone and laptop.** Scan with the phone app, or bill in a browser at the counter.",
+          "**GST invoices for business buyers.** A registered shop can add the buyer’s GST details to the invoice at checkout.",
+          "**MRP and selling price side by side.** The printed MRP stays on the product while you sell at your own price.",
+          "**Part cash, part UPI.** One bill can be split across payment methods.",
+          "**Stock by model.** Each model and memory option is its own product, so you can see exactly which one is out.",
+          "**Returns by the owner or manager.** A return is recorded against the original bill and the item goes back into stock."
+        ] }
+      ]
+    },
+    {
+      "h": "What it does not do for a mobile or electronics shop",
+      "blocks": [
+        { "p": "Samaan Bol has no field for a serial number or IMEI, and it does not track warranty. You can add a note to a bill at checkout, but that is a plain note, not a register of which handset went to which customer, and nothing reminds you when a warranty ends. It has no EMI or finance-scheme billing and no exchange or buy-back valuation. It has no repair job cards either. If serial-wise stock is essential to your shop, this is not the right app today." }
+      ]
+    }
+  ],
+  "faqHeading": "Questions mobile shop owners ask",
+  "faq": [
+    { "q": "Which billing software is best for a mobile shop?", "a": "It depends on whether you need IMEI-wise records. Samaan Bol is quick for scanning boxes and accessories, keeps stock by model and makes GST bills for a registered shop. It does not record IMEI or serial numbers, so a shop that needs serial-wise stock should choose software built for that." },
+    { "q": "Can I record the IMEI or serial number on the bill?", "a": "Not in a dedicated field. Samaan Bol has no serial number, IMEI or warranty tracking. You can add a note to a bill, but that is free text, not serial-wise stock." },
+    { "q": "Can I give a GST invoice to a business customer?", "a": "Yes, if your shop is registered for GST and GST billing is set up. Select the customer at checkout and add their GST details to the invoice. The app does not file GST returns." },
+    { "q": "Can a customer pay part by UPI and the rest in cash?", "a": "Yes. Choose split payment at checkout and enter each amount. The app shows a UPI QR for the UPI part; you confirm that the money arrived." },
+    { "q": "Does it work on a laptop at the counter?", "a": "Yes. The same shop opens in a browser, where you bill by search or barcode and print a receipt. Voice billing is in the phone app only." }
+  ],
+  "guides": ["gst-billing-for-small-shops", "how-to-choose-a-billing-app-for-your-shop"]
+}

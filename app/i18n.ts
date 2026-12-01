@@ -62,6 +62,17 @@ export function pathLanguageAlternates(path: string, absoluteUrl: (path: string)
   );
 }
 
+/** The same map for a page published only in some languages, such as the shop-type pages (English and Hindi). */
+export function pathLanguageAlternatesFor(path: string, codes: readonly Locale[], absoluteUrl: (path: string) => string = (value) => value) {
+  return locales.filter((locale) => codes.includes(locale.code)).reduce<Record<string, string>>(
+    (acc, locale) => {
+      acc[locale.hreflang] = absoluteUrl(locale.code === defaultLocale ? path : `/${locale.code}${path}`);
+      return acc;
+    },
+    { 'x-default': absoluteUrl(path) },
+  );
+}
+
 export function localizedLanguageAlternates(page: PageKind, absolute = false, absoluteUrl?: (path: string) => string) {
   return locales.reduce<Record<string, string>>(
     (acc, locale) => {

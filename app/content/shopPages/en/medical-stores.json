@@ -1,0 +1,74 @@
+{
+  "title": "Billing software for medical stores — scan, batch and expiry",
+  "description": "Samaan Bol bills a medical store by barcode or search, keeps batch and expiry on stock, and sells the soonest-expiring batch first. Billing and stock are free.",
+  "h1": "Billing software for medical stores",
+  "card": { "name": "Medical stores", "summary": "Scan strips and bottles, keep batch and expiry on stock, and sell the soonest-expiring batch first." },
+  "lead": [
+    "Samaan Bol is a billing app for a medical store or chemist’s counter: scan or search the product, check the bill, take cash or UPI, and stock falls from the batch that expires soonest. Scanning and search fit a medical store best, because almost everything is packaged and many names sound alike. Voice is useful for a few everyday items, not for the whole counter.",
+    "Barcode and search billing, products, batches and stock are free. Voice billing and udhaar are Premium features with a 7-day trial for eligible new shops, and voice needs internet."
+  ],
+  "sections": [
+    {
+      "h": "What a medical store sells and how to bill it",
+      "blocks": [
+        { "table": {
+          "caption": "Medical store products, the fastest way to bill each, and what to set up first",
+          "head": ["What you sell", "Fastest way to bill it", "Set up first"],
+          "rows": [
+            ["Strips, bottles and tubes with a barcode", "Scan the barcode.", "Save the barcode, MRP, batch number and expiry date when you add the stock."],
+            ["Tablets sold loose from a strip", "Search the product and enter the number of tablets.", "Unit piece (one tablet), with a pack size of 10 for the strip."],
+            ["Items with no readable barcode: small sachets, cut strips", "Search by name or by a short code.", "A short code on the product, such as P5."],
+            ["Everyday items: ORS, sanitary pads, baby food, hand wash", "Scan, or say it for a quick sale.", "Unit piece, with MRP and selling price."],
+            ["Devices: thermometer, BP monitor, glucometer", "Scan or search.", "The product’s tax details, if your shop is registered for GST."]
+          ]
+        } }
+      ]
+    },
+    {
+      "h": "A medical store bill, worked through",
+      "blocks": [
+        { "p": "A customer with a feverish child buys four things. You scan each pack; no typing is needed." },
+        { "table": {
+          "caption": "The bill after four scans (example prices)",
+          "head": ["Item", "Quantity", "Rate", "Amount"],
+          "rows": [
+            ["Paracetamol 500 mg, strip of 10", "1 strip", "₹30", "₹30"],
+            ["ORS sachet", "2", "₹22 each", "₹44"],
+            ["Cough syrup, 100 ml", "1", "₹115", "₹115"],
+            ["Digital thermometer", "1", "₹249", "₹249"]
+          ],
+          "foot": ["Total", "", "", "₹438"]
+        } },
+        { "p": "The customer pays by UPI. The app shows a QR for ₹438, and you complete the sale once you have seen the payment arrive. The paracetamol strip is taken from the batch with the nearest expiry date, so older stock leaves the shelf first." }
+      ]
+    },
+    {
+      "h": "What works well in a medical store",
+      "blocks": [
+        { "ul": [
+          "**Batch and expiry on every lot.** Each time you add or receive stock you can record its batch number and expiry date.",
+          "**Soonest expiry sells first.** By default a sale draws from the batch that expires soonest, without you choosing a batch.",
+          "**A list of what is about to expire.** The stock report shows items expiring within 7, 30 and 60 days, so you can return or clear them in time. The free plan shows a shorter list.",
+          "**MRP and selling price kept apart.** The printed MRP is stored with the product, and you can sell below it.",
+          "**Strips and tablets from one stock.** Receive stock in strips and sell single tablets; the count stays in tablets.",
+          "**GST-enabled billing for a registered shop.** Tax details sit on each product. The app does not file returns. [What to set up for GST](/guides/gst-billing-for-small-shops)."
+        ] }
+      ]
+    },
+    {
+      "h": "What it does not do for a medical store",
+      "blocks": [
+        { "p": "Samaan Bol is a billing and stock app, not pharmacy management software. It does not record prescriptions or doctor and patient details, and it has no register for Schedule H or other controlled medicines. Keep those records the way the law requires. It does not warn you at the counter that a pack is near expiry or expired; the expiry list is something you check yourself. You are not asked to pick a batch on the bill. And because many medicine names sound alike, do not rely on voice for medicines: scan or search, then read the bill." }
+      ]
+    }
+  ],
+  "faqHeading": "Questions medical store owners ask",
+  "faq": [
+    { "q": "How do I make a bill in a medical store on my phone?", "a": "Save your products with their barcodes and prices, then scan each pack with the phone camera or search it by name. Check the bill, choose cash or UPI, and complete the sale. Stock falls for each item sold." },
+    { "q": "Does Samaan Bol track expiry dates?", "a": "Yes, on stock. Each batch can carry a batch number and an expiry date, sales draw from the soonest-expiring batch first, and a report lists what expires within 7, 30 and 60 days. It does not warn you at the counter when a pack is near expiry." },
+    { "q": "Can I sell loose tablets from a strip?", "a": "Yes. Save the product with the unit piece, meaning one tablet, and a pack size of 10 for the strip. Stock is received in strips and counted in tablets, and the price is per tablet." },
+    { "q": "Can I make GST bills for a medical store?", "a": "If your shop is registered, you can turn on GST billing and set tax details on each product. GST billing is included in the free plan. The app prepares bills and exports for review; it does not file GST returns." },
+    { "q": "Should a medical store use voice billing?", "a": "Mostly no. Packaged medicines with similar names are quicker and safer to scan or search. Voice can help for a quick sale of everyday items such as ORS or hand wash." }
+  ],
+  "guides": ["gst-billing-for-small-shops", "stock-tracking-for-small-shops"]
+}

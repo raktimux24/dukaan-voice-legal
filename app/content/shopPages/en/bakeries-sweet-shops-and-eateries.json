@@ -1,0 +1,75 @@
+{
+  "title": "Billing software for bakeries, sweet shops and eateries — counter billing",
+  "description": "Samaan Bol is counter billing for bakeries, sweet shops and eateries: say items by weight or piece. Table orders and kitchen tickets are not supported.",
+  "h1": "Billing software for bakeries, sweet shops and eateries",
+  "card": { "name": "Bakeries, sweet shops and eateries", "summary": "Say items sold by weight or piece at a fast counter. Counter billing only." },
+  "lead": [
+    "Samaan Bol is a counter billing app for bakeries, sweet shops and small eateries: you say what the customer took, by weight or by piece, check the bill, and take cash or UPI. Speaking fits this counter best, because sweets and namkeen are weighed, snacks are counted, and almost nothing carries a barcode.",
+    "Restaurants and eateries can bill at the counter. Table orders and kitchen tickets are not supported. Everyday billing and stock are free; voice billing is a Premium feature with a 7-day trial for eligible new shops, and it needs internet."
+  ],
+  "sections": [
+    {
+      "h": "What a food counter sells and how to bill it",
+      "blocks": [
+        { "table": {
+          "caption": "Food counter items, the fastest way to bill each, and what to set up first",
+          "head": ["What you sell", "Fastest way to bill it", "Set up first"],
+          "rows": [
+            ["Sweets and namkeen by weight", "Say the weight: “aadha kilo kaju katli”.", "Unit kg, with a price per kilo."],
+            ["Snacks and bakery items by the piece: samosa, puff, pastry", "Say the count.", "Unit piece."],
+            ["Packed goods: rusk, biscuits, cold drinks", "Scan the barcode if there is one, otherwise say it.", "The barcode saved once, and an expiry date on the stock if you want it listed."],
+            ["Food made to order: tea, dosa, a plate of chole bhature", "Say it or tap it from search.", "Save it as a product with stock tracking turned off."],
+            ["Cakes by weight, eggs and buns by the dozen", "Say the weight or the dozens.", "Unit kg or dozen."]
+          ]
+        } }
+      ]
+    },
+    {
+      "h": "A sweet shop bill, worked through",
+      "blocks": [
+        { "p": "It is the evening rush. A customer points at the counter and asks for four things. You weigh the sweets and say:" },
+        { "said": "आधा किलो काजू कतली, ढाई सौ ग्राम मोतीचूर लड्डू, छह समोसे और एक रस्क का पैकेट।", "note": "Weights are said in kilos or grams; the app works out the amount from the price per kilo." },
+        { "table": {
+          "caption": "The bill the app shows you to check (example prices)",
+          "head": ["Item", "Quantity", "Rate", "Amount"],
+          "rows": [
+            ["Kaju katli", "500 g", "₹900 per kg", "₹450"],
+            ["Motichoor laddu", "250 g", "₹360 per kg", "₹90"],
+            ["Samosa", "6", "₹15 each", "₹90"],
+            ["Rusk, packet", "1", "₹45", "₹45"]
+          ],
+          "foot": ["Total", "", "", "₹675"]
+        } },
+        { "p": "The customer scans the UPI QR for ₹675. You see the payment arrive, complete the sale, and move to the next person. If you track stock for the sweets, it falls by 500 g and 250 g; the samosas, saved without stock tracking, are simply billed." }
+      ]
+    },
+    {
+      "h": "What works well at a food counter",
+      "blocks": [
+        { "ul": [
+          "**Weights the way you say them.** “Aadha kilo” and “dhai sau gram” are billed against a price per kilo, with no mental arithmetic.",
+          "**Fresh items without a stock count.** Turn stock tracking off for food made through the day, and it bills without asking how many are left.",
+          "**Expiry dates on packed stock.** Give a batch of rusk or bread an expiry date, and the app sells the soonest-expiring batch first and lists what is about to expire.",
+          "**A UPI QR for each bill.** The QR carries the bill amount. You confirm the payment before completing the sale.",
+          "**Two people, one shop.** A helper on a second phone can bill at the same counter during a festival rush.",
+          "**The day’s totals.** Cash and UPI totals for today are already added up when you close."
+        ] }
+      ]
+    },
+    {
+      "h": "What it does not do for a food business",
+      "blocks": [
+        { "p": "Samaan Bol bills at the counter and nothing more for a restaurant. It has no tables, no running orders that stay open while people eat, no kitchen tickets and no waiter screens. It has no recipes either: selling a kilo of laddu does not reduce your sugar or besan stock, so raw materials are not tracked through what you make. It does not connect to a weighing scale; you weigh and then say the weight. It does not take advance orders with a delivery date, such as a cake for Saturday. A sit-down restaurant needs restaurant software; a counter that sells and takes payment in one step fits well." }
+      ]
+    }
+  ],
+  "faqHeading": "Questions food shop owners ask",
+  "faq": [
+    { "q": "Can I use Samaan Bol for a restaurant?", "a": "Only for billing at the counter. Restaurants and eateries can bill at the counter. Table orders and kitchen tickets are not supported." },
+    { "q": "Which billing software suits a bakery or sweet shop?", "a": "One that is quick for goods sold by weight and by piece, because little in the shop has a barcode. Samaan Bol lets you say the weight and the item and checks the amount against your price per kilo. It does not track raw materials or recipes." },
+    { "q": "Can I bill sweets by weight by speaking?", "a": "Yes. Say the weight and the sweet, for example “aadha kilo kaju katli”, and the app prepares the line from your price per kilo. You weigh the sweets yourself; there is no weighing-scale connection. Voice is a Premium feature and needs internet." },
+    { "q": "Do I have to keep stock for tea and fresh snacks?", "a": "No. Save those items with stock tracking turned off. They can be billed any number of times without a stock count, while packed goods on the same bill still reduce stock." },
+    { "q": "Does it print a kitchen order ticket (KOT)?", "a": "No. Samaan Bol has no kitchen tickets and no table orders. It makes the customer’s bill at the counter." }
+  ],
+  "guides": ["voice-billing-for-kirana", "how-to-choose-a-billing-app-for-your-shop"]
+}

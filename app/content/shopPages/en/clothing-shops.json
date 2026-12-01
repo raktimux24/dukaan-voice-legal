@@ -1,0 +1,74 @@
+{
+  "title": "Billing software for cloth and garment shops — scan or search",
+  "description": "Samaan Bol bills a garment or footwear shop by scanning the tag or by search, with each size saved as its own product. Billing and stock are free.",
+  "h1": "Billing software for cloth and garment shops",
+  "card": { "name": "Clothing shops", "summary": "Scan the tag or search, with each size and colour saved as its own product." },
+  "lead": [
+    "Samaan Bol is a billing app for garment, readymade and footwear shops: scan the tag or search the item, check the bill, and take cash or UPI while stock falls for that exact size. Scanning fits a clothing shop best. Voice suits only a small counter with a short list of items.",
+    "Barcode and search billing, products and stock are free. Voice billing and udhaar are Premium features with a 7-day trial for eligible new shops, and voice needs internet."
+  ],
+  "sections": [
+    {
+      "h": "What a clothing shop sells and how to bill it",
+      "blocks": [
+        { "table": {
+          "caption": "Clothing shop goods, the fastest way to bill each, and what to set up first",
+          "head": ["What you sell", "Fastest way to bill it", "Set up first"],
+          "rows": [
+            ["Readymade garments with a barcode tag: shirts, jeans, kurtis", "Scan the tag.", "Save each size, and each colour if you track it, as its own product with its barcode."],
+            ["Garments with no barcode", "Create a barcode in the app, print it and tag the piece. Or search by name.", "Use Product barcodes to generate codes, up to 100 products at a time."],
+            ["Footwear by size", "Scan the box, or search “chappal 8”.", "One product per size."],
+            ["Innerwear, socks and handkerchiefs", "Search or use a short code.", "Unit piece or pack."],
+            ["Cloth cut from the roll", "Not supported by the metre.", "See what it does not do, below."]
+          ]
+        } }
+      ]
+    },
+    {
+      "h": "A clothing bill, worked through",
+      "blocks": [
+        { "p": "A customer picks a shirt, a pair of jeans and three pairs of socks, and asks for a little off. You scan the three tags and set the sock quantity to three." },
+        { "table": {
+          "caption": "The bill after scanning (example prices)",
+          "head": ["Item", "Quantity", "Rate", "Amount"],
+          "rows": [
+            ["Men’s cotton shirt, size 40", "1", "₹799", "₹799"],
+            ["Jeans, size 32", "1", "₹1,199", "₹1,199"],
+            ["Cotton socks, pair", "3", "₹60 each", "₹180"],
+            ["Discount on the bill", "", "", "−₹78"]
+          ],
+          "foot": ["Total", "", "", "₹2,100"]
+        } },
+        { "p": "The items add up to ₹2,178, and a ₹78 discount on the bill brings it to ₹2,100. The customer pays ₹1,000 in cash and ₹1,100 by UPI, recorded as a split payment. Stock falls by one for the size 40 shirt and the size 32 jeans, not for the other sizes." }
+      ]
+    },
+    {
+      "h": "What works well in a clothing shop",
+      "blocks": [
+        { "ul": [
+          "**Scanning on the phone or the laptop.** Scan tags with the phone app, or bill in a browser at the cash counter.",
+          "**Barcodes for untagged stock.** The app can create its own barcode for a product and save it as an image for you to print on labels.",
+          "**Stock by size.** Because each size is its own product, you can see that size 40 is out while size 42 has six left.",
+          "**Discounts and a bargained price.** Give a discount on the whole bill, or edit the price of one line.",
+          "**Returns that restore stock.** An owner or manager can record a return against a bill, and the returned pieces go back into stock.",
+          "**Loading a long list.** Products can be imported from an Excel or CSV file and reviewed before they are saved."
+        ] }
+      ]
+    },
+    {
+      "h": "What it does not do for a clothing shop",
+      "blocks": [
+        { "p": "Samaan Bol has no size and colour variants. A shirt in five sizes is five products, each with its own price, stock and barcode; there is no size grid and no single product that holds them all. It has no metre unit, so cloth cut from the roll, such as suiting or saree fall, cannot be billed by length. An exchange is not one step: record the return, then make a new bill. The app gives you barcode images; printing them on labels is up to you. Voice billing is rarely the quick way here, because sizes and colours are easier to scan than to say." }
+      ]
+    }
+  ],
+  "faqHeading": "Questions clothing shop owners ask",
+  "faq": [
+    { "q": "Which billing software is best for a cloth or garment shop?", "a": "For readymade garments, one that scans tags quickly and keeps stock by size. Samaan Bol does both on a phone or a laptop. If you need a size and colour grid on one product, or billing by the metre, it is not the right choice today." },
+    { "q": "How do I handle sizes and colours?", "a": "Save each size as a separate product, for example “Cotton shirt blue 40”, and each colour too if you want its stock counted separately. Each gets its own barcode and stock. Importing the list from Excel saves typing." },
+    { "q": "My clothes have no barcode. Can I still scan?", "a": "Yes. An owner or manager can generate a barcode for any product in the app and save it as an image. Print it on your own labels, tag the piece, and scan it at the counter." },
+    { "q": "Can I bill cloth by the metre?", "a": "No. There is no metre unit in Samaan Bol. It suits readymade garments and footwear sold by the piece." },
+    { "q": "How do returns and exchanges work?", "a": "An owner or manager opens the bill and records a return, and the piece goes back into stock. For an exchange, record the return and then bill the new item." }
+  ],
+  "guides": ["how-to-choose-a-billing-app-for-your-shop", "gst-billing-for-small-shops"]
+}

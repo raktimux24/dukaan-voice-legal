@@ -25,7 +25,22 @@ Restaurants and eateries can bill at the counter. Table orders and kitchen ticke
 - [Pricing as plain text](https://samaanbol.space/pricing.md): Plans, prices, limits and conditions in Markdown.
 - [Udhaar on the bill](https://samaanbol.space/udhaar): How a credit sale stays attached to the customer and the bill. Udhaar is a Premium feature.
 - [Contact](https://samaanbol.space/contact): Product support.
+- [What is voice billing](https://samaanbol.space/voice-billing): Definition, how it works step by step, the nine spoken languages, a comparison with typing, barcode and paper, and its limits. Also in Hindi at https://samaanbol.space/hi/voice-billing.
 - [Refund policy](https://samaanbol.space/refund-policy): Subscription payments, cancellation and refund timelines.
+
+## Shop types
+
+One page for each of the eight shop types. Each says which way of billing fits (speaking, scanning or searching), gives a worked bill, and states what the app does not do for that shop. Everyday billing and stock are free for every shop type; voice billing is Premium. All of these pages are also published in Hindi under https://samaanbol.space/hi/billing-app-for.
+
+- [All shop types](https://samaanbol.space/billing-app-for): Which way of billing fits which shop.
+- [Kirana and general stores](https://samaanbol.space/billing-app-for/kirana-and-general-stores): Speak loose goods by weight, scan packets, udhaar on the bill. No weighing-scale connection.
+- [Medical stores](https://samaanbol.space/billing-app-for/medical-stores): Scan or search. Batch number and expiry on stock; the soonest-expiring batch sells first. No prescription records, no controlled-drug register, no expiry warning at the counter.
+- [Hardware shops](https://samaanbol.space/billing-app-for/hardware-shops): Speak counted and weighed items, search sizes. Stock can be received by the box. One selling unit and price per product; no metre or foot unit.
+- [Clothing shops](https://samaanbol.space/billing-app-for/clothing-shops): Scan the tag or search. Each size and colour is a separate product; there are no variants and no metre unit.
+- [Mobile and electronics shops](https://samaanbol.space/billing-app-for/mobile-and-electronics-shops): Scan the box. GST invoices for business buyers of a registered shop. No serial number, IMEI or warranty tracking.
+- [Stationery and book shops](https://samaanbol.space/billing-app-for/stationery-and-book-shops): Speak many small items, scan books. Photocopies bill as a line with no stock. No book sets or bundles.
+- [Bakeries, sweet shops and eateries](https://samaanbol.space/billing-app-for/bakeries-sweet-shops-and-eateries): Counter billing by weight or piece. Table orders and kitchen tickets are not supported. No recipes or raw-material tracking.
+- [Repair and service shops](https://samaanbol.space/billing-app-for/repair-and-service-shops): A job is billed as a service line with stock tracking off, with spare parts from stock on the same bill. No job cards or repair status tracking.
 
 ## Guides
 

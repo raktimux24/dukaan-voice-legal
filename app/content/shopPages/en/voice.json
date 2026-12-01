@@ -1,0 +1,86 @@
+{
+  "title": "Voice billing: how to make a bill by speaking — Samaan Bol",
+  "description": "Voice billing means saying the items and letting the app write the bill. How it works, the nine spoken languages, its limits, and how it compares with typing.",
+  "h1": "Voice billing: how to make a bill by speaking",
+  "lead": [
+    "Voice billing is a way of making a shop bill by saying the items and quantities aloud instead of typing or scanning them. A voice billing app turns what you said into a draft bill, matched to the products and prices saved in your shop, and you check it before it is saved.",
+    "Samaan Bol is a voice billing app for small shops in India. You say the items in one of nine languages, check the bill, and choose cash, UPI or udhaar. Stock updates with the sale, and the same shop opens on a phone and in a browser. Everyday billing and stock are free. Voice is a Premium feature with a 7-day trial for eligible new shops."
+  ],
+  "sections": [
+    {
+      "h": "How voice billing works",
+      "blocks": [
+        { "p": "A voice bill is made in five steps: save your products, speak, let the app match, check, and take payment. The app never saves a bill from speech alone. You confirm every bill." },
+        { "ol": [
+          "**Save your products once.** Each product needs a name, a unit and a selling price. Voice can only bill products that are already saved in your shop.",
+          "**Tap the microphone and say the sale.** Say the items and quantities the way you would say them to a helper. One recording can run for up to 30 seconds, so several items fit in one go.",
+          "**The app matches what you said.** Your speech is turned into text, then each item is matched to a product in your list. A quantity such as 250 grams is worked out against a price per kilo. If two products fit what you said, the app asks “Which one?” and waits for you to choose.",
+          "**Check the bill.** Read the items, quantities and prices. Change or remove anything that was heard wrong.",
+          "**Choose cash, UPI or udhaar and complete the sale.** Stock for each item falls with the completed sale. You can share the bill on WhatsApp."
+        ] },
+        { "said": "Do kilo chawal, ek kilo cheeni, aadha kilo arhar dal aur do sabun.", "note": "An example of a sale spoken in Hindi: 2 kg rice, 1 kg sugar, 500 g arhar dal and two soaps. It is an example, not a promise that every sentence is recognised." },
+        { "p": "You can also say the customer’s name and how they are paying. The app fills these in on the bill for you to check; it does not collect or confirm any payment. [The voice billing guide shows a full sale with screenshots](/guides/voice-billing-for-kirana)." }
+      ]
+    },
+    {
+      "h": "Which languages you can speak a bill in",
+      "blocks": [
+        { "p": "Samaan Bol takes spoken sales in nine languages: Hindi, Bengali, Tamil, Telugu, Marathi, Kannada, Gujarati, Malayalam and English. Hindi mixed with English, often called Hinglish, is also a voice choice." },
+        { "ul": [
+          "You choose the voice language in the app, and you can change it later.",
+          "Product names stay as you saved them, so say a product the way it is written in your shop’s list.",
+          "The website can also be read in Punjabi and Odia. Those two are reading languages only, not voice languages."
+        ] }
+      ]
+    },
+    {
+      "h": "Speaking, typing, barcode and paper compared",
+      "blocks": [
+        { "p": "Speaking is quickest for loose and counted goods, scanning is quickest for packaged goods with a barcode, and typing or search works for everything but is slower on a long bill. Most shops use two or three of these together." },
+        { "table": {
+          "caption": "Four ways to make a shop bill",
+          "head": ["What to compare", "Speaking", "Typing or search", "Barcode scan", "Paper bill book"],
+          "rows": [
+            ["Works best for", "Loose goods sold by weight or count, and several items said at once.", "Any saved product.", "Packaged goods with a printed barcode.", "A shop with few sales and nothing to track."],
+            ["Needs internet", "Yes.", "The phone app keeps billing through a network gap and syncs the sale later.", "Same as typing or search.", "No."],
+            ["Needs products saved first", "Yes.", "Yes.", "Yes, with the barcode saved once.", "No."],
+            ["Stock falls with the bill", "Yes.", "Yes.", "Yes.", "No. Stock is counted by hand."],
+            ["Where it works in Samaan Bol", "Phone app.", "Phone app and browser.", "Phone app and browser.", "Not applicable."],
+            ["Plan", "Premium, with a 7-day trial.", "Free.", "Free.", "Not applicable."],
+            ["Watch out for", "Noise and products with similar names. Read the bill before saving it.", "Slow when a customer buys many items.", "Loose items have no barcode.", "No totals, no stock and no list of who owes you."]
+          ]
+        } },
+        { "p": "Voice is not the fastest method for every shop. A medical store, a mobile shop or a clothing shop sells mostly packaged or tagged goods and will mostly scan or search. [See which way of billing fits each of the eight shop types](/billing-app-for)." }
+      ]
+    },
+    {
+      "h": "What voice billing does not do",
+      "blocks": [
+        { "p": "Voice billing has clear limits, and it is better to know them before relying on it at a busy counter." },
+        { "ul": [
+          "**It needs internet.** Speech is processed online. Without a connection, bill by search or barcode instead.",
+          "**It works in the phone app only.** In a browser on a laptop you bill by search or barcode.",
+          "**It only knows your own products.** An item that is not saved in your shop cannot be billed by voice until you add it.",
+          "**It can mishear.** Shop noise, pronunciation and similar product names all affect the result, which is why every bill is shown to you before it is saved.",
+          "**It does not take payment.** Showing a UPI QR does not confirm that money arrived. You confirm each payment yourself.",
+          "**It is a Premium feature.** Billing by search and barcode is free; voice needs Premium or an active trial."
+        ] }
+      ]
+    },
+    {
+      "h": "Which shops voice billing suits",
+      "blocks": [
+        { "p": "Voice billing suits a counter where goods are weighed, counted or asked for by name: kirana and general stores, sweet shops and bakeries, stationery counters and hardware shops. It suits shops with long lists of packaged, similar-sounding products less. Those shops scan or search for most sales and speak only the odd loose item." }
+      ]
+    }
+  ],
+  "faqHeading": "Questions about voice billing",
+  "faq": [
+    { "q": "What is voice billing?", "a": "Voice billing is making a shop bill by saying the items and quantities instead of typing or scanning them. The app turns your speech into a draft bill using the products and prices saved in your shop. You check the bill and then complete the sale." },
+    { "q": "How does a voice billing app work?", "a": "You tap the microphone and say the sale. The app converts the speech to text, matches each item to a product in your shop, and works out the amount from your saved prices. You review the bill, choose cash, UPI or udhaar, and complete it." },
+    { "q": "Which languages can I speak a bill in?", "a": "In Samaan Bol you can speak a bill in Hindi, Bengali, Tamil, Telugu, Marathi, Kannada, Gujarati, Malayalam and English. Hindi mixed with English (Hinglish) is also supported. Punjabi and Odia are available for reading the website, not for voice." },
+    { "q": "Is voice billing accurate in a noisy shop? What if it hears the wrong item?", "a": "Noise, pronunciation and similar product names can cause mistakes, so no voice billing app is right every time. Samaan Bol shows the bill before it is saved, and asks “Which one?” when more than one product fits what you said. You correct or remove any wrong line, or search for the item by hand." },
+    { "q": "Does voice billing work without internet?", "a": "No. Speech is processed online, so voice billing needs an internet connection. Without one you can still bill by search or barcode in the phone app, and those sales sync when the connection returns." },
+    { "q": "Is voice billing free?", "a": "Billing by search and barcode is free in Samaan Bol, along with products and stock. Voice billing is part of Premium, which costs ₹499 a month or ₹3,999 a year per shop. Eligible new shops get a 7-day Premium trial without a card." }
+  ]
+}
