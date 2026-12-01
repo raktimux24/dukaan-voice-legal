@@ -58,6 +58,7 @@ export default function GstBillingGuide() {
       <section className="subscription-section">
         <h2>What the app will not do</h2>
         <p>Samaan Bol does not decide whether your shop must register for GST, does not choose tax rates for you and does not file returns. No blanket GST compliance claim is made. Those decisions and filings stay with you and your tax adviser. <Link href="/guides/how-to-choose-a-billing-app-for-your-shop">See what else to check when choosing a billing app</Link>.</p>
+        <p><strong>Official sources.</strong> For registration, read CBIC’s <a href="https://cbic-gst.gov.in/faqs-user-manual-new-gst-registration.html" rel="noopener">FAQs and user manuals on GST registration</a>. For tax rates, start from CBIC’s <a href="https://cbic-gst.gov.in/gst-goods-services-rates.html" rel="noopener">GST goods and services rates page</a>, which sends you on to CBIC’s tax information website. A shop that is not registered can still bill: <Link href="/guides/how-to-make-a-bill-without-a-gst-number">see how to make a bill without a GST number</Link>.</p>
       </section>
     </GuideArticle>
   );

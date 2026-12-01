@@ -5,7 +5,7 @@ import { GuideCard } from './GuideCard';
 import { SubscriptionNav, SubscriptionFooter, AppDownloadLinks } from './SubscriptionChrome';
 import { HomeEffects } from './HomeEffects';
 import { LanguageSelectEffects } from './LanguageSelectEffects';
-import { guides, type Guide } from '../content/guides';
+import { guideLocaleCodes, guides, type Guide } from '../content/guides';
 import { absoluteUrl, breadcrumbSchema, company, faqPageSchema, guideAuthor, organizationSchema } from '../seo';
 
 const displayDate = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
@@ -34,7 +34,7 @@ export function GuideArticle({ guide, description, lead, faq, faqHeading, childr
       author: guideAuthor,
       publisher: { '@id': absoluteUrl('/#organization') }, datePublished: guide.published, dateModified: guide.modified,
     }, breadcrumbSchema([['Samaan Bol', '/'], ['Guides', '/guides'], [guide.title, guide.path]]), faqPageSchema(faq)]} />
-    <SubscriptionNav page="home" path={guide.path} />
+    <SubscriptionNav page="home" path={guide.path} locales={guideLocaleCodes(guide.path)} />
     <main className="subscription-main guide-main gd gd--article">
       <article>
         <header className="gd-hero">
