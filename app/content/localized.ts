@@ -12,6 +12,8 @@ import { applyPrivacyDisclosures } from './privacy-disclosure-html';
 import { termsHtml } from './terms';
 import { guideLabels } from './guidesLocales/labels';
 import { localHref } from './guidesLocales/types';
+import { guidesFor } from './guides';
+import { guideTitles } from './guidesLocales/labels';
 import { socialButtonsHtml } from './socialIcons';
 
 /** Links to the guides hub and the About page, in the reader's language. */
@@ -19,6 +21,20 @@ function guideNavItems(locale: Locale, aboutFirst = false) {
   const guides = `<li><a href="${localHref(locale, '/guides')}">${guideLabels[locale]?.guides ?? 'Guides'}</a></li>`;
   const about = `<li><a href="${localHref(locale, '/about')}">${guideLabels[locale]?.about ?? 'About'}</a></li>`;
   return aboutFirst ? about + guides : guides + about;
+}
+
+/** The guides the home page points to, most useful first; the first four published in the reader's language are shown. */
+const homeGuides = ['voice-billing-for-kirana', 'how-to-make-a-bill-on-your-phone', 'gst-billing-for-small-shops', 'stock-tracking-for-small-shops', 'how-to-choose-a-billing-app-for-your-shop'];
+
+/** A short list of guides before the footer, then the way to all of them. */
+function guideDiscoveryHtml(locale: Locale) {
+  const published = guidesFor(locale);
+  const links = homeGuides.flatMap((slug) => {
+    const guide = published.find((item) => item.path === `/guides/${slug}`);
+    return guide ? [`<li><a href="${localHref(locale, guide.path)}">${guideTitles[locale]?.[slug] ?? guide.title} →</a></li>`] : [];
+  }).slice(0, 4);
+  const label = guideLabels[locale]?.guides ?? 'Guides';
+  return `<section class="guide-discovery" aria-label="${label}"><div class="container"><ul class="guide-discovery-list">${links.join('')}</ul><a class="guide-discovery-all" href="${localHref(locale, '/guides')}">${label} →</a></div></section>`;
 }
 import { translatedHtml } from './translated';
 import { getSubscriptionStrings } from './subscriptionStrings';
@@ -34,12 +50,14 @@ const englishHtml: Record<ContentPageKind, string> = {
 };
 
 /** `path` is for pages that sit at the same path under every language prefix, such as /about or a guide. */
-export function languageSwitcher(locale: Locale, page: PageKind, path?: string) {
+/** `only` limits the menu to the languages a page is published in. */
+export function languageSwitcher(locale: Locale, page: PageKind, path?: string, only?: readonly Locale[]) {
   const currentLocale = locales.find((item) => item.code === locale) ?? locales[0];
   const homeSlots = getLocaleHomeSlots(locale);
   const languageLabel = homeSlots?.chromeLanguage ?? 'Language';
   const selectLanguage = homeSlots?.ariaSelectLanguage ?? 'Select language';
   const options = locales
+    .filter((item) => !only || only.includes(item.code))
     .map((item) => {
       const selected = item.code === locale ? ' aria-current="true"' : '';
       return `<a class="language-option" href="${path ? (item.code === defaultLocale ? path : `/${item.code}${path}`) : localizedPath(item.code, page)}"${selected}>
@@ -195,7 +213,7 @@ function adaptHome(html: string, locale: Locale) {
     .replace(/<div class="lang-grid reveal">[\s\S]*?<\/div>/, `<div class="lang-grid reveal">${locales.map(item => `<a class="lang-chip" href="${localizedPath(item.code, 'home')}" lang="${item.hreflang}">${item.nativeLabel}</a>`).join('')}</div>`)
 
     .replace('</nav>', '</nav><main id="main-content">')
-    .replace('<footer>', `${productAnswersHtml(locale)}<section class="guide-discovery"><div class="container"><a href="${localHref(locale, '/guides/voice-billing-for-kirana')}">${guideLabels[locale]?.voiceGuide ?? 'How to use voice billing in your shop'} →</a></div></section></main><footer>`)
+    .replace('<footer>', `${productAnswersHtml(locale)}${guideDiscoveryHtml(locale)}</main><footer>`)
     .replace(/(<section class="web-section"[\s\S]*?<p class="section-sub">)[\s\S]*?(<\/p>)/, (_match, before, after) => `${before}${offerCorrections[locale].laptopAnswer}${after}`)
     .replace(/<h4>/g, '<h2>').replace(/<\/h4>/g, '</h2>')
     .replace(/(<div class="footer-col">\s*)<h2>([^<]*)<\/h2>/g, '$1<p class="footer-heading">$2</p>')

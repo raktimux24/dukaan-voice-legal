@@ -18,6 +18,11 @@ import hiChoose from './hi/choose.json';
 import hiVoice from './hi/voice.json';
 import hiGst from './hi/gst.json';
 import hiStock from './hi/stock.json';
+import hiPhoneBill from './hi/phoneBill.json';
+import hiNoGstBill from './hi/noGstBill.json';
+import hiWhatsappBill from './hi/whatsappBill.json';
+import hiMachineOrApp from './hi/machineOrApp.json';
+import hiStockRegister from './hi/stockRegister.json';
 import knCommon from './kn/common.json';
 import knAbout from './kn/about.json';
 import knChoose from './kn/choose.json';
@@ -64,7 +69,7 @@ import teStock from './te/stock.json';
 export const guideLocales = {
   bn: { common: bnCommon, about: bnAbout, choose: bnChoose, voice: bnVoice, gst: bnGst, stock: bnStock },
   gu: { common: guCommon, about: guAbout, choose: guChoose, voice: guVoice, gst: guGst, stock: guStock },
-  hi: { common: hiCommon, about: hiAbout, choose: hiChoose, voice: hiVoice, gst: hiGst, stock: hiStock },
+  hi: { common: hiCommon, about: hiAbout, choose: hiChoose, voice: hiVoice, gst: hiGst, stock: hiStock, phoneBill: hiPhoneBill, noGstBill: hiNoGstBill, whatsappBill: hiWhatsappBill, machineOrApp: hiMachineOrApp, stockRegister: hiStockRegister },
   kn: { common: knCommon, about: knAbout, choose: knChoose, voice: knVoice, gst: knGst, stock: knStock },
   ml: { common: mlCommon, about: mlAbout, choose: mlChoose, voice: mlVoice, gst: mlGst, stock: mlStock },
   mr: { common: mrCommon, about: mrAbout, choose: mrChoose, voice: mrVoice, gst: mrGst, stock: mrStock },

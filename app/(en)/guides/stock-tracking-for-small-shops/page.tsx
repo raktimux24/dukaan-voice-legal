@@ -52,7 +52,7 @@ export default function StockTrackingGuide() {
       </section>
       <section className="subscription-section">
         <h2>Count a little, often</h2>
-        <p>A full stock count is a day’s work that most shops put off. Count ten products a day instead, starting with the fast sellers and anything expensive. Where the count differs from the app, correct the quantity. Over a month you will have checked the whole shop.</p>
+        <p>A full stock count is a day’s work that most shops put off. Count ten products a day instead, starting with the fast sellers and anything expensive. Where the count differs from the app, correct the quantity. Over a month you will have checked the whole shop. Moving over from a paper register? <Link href="/guides/how-to-keep-a-stock-register-on-your-phone">See how to keep a stock register on your phone</Link>.</p>
         <p>Review low-stock and near-expiry items when you plan a purchase. The suggestions are a starting list for your own judgement. They depend on the records you have kept and they do not place orders.</p>
       </section>
       <section className="subscription-section">

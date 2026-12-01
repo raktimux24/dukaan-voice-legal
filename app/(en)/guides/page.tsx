@@ -11,7 +11,7 @@ import { absoluteUrl, breadcrumbSchema, organizationSchema, pageMetadata } from 
 
 const path = '/guides';
 const title = 'Guides for shop owners — Samaan Bol';
-const description = 'Practical guides on billing, GST bills, stock and choosing a billing app, for small shops in India.';
+const description = 'Practical guides on making and sending bills, GST bills, stock and choosing a billing app, for small shops in India.';
 
 export const metadata: Metadata = pageMetadata({ title, description, path, languages: pathLanguageAlternates(path) });
 

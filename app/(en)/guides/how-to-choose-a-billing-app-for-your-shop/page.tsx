@@ -46,7 +46,7 @@ export default function ChooseBillingAppGuide() {
           <tr><th scope="row">Can the customer get a copy?</th><td>Tear out a slip.</td><td>Share the bill on WhatsApp or print it.</td></tr>
           <tr><th scope="row">What does it cost me?</th><td>The price of a notebook.</td><td>A phone you already own. Some features are paid.</td></tr>
         </tbody></table></div>
-        <p>The app’s numbers are only as good as what is recorded. If a sale is not billed, it is missing from the totals and the stock, exactly as it would be in a notebook.</p>
+        <p>The app’s numbers are only as good as what is recorded. If a sale is not billed, it is missing from the totals and the stock, exactly as it would be in a notebook. Weighing up a counter machine instead? <Link href="/guides/billing-machine-or-billing-app">See billing machine or billing app</Link>.</p>
       </section>
       <section className="subscription-section">
         <h2>Eight things to check before you choose</h2>

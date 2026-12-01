@@ -36,8 +36,13 @@ Every guide is written by Karao Digital (https://karaodigital.com), the company 
 - [Voice billing guide](https://samaanbol.space/guides/voice-billing-for-kirana): Review products, quantities and prices before completing a sale. Phone-app voice needs internet. Use search or barcode scanning for browser billing.
 - [GST billing for your shop](https://samaanbol.space/guides/gst-billing-for-small-shops): What to set up before the first GST bill and what to check on each bill.
 - [How to keep stock right](https://samaanbol.space/guides/stock-tracking-for-small-shops): The five things that change stock and how to record each one.
+- [How to make a bill on your phone](https://samaanbol.space/guides/how-to-make-a-bill-on-your-phone): Save products once, then speak, search or scan the items, take cash, UPI or udhaar, and share the bill.
+- [How to make a bill without a GST number](https://samaanbol.space/guides/how-to-make-a-bill-without-a-gst-number): What an unregistered shop puts on an ordinary bill, how the app makes it, and where the official GST rules are. Not tax advice.
+- [How to send a bill on WhatsApp](https://samaanbol.space/guides/how-to-send-a-bill-on-whatsapp): Sending a bill as a message, an image or a PDF from the phone or the browser. Nothing is sent until the shopkeeper presses send.
+- [Billing machine or billing app](https://samaanbol.space/guides/billing-machine-or-billing-app): A hardware billing machine and a phone billing app compared, including when the machine is the better choice.
+- [How to keep a stock register on your phone](https://samaanbol.space/guides/how-to-keep-a-stock-register-on-your-phone): Opening stock, goods received, sales, adjustments and balance, entered on a phone.
 
-The About page and every guide are also published in Hindi, Bengali, Tamil, Telugu, Marathi, Kannada, Gujarati, Malayalam, Punjabi and Odia, at the same path under the language code, for example https://samaanbol.space/hi/guides.
+The About page and the first four guides are also published in Hindi, Bengali, Tamil, Telugu, Marathi, Kannada, Gujarati, Malayalam, Punjabi and Odia, at the same path under the language code, for example https://samaanbol.space/hi/guides. The five newer guides are published in English and Hindi only.
 
 ## Conditions to keep when describing the product
 

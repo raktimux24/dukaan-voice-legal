@@ -9,8 +9,16 @@ import pageCopy from '../../content/pricingPageCopy.json';
 import homeCopy from '../../content/homePricingCopy.json';
 import offerCorrections from '../../content/offerCorrections.json';
 import { planCopy, type BillingPlan } from '../../lib/subscriptions';
+import { guideFor, type Guide } from '../../content/guides';
+import { guideTitles } from '../../content/guidesLocales/labels';
+import { localHref } from '../../content/guidesLocales/types';
 
 const Arrow = () => <span aria-hidden="true">→</span>;
+
+/** A link to a guide, titled in the reader's language. */
+function GuideLink({ locale, path }: { locale: Locale; path: Guide['path'] }) {
+  return <Link className="plan-text-link plan-guide-link" href={localHref(locale, path)}>{guideTitles[locale]?.[path.replace('/guides/', '')] ?? guideFor(path).title}<Arrow /></Link>;
+}
 
 export function PricingClient({ locale = defaultLocale }: { locale?: Locale }) {
   const t = getSubscriptionStrings(locale);
@@ -88,7 +96,7 @@ export function PricingClient({ locale = defaultLocale }: { locale?: Locale }) {
           <circle cx="76" cy="83" r="16" fill="#ff934b" />
           <path d="m69 83 5 5 9-10" stroke="#17130e" strokeWidth="2" />
         </svg>
-        <div><h2 id="plan-gst-title">{copy.gstHeading}</h2><p>{copy.gstBody}</p></div>
+        <div><h2 id="plan-gst-title">{copy.gstHeading}</h2><p>{copy.gstBody}</p><GuideLink locale={locale} path="/guides/gst-billing-for-small-shops" /></div>
       </section>
 
       <section className="plan-billing" aria-labelledby="plan-billing-title">
@@ -111,6 +119,7 @@ export function PricingClient({ locale = defaultLocale }: { locale?: Locale }) {
           {getPricingFaq(locale).map(({ q, a }) => (
             <details key={q}><summary>{q}<span aria-hidden="true" /></summary><p>{a}</p></details>
           ))}
+          <GuideLink locale={locale} path="/guides/how-to-choose-a-billing-app-for-your-shop" />
         </div>
       </section>
     </>
