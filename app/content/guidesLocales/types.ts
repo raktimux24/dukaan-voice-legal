@@ -11,7 +11,6 @@ export type Block =
   | { table: { caption: string; head: string[]; rows: string[][] } }
   | { shots: Array<{ title: string; alt: string; caption: string }> }
   | { apps: true }
-  | { address: true }
   | { social: string };
 
 export type Section = { h?: string; blocks: Block[] };

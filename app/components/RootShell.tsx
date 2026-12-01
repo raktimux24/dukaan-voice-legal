@@ -4,6 +4,7 @@ import '../styles/home.css';
 import '../styles/landing-redesign.css';
 import '../styles/legal-base.css';
 import '../styles/subscription.css';
+import '../styles/guides.css';
 
 const shopDisplay = DM_Sans({ subsets: ['latin'], display: 'swap', variable: '--font-dm-sans' });
 const inter = Inter({ subsets: ['latin'], display: 'swap', variable: '--font-inter' });

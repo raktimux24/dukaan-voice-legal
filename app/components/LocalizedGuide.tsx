@@ -2,6 +2,9 @@ import Link from 'next/link';
 import Image from 'next/image';
 import type { ReactNode } from 'react';
 import { JsonLd } from './JsonLd';
+import { GuideToc } from './GuideToc';
+import { GuideCard } from './GuideCard';
+import { socialButtonsHtml } from '../content/socialIcons';
 import { SubscriptionNav, SubscriptionFooter, AppDownloadLinks } from './SubscriptionChrome';
 import { HomeEffects } from './HomeEffects';
 import { LanguageSelectEffects } from './LanguageSelectEffects';
@@ -9,7 +12,7 @@ import { guides } from '../content/guides';
 import { guideLocales } from '../content/guidesLocales';
 import { guideKeys, localHref, type Block, type GuideSlug, type Section, type TranslatedLocale } from '../content/guidesLocales/types';
 import { getLocaleMeta } from '../i18n';
-import { absoluteUrl, breadcrumbSchema, businessAddress, faqPageSchema, organizationSchema, socialProfiles } from '../seo';
+import { absoluteUrl, breadcrumbSchema, faqPageSchema, organizationSchema } from '../seo';
 
 const shotFiles = ['cart', 'payment', 'sale', 'stock'];
 
@@ -48,21 +51,23 @@ function BlockView({ block, locale, openShot }: { block: Block; locale: Translat
     <figcaption>{caption}</figcaption>
   </figure>)}</div>;
   if ('apps' in block) return <AppDownloadLinks />;
-  if ('address' in block) return <p>{businessAddress.street}, {businessAddress.locality} {businessAddress.postalCode}, {businessAddress.region}, India</p>;
-  return <p>{block.social} {socialProfiles.map((profile, index) => <span key={profile.url}>{index ? ' · ' : ''}<a href={profile.url} rel="noopener">{profile.name}</a></span>)}</p>;
+  return <><p className="gd-follow">{block.social}</p><div dangerouslySetInnerHTML={{ __html: socialButtonsHtml() }} /></>;
 }
 
-function Sections({ sections, locale, openShot }: { sections: Section[]; locale: TranslatedLocale; openShot: string }) {
-  return <>{sections.map((section, index) => <section key={index} className="subscription-section">
-    {section.h ? <h2>{section.h}</h2> : null}
-    {section.blocks.map((block, blockIndex) => <BlockView key={blockIndex} block={block} locale={locale} openShot={openShot} />)}
-  </section>)}</>;
+function Sections({ sections, locale, openShot, row = false }: { sections: Section[]; locale: TranslatedLocale; openShot: string; row?: boolean }) {
+  return <>{sections.map((section, index) => {
+    const blocks = section.blocks.map((block, blockIndex) => <BlockView key={blockIndex} block={block} locale={locale} openShot={openShot} />);
+    return <section key={index} className={row ? 'gd-row' : 'subscription-section'}>
+      {section.h ? <h2>{section.h}</h2> : null}
+      {row ? <div className="gd-body">{blocks}</div> : blocks}
+    </section>;
+  })}</>;
 }
 
-function Frame({ locale, path, children }: { locale: TranslatedLocale; path: string; children: ReactNode }) {
+function Frame({ locale, path, kind, children }: { locale: TranslatedLocale; path: string; kind: 'article' | 'hub' | 'about'; children: ReactNode }) {
   return <>
     <SubscriptionNav locale={locale} page="home" path={path} />
-    <main className="subscription-main guide-main" lang={getLocaleMeta(locale).hreflang}>{children}</main>
+    <main className={`subscription-main guide-main gd gd--${kind}`} lang={getLocaleMeta(locale).hreflang}>{children}</main>
     <SubscriptionFooter locale={locale} page="home" />
     <HomeEffects />
     <LanguageSelectEffects />
@@ -79,34 +84,40 @@ export function LocalizedGuide({ locale, slug }: { locale: TranslatedLocale; slu
   const url = absoluteUrl(`/${locale}${path}`);
   const date = new Date(`${guide.modified}T00:00:00Z`).toLocaleDateString(hreflang, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
   const others = (Object.keys(guideKeys) as GuideSlug[]).filter((item) => item !== slug);
-  return <Frame locale={locale} path={path}>
+  return <Frame locale={locale} path={path} kind="article">
     <JsonLd data={[organizationSchema, {
       '@context': 'https://schema.org', '@type': 'Article', '@id': `${url}#article`,
       headline: copy.title, description: copy.description, inLanguage: hreflang, mainEntityOfPage: url,
       author: { '@type': 'Organization', name: 'Samaan Bol', url: absoluteUrl(`/${locale}/about`) },
       publisher: { '@id': absoluteUrl('/#organization') }, datePublished: guide.published, dateModified: guide.modified,
     }, breadcrumbSchema([['Samaan Bol', `/${locale}`], [common.guides, `/${locale}/guides`], [copy.title, `/${locale}${path}`]]), faqPageSchema(copy.faq)]} />
-    <nav aria-label="Breadcrumb"><Link href={`/${locale}`}>Samaan Bol</Link> / <Link href={`/${locale}/guides`}>{common.guides}</Link> / {copy.title}</nav>
     <article>
-      <header className="subscription-section">
-        <p className="guide-byline">{inline(common.byline.replace('{date}', date), locale)}</p>
+      <header className="gd-hero">
+        <nav aria-label="Breadcrumb" className="gd-crumbs"><Link href={`/${locale}`}>Samaan Bol</Link><i>/</i><Link href={`/${locale}/guides`}>{common.guides}</Link><i>/</i><span>{copy.title}</span></nav>
+        <p className="section-label">{common.guides}</p>
         <h1>{copy.title}</h1>
-        <p className="subscription-lead">{copy.lead}</p>
+        <p className="gd-lead">{copy.lead}</p>
+        <p className="gd-meta"><span>{inline(common.byline.replace('{date}', date), locale)}</span></p>
       </header>
-      <Sections sections={copy.sections} locale={locale} openShot={common.openShot} />
-      <section className="subscription-section">
-        <h2>{copy.faqHeading}</h2>
-        <div className="faq-list">{copy.faq.map(({ q, a }) => <details key={q} open><summary>{q}</summary><p>{a}</p></details>)}</div>
-      </section>
-      <section className="subscription-section">
-        <h2>{common.tryHeading}</h2>
-        <p>{inline(common.tryText, locale)}</p>
-        <AppDownloadLinks />
-      </section>
-      <section className="subscription-section">
-        <h2>{common.moreGuides}</h2>
-        <div className="guide-list">{others.map((item) => <Link key={item} href={`/${locale}/guides/${item}`}><strong>{all[guideKeys[item]].title}</strong><span>{all[guideKeys[item]].summary}</span></Link>)}</div>
-      </section>
+      <div className="gd-layout">
+        <GuideToc label={copy.title} />
+        <div className="gd-prose" data-guide-body>
+          <Sections sections={copy.sections} locale={locale} openShot={common.openShot} />
+          <section className="subscription-section gd-faq">
+            <h2>{copy.faqHeading}</h2>
+            <div className="faq-list">{copy.faq.map(({ q, a }) => <details key={q} open><summary>{q}</summary><p>{a}</p></details>)}</div>
+          </section>
+          <section className="subscription-section gd-cta">
+            <h2>{common.tryHeading}</h2>
+            <p>{inline(common.tryText, locale)}</p>
+            <AppDownloadLinks />
+          </section>
+          <section className="subscription-section gd-more">
+            <h2>{common.moreGuides}</h2>
+            <div className="gd-cards">{others.map((item) => <GuideCard key={item} href={`/${locale}/guides/${item}`} slug={item} title={all[guideKeys[item]].title} summary={all[guideKeys[item]].summary} />)}</div>
+          </section>
+        </div>
+      </div>
     </article>
   </Frame>;
 }
@@ -115,35 +126,37 @@ export function LocalizedGuidesHub({ locale }: { locale: TranslatedLocale }) {
   const all = guideLocales[locale];
   const { common } = all;
   const slugs = guides.map((guide) => guide.path.replace('/guides/', '') as GuideSlug);
-  return <Frame locale={locale} path="/guides">
+  return <Frame locale={locale} path="/guides" kind="hub">
     <JsonLd data={[organizationSchema, breadcrumbSchema([['Samaan Bol', `/${locale}`], [common.guides, `/${locale}/guides`]]), {
       '@context': 'https://schema.org', '@type': 'ItemList', name: common.hubH1, inLanguage: getLocaleMeta(locale).hreflang,
       itemListElement: slugs.map((slug, index) => ({ '@type': 'ListItem', position: index + 1, name: all[guideKeys[slug]].title, url: absoluteUrl(`/${locale}/guides/${slug}`) })),
     }]} />
-    <nav aria-label="Breadcrumb"><Link href={`/${locale}`}>Samaan Bol</Link> / {common.guides}</nav>
-    <section className="subscription-section">
+    <header className="gd-hero">
+      <nav aria-label="Breadcrumb" className="gd-crumbs"><Link href={`/${locale}`}>Samaan Bol</Link><i>/</i><span>{common.guides}</span></nav>
+      <p className="section-label">{common.guides}</p>
       <h1>{common.hubH1}</h1>
-      <p className="subscription-lead">{common.hubLead}</p>
-      <div className="guide-list">{slugs.map((slug) => <Link key={slug} href={`/${locale}/guides/${slug}`}><strong>{all[guideKeys[slug]].title}</strong><span>{all[guideKeys[slug]].summary}</span></Link>)}</div>
-    </section>
+      <p className="gd-lead">{common.hubLead}</p>
+    </header>
+    <div className="gd-cards">{slugs.map((slug) => <GuideCard key={slug} href={`/${locale}/guides/${slug}`} slug={slug} title={all[guideKeys[slug]].title} summary={all[guideKeys[slug]].summary} />)}</div>
   </Frame>;
 }
 
 export function LocalizedAbout({ locale }: { locale: TranslatedLocale }) {
   const { about, common } = guideLocales[locale];
   const url = absoluteUrl(`/${locale}/about`);
-  return <Frame locale={locale} path="/about">
+  return <Frame locale={locale} path="/about" kind="about">
     <JsonLd data={[organizationSchema, breadcrumbSchema([['Samaan Bol', `/${locale}`], [common.about, `/${locale}/about`]]), {
       '@context': 'https://schema.org', '@type': 'AboutPage', '@id': `${url}#page`, url,
       name: about.title, description: about.description, inLanguage: getLocaleMeta(locale).hreflang, about: { '@id': absoluteUrl('/#organization') },
     }]} />
-    <nav aria-label="Breadcrumb"><Link href={`/${locale}`}>Samaan Bol</Link> / {common.about}</nav>
     <article>
-      <header className="subscription-section">
+      <header className="gd-hero">
+        <nav aria-label="Breadcrumb" className="gd-crumbs"><Link href={`/${locale}`}>Samaan Bol</Link><i>/</i><span>{common.about}</span></nav>
+        <p className="section-label">{common.about}</p>
         <h1>{about.h1}</h1>
-        <p className="subscription-lead">{about.lead}</p>
+        <p className="gd-lead">{about.lead}</p>
       </header>
-      <Sections sections={about.sections} locale={locale} openShot={common.openShot} />
+      <Sections sections={about.sections} locale={locale} openShot={common.openShot} row />
     </article>
   </Frame>;
 }

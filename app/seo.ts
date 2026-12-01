@@ -16,6 +16,8 @@ export const socialProfiles = [
 ] as const;
 
 export const supportEmailAddress = 'samaan-bol@outlook.com';
+/** Support phone line, as shown to people and as a tel: target. */
+export const supportPhone = { display: '+91 88678 68882', tel: '+918867868882' };
 export const businessAddress = {
   street: '3/1, 1st Main, Mahadevpura, Outer Ring Road',
   locality: 'Bengaluru',
@@ -150,6 +152,7 @@ export const organizationSchema = {
   image: absoluteUrl('/opengraph-image'),
   description: 'Samaan Bol makes a voice billing, stock and customer dues app for kirana stores and other small shops in India.',
   email: supportEmailAddress,
+  telephone: supportPhone.tel,
   address: {
     '@type': 'PostalAddress',
     streetAddress: businessAddress.street,
@@ -162,6 +165,7 @@ export const organizationSchema = {
     '@type': 'ContactPoint',
     contactType: 'customer support',
     email: supportEmailAddress,
+    telephone: supportPhone.tel,
     url: absoluteUrl('/contact'),
     areaServed: 'IN',
   },

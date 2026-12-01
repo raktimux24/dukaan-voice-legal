@@ -37,8 +37,7 @@
       "h": "हम कहाँ हैं",
       "blocks": [
         { "p": "Samaan Bol को [Karao Digital](https://karaodigital.com) ने बेंगलुरु, भारत में बनाया है।" },
-        { "address": true },
-        { "p": "ईमेल: [samaan-bol@outlook.com](mailto:samaan-bol@outlook.com) · [सपोर्ट से संपर्क करें](/contact)" },
+        { "p": "फ़ोन: [+91 88678 68882](tel:+918867868882) · [सपोर्ट से संपर्क करें](/contact)" },
         { "social": "Samaan Bol को फ़ॉलो करें:" },
         { "apps": true }
       ]

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { pathLanguageAlternates } from '../../i18n';
+import { GuideCard } from '../../components/GuideCard';
 import { JsonLd } from '../../components/JsonLd';
 import { SubscriptionNav, SubscriptionFooter } from '../../components/SubscriptionChrome';
 import { HomeEffects } from '../../components/HomeEffects';
@@ -21,13 +22,14 @@ export default function GuidesPage() {
       itemListElement: guides.map((guide, index) => ({ '@type': 'ListItem', position: index + 1, name: guide.title, url: absoluteUrl(guide.path) })),
     }]} />
     <SubscriptionNav page="home" path={path} />
-    <main className="subscription-main guide-main">
-      <nav aria-label="Breadcrumb"><Link href="/">Samaan Bol</Link> / Guides</nav>
-      <section className="subscription-section">
+    <main className="subscription-main guide-main gd gd--hub">
+      <header className="gd-hero">
+        <nav aria-label="Breadcrumb" className="gd-crumbs"><Link href="/">Samaan Bol</Link><i>/</i><span>Guides</span></nav>
+        <p className="section-label">Guides</p>
         <h1>Guides for shop owners</h1>
-        <p className="subscription-lead">Short, practical guides on billing, GST bills and stock. They are written for kirana stores first, and they apply to general stores, provision stores and other small shops that sell from a counter.</p>
-        <div className="guide-list">{guides.map((guide) => <Link key={guide.path} href={guide.path}><strong>{guide.title}</strong><span>{guide.summary}</span></Link>)}</div>
-      </section>
+        <p className="gd-lead">Short, practical guides on billing, GST bills and stock. They are written for kirana stores first, and they apply to general stores, provision stores and other small shops that sell from a counter.</p>
+      </header>
+      <div className="gd-cards">{guides.map((guide) => <GuideCard key={guide.path} href={guide.path} slug={guide.path.replace('/guides/', '')} title={guide.title} summary={guide.summary} />)}</div>
     </main>
     <SubscriptionFooter page="home" />
     <HomeEffects />

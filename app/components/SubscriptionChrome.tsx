@@ -6,7 +6,8 @@ import { getLocaleHomeSlots } from '../content/localeHomeSlots';
 import { guideLabels } from '../content/guidesLocales/labels';
 import { localHref } from '../content/guidesLocales/types';
 import { languageSwitcher } from '../content/localized';
-import { appStoreUrl, playStoreUrl, socialProfiles } from '../seo';
+import { appStoreUrl, playStoreUrl } from '../seo';
+import { phoneLinkHtml, socialButtonsHtml } from '../content/socialIcons';
 
 export const appStoreLinkUrl = appStoreUrl;
 export const supportEmail = 'samaan-bol@outlook.com';
@@ -94,6 +95,7 @@ export function SubscriptionFooter({ locale = defaultLocale, page }: ChromeProps
             </Link>
             <p>{t.brand.tagline}</p>
             <AppDownloadLinks />
+            <div dangerouslySetInnerHTML={{ __html: socialButtonsHtml() }} />
           </div>
           <div className="footer-col">
             <p className="footer-heading">{t.footer.product}</p>
@@ -129,6 +131,7 @@ export function SubscriptionFooter({ locale = defaultLocale, page }: ChromeProps
           <div className="footer-col">
             <p className="footer-heading">{t.footer.support}</p>
             <ul>
+              <li dangerouslySetInnerHTML={{ __html: phoneLinkHtml() }} />
               <li>
                 <Link href={accountHref}>{t.nav.billing ?? 'Billing'}</Link>
               </li>
@@ -146,7 +149,6 @@ export function SubscriptionFooter({ locale = defaultLocale, page }: ChromeProps
         </div>
         <div className="footer-bottom">
           <span>{t.footer.copyright}</span>
-          <span className="footer-social">{socialProfiles.map((profile) => <a key={profile.url} href={profile.url} rel="noopener">{profile.name}</a>)}</span>
           <span className="made-in-india">Made with ♥ in India 🇮🇳</span>
         </div>
       </div>

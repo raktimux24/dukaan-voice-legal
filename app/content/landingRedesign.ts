@@ -1,5 +1,5 @@
 import { localizedPath, locales, type Locale } from '../i18n';
-import { appStoreUrl, playStoreUrl, socialProfiles } from '../seo';
+import { appStoreUrl, playStoreUrl } from '../seo';
 import { planCopy } from '../lib/subscriptions';
 import copy from './landingRedesignCopy.json';
 import opening from './landingOpeningCopy.json';
@@ -8,6 +8,7 @@ import workflows from './shopWorkflowsLocales.json';
 import completion from './landingCompletionCopy.json';
 import preview from './browserPreviewCopy.json';
 import { getLocaleHomeSlots } from './localeHomeSlots';
+import { phoneLinkHtml } from './socialIcons';
 
 type Copy = (typeof copy)['en'];
 
@@ -202,7 +203,7 @@ function pricingValue(t: Copy) {
 function footerExtra(locale: Locale, t: Copy) {
   return `<div class="lr-footer-extra">
     <div><p class="footer-heading">${esc(t.readSite)}</p><ul class="lr-footer-langs">${locales.map(item => `<li><a href="${localizedPath(item.code, 'home')}" lang="${item.hreflang}"${item.code === locale ? ' aria-current="page"' : ''}>${item.nativeLabel}</a></li>`).join('')}</ul></div>
-    <div class="lr-footer-contact"><a href="mailto:samaan-bol@outlook.com">${esc(t.email)} · samaan-bol@outlook.com</a><p>${esc(t.payments)}</p><p class="lr-footer-more">${socialProfiles.map(profile => `<a href="${profile.url}" rel="noopener">${profile.name}</a>`).join(' · ')}</p></div>
+    <div class="lr-footer-contact">${phoneLinkHtml()}<a href="mailto:samaan-bol@outlook.com">${esc(t.email)} · samaan-bol@outlook.com</a><p>${esc(t.payments)}</p></div>
   </div>`;
 }
 

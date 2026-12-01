@@ -1,5 +1,7 @@
 import Link from 'next/link';
 import { JsonLd } from './JsonLd';
+import { GuideToc } from './GuideToc';
+import { GuideCard } from './GuideCard';
 import { SubscriptionNav, SubscriptionFooter, AppDownloadLinks } from './SubscriptionChrome';
 import { HomeEffects } from './HomeEffects';
 import { LanguageSelectEffects } from './LanguageSelectEffects';
@@ -28,28 +30,34 @@ export function GuideArticle({ guide, description, lead, faq, faqHeading, childr
       publisher: { '@id': absoluteUrl('/#organization') }, datePublished: guide.published, dateModified: guide.modified,
     }, breadcrumbSchema([['Samaan Bol', '/'], ['Guides', '/guides'], [guide.title, guide.path]]), faqPageSchema(faq)]} />
     <SubscriptionNav page="home" path={guide.path} />
-    <main className="subscription-main guide-main">
-      <nav aria-label="Breadcrumb"><Link href="/">Samaan Bol</Link> / <Link href="/guides">Guides</Link> / {guide.title}</nav>
+    <main className="subscription-main guide-main gd gd--article">
       <article>
-        <header className="subscription-section">
-          <p className="guide-byline">By <Link href="/about">Samaan Bol</Link> · Updated {displayDate(guide.modified)}</p>
+        <header className="gd-hero">
+          <nav aria-label="Breadcrumb" className="gd-crumbs"><Link href="/">Samaan Bol</Link><i>/</i><Link href="/guides">Guides</Link><i>/</i><span>{guide.title}</span></nav>
+          <p className="section-label">Guide</p>
           <h1>{guide.title}</h1>
-          <p className="subscription-lead">{lead}</p>
+          <p className="gd-lead">{lead}</p>
+          <p className="gd-meta"><span>By <Link href="/about">Samaan Bol</Link></span><span>Updated {displayDate(guide.modified)}</span></p>
         </header>
-        {children}
-        <section className="subscription-section">
-          <h2>{faqHeading}</h2>
-          <div className="faq-list">{faq.map(({ q, a }) => <details key={q} open><summary>{q}</summary><p>{a}</p></details>)}</div>
-        </section>
-        <section className="subscription-section">
-          <h2>Try it with your own products</h2>
-          <p>Samaan Bol is free to download. Start with a few familiar products and check the bills and stock yourself before relying on it at a busy counter. <Link href="/pricing">See what is in Free and Premium</Link>.</p>
-          <AppDownloadLinks />
-        </section>
-        <section className="subscription-section">
-          <h2>More guides</h2>
-          <div className="guide-list">{others.map((item) => <Link key={item.path} href={item.path}><strong>{item.title}</strong><span>{item.summary}</span></Link>)}</div>
-        </section>
+        <div className="gd-layout">
+          <GuideToc label={guide.title} />
+          <div className="gd-prose" data-guide-body>
+            {children}
+            <section className="subscription-section gd-faq">
+              <h2>{faqHeading}</h2>
+              <div className="faq-list">{faq.map(({ q, a }) => <details key={q} open><summary>{q}</summary><p>{a}</p></details>)}</div>
+            </section>
+            <section className="subscription-section gd-cta">
+              <h2>Try it with your own products</h2>
+              <p>Samaan Bol is free to download. Start with a few familiar products and check the bills and stock yourself before relying on it at a busy counter. <Link href="/pricing">See what is in Free and Premium</Link>.</p>
+              <AppDownloadLinks />
+            </section>
+            <section className="subscription-section gd-more">
+              <h2>More guides</h2>
+              <div className="gd-cards">{others.map((item) => <GuideCard key={item.path} href={item.path} slug={item.path.replace('/guides/', '')} title={item.title} summary={item.summary} />)}</div>
+            </section>
+          </div>
+        </div>
       </article>
     </main>
     <SubscriptionFooter page="home" />
