@@ -8,6 +8,7 @@ import { localHref } from '../content/guidesLocales/types';
 import { languageSwitcher } from '../content/localized';
 import { appStoreUrl, playStoreUrl } from '../seo';
 import { phoneLinkHtml, socialButtonsHtml } from '../content/socialIcons';
+import { hasShopPages, shopHref, shopHubPath, shopNavLabels, voicePagePath } from '../content/shopPages/slugs';
 
 export const appStoreLinkUrl = appStoreUrl;
 export const supportEmail = 'samaan-bol@outlook.com';
@@ -15,15 +16,15 @@ export const supportEmail = 'samaan-bol@outlook.com';
 const stencilSvg = (id: string) =>
   `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><defs><mask id="${id}"><rect x="0" y="0" width="100" height="100" fill="white"/><rect x="24" y="18" width="52" height="8" rx="4" fill="black"/><rect x="38" y="18" width="24" height="36" rx="12" fill="black"/><path d="M 28 42 A 22 22 0 0 0 72 42" fill="none" stroke="black" stroke-width="8" stroke-linecap="round"/><rect x="46" y="72" width="8" height="10" rx="4" fill="black"/><rect x="36" y="32" width="28" height="4" fill="white"/><rect x="36" y="44" width="28" height="4" fill="white"/></mask></defs><circle cx="50" cy="50" r="50" fill="#ea580c" mask="url(#${id})"/></svg>`;
 
-type ChromeProps = { locale?: Locale; page: PageKind; showLanguageSwitcher?: boolean; /** English path of a page translated at the same path in every language. */ path?: string };
+type ChromeProps = { locale?: Locale; page: PageKind; showLanguageSwitcher?: boolean; /** English path of a page translated at the same path in every language. */ path?: string; /** Languages the page is published in, when not all of them; limits the language menu. */ locales?: readonly Locale[] };
 
-export function SubscriptionNav({ locale = defaultLocale, page, showLanguageSwitcher = true, path }: ChromeProps) {
+export function SubscriptionNav({ locale = defaultLocale, page, showLanguageSwitcher = true, path, locales }: ChromeProps) {
   const t = getSubscriptionStrings(locale);
   const menuLabel = getLocaleHomeSlots(locale)?.ariaMenu ?? 'Menu';
   const home = localizedPath(locale, 'home');
   const pricingHref = localizedPath(locale, 'pricing');
   const webHref = webAppHref(locale);
-  const switcherHtml = languageSwitcher(locale, page, path);
+  const switcherHtml = languageSwitcher(locale, page, path, locales);
 
   return (
     <nav id="nav">
@@ -45,6 +46,7 @@ export function SubscriptionNav({ locale = defaultLocale, page, showLanguageSwit
             <li>
               <Link href={pricingHref}>{t.nav.pricing}</Link>
             </li>
+            {hasShopPages(locale) ? <li><Link href={shopHref(locale, shopHubPath)}>{shopNavLabels[locale].shops}</Link></li> : null}
             <li>
               <Link href={localHref(locale, '/guides')}>{guideLabels[locale]?.guides ?? 'Guides'}</Link>
             </li>
@@ -110,6 +112,10 @@ export function SubscriptionFooter({ locale = defaultLocale, page }: ChromeProps
               <li>
                 <Link href={udhaarHref}>{getUdhaarCopy(locale).navLabel}</Link>
               </li>
+              {hasShopPages(locale) ? <>
+                <li><Link href={shopHref(locale, shopHubPath)}>{shopNavLabels[locale].hub}</Link></li>
+                <li><Link href={shopHref(locale, voicePagePath)}>{shopNavLabels[locale].voice}</Link></li>
+              </> : null}
               <li>
                 <Link href={pricingHref}>{t.footer.pricing}</Link>
               </li>
@@ -123,6 +129,7 @@ export function SubscriptionFooter({ locale = defaultLocale, page }: ChromeProps
             <ul>
               <li><Link href={localHref(locale, '/about')}>{guideLabels[locale]?.about ?? 'About'}</Link></li>
               <li><Link href={localHref(locale, '/guides')}>{guideLabels[locale]?.guides ?? 'Guides'}</Link></li>
+              {locale === defaultLocale ? <li><Link href="/compare">Compare</Link></li> : null}
               <li>
                 <Link href={contactHref}>{t.footer.contact}</Link>
               </li>

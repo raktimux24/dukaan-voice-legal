@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { AmbientBackground } from '../../components/AmbientBackground';
 import { HomeEffects } from '../../components/HomeEffects';
 import { LanguageSelectEffects } from '../../components/LanguageSelectEffects';
 import { SubscriptionFooter, SubscriptionNav } from '../../components/SubscriptionChrome';
@@ -24,7 +23,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     path: localizedPath(locale, 'udhaar'),
     page: 'udhaar',
     locale,
-    keywords: [copy.h1, 'udhaar on the bill'],
+    keywords: [copy.h1, 'udhaar on the bill', ...(locale === 'hi' ? ['उधार का हिसाब रखने वाला ऐप', 'udhar ka hisab rakhne wala app', 'udhar ka hisab kaise rakhe'] : [])],
   });
 }
 
@@ -33,13 +32,12 @@ export default async function LocalizedUdhaarPage({ params }: { params: Promise<
   if (!isLocale(locale) || locale === 'en') notFound();
 
   return (
-    <div className="subscription-shell">
-      <AmbientBackground />
+    <>
       <SubscriptionNav locale={locale} page="udhaar" />
       <UdhaarArticle locale={locale} />
       <SubscriptionFooter locale={locale} page="udhaar" />
       <HomeEffects />
       <LanguageSelectEffects />
-    </div>
+    </>
   );
 }

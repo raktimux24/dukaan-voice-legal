@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { mkdtempSync, writeFileSync, rmSync, readFileSync } from 'node:fs';
+import { mkdtempSync, writeFileSync, rmSync, readFileSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { createRequire } from 'node:module';
@@ -35,6 +35,8 @@ try {
   const { planCopy } = require('./lib/subscriptions.js');
   const { faqPageSchema, pageMetadata, softwareApplicationSchemaFor, pricingOfferSchema } = require('./seo.js');
   const sitemap = require('./sitemap.js').default();
+  const { shopLocales: shopPageLocales, tileShopSlugs, shopHref, shopHubPath, voicePagePath } = require('./content/shopPages/slugs.js');
+  for (const item of sitemap.filter(entry => /^(\/hi)?\/(voice-billing$|billing-app-for)/.test(new URL(entry.url).pathname))) assert.deepEqual(Object.keys(item.alternates.languages).sort(), ['en-IN', 'hi-IN', 'x-default'], 'Shop pages list only English, Hindi and the default');
   for (const { code, hreflang } of locales) {
     const answers = productAnswers(code);
     const html = getLocalizedHtml('home', code);
@@ -61,6 +63,23 @@ try {
     assert.equal(document.querySelectorAll('#shops .lr-shops-grid li').length, 8, `${code}: eight shop types`);
     assert.ok([...document.querySelectorAll('#shops .lr-shops-grid li')].every(el => el.querySelector('strong').textContent.trim() && el.lastElementChild.textContent.trim()), `${code}: every shop type is named and described`);
     assert.ok(!document.querySelector('#features') && !document.querySelector('#comparison'), `${code}: repeated sections removed`);
+    // Shop-type pages exist in English and Hindi only: there each tile links to its page, elsewhere tiles stay plain.
+    const tileLinks = [...document.querySelectorAll('#shops .lr-shops-grid li a')].map(el => el.getAttribute('href'));
+    if (shopPageLocales.includes(code)) {
+      assert.deepEqual(tileLinks, tileShopSlugs.map(slug => shopHref(code, `${shopHubPath}/${slug}`)), `${code}: eight tiles link to their shop-type pages`);
+      for (const slug of tileShopSlugs) {
+        const page = JSON.parse(readFileSync(`app/content/shopPages/${code}/${slug}.json`, 'utf8'));
+        assert.ok(page.h1 && page.faq.length >= 3 && page.description.length <= 160, `${code}: ${slug} page exists with questions and a short description`);
+        assert.ok(existsSync(code === 'en' ? 'app/(en)/billing-app-for/[slug]/page.tsx' : 'app/[locale]/billing-app-for/[slug]/page.tsx'), `${code}: shop-type route exists`);
+        assert.ok(sitemap.some(item => new URL(item.url).pathname === shopHref(code, `${shopHubPath}/${slug}`)), `${code}: ${slug} in sitemap`);
+      }
+      assert.equal(new Set(tileLinks).size, 8, `${code}: eight different shop-type pages`);
+      assert.ok(document.querySelector(`#nav a[href="${shopHref(code, shopHubPath)}"]`), `${code}: header links to the shop-types hub`);
+      assert.ok(document.querySelector(`footer a[href="${shopHref(code, shopHubPath)}"]`) && document.querySelector(`footer a[href="${shopHref(code, voicePagePath)}"]`), `${code}: footer links to the hub and the voice page`);
+    } else {
+      assert.equal(tileLinks.length, 0, `${code}: tiles do not link to pages that are not translated`);
+      assert.ok(!/href="[^"]*\/(voice-billing"|billing-app-for)/.test(html), `${code}: no links to untranslated shop pages`);
+    }
     assert.equal(document.querySelector('.counter-hero-scene figcaption').textContent, offerCopy[code].exampleLabel, `${code}: illustrative hero identified`);
     assert.equal(document.querySelector('.counter-bill-note').textContent, openingCopy[code].payment, `${code}: human payment confirmation`);
     assert.equal(document.querySelectorAll('#questions .answers-group').length, 3, `${code}: FAQ topic groups`);
@@ -202,6 +221,31 @@ try {
   assert.ok(guide.includes('lang="hi-IN"'));
   assert.ok(guide.includes('we selected') || guide.includes('We selected the product manually'));
   assert.ok(readFileSync('public/llms.txt', 'utf8').includes('not government return filing'));
+  // Comparison pages: English only, all in the sitemap and llms.txt, facts sourced and dated.
+  {
+    const { comparisons, hub, products, sources, comparePath, factsCheckedOn } = require('./content/comparisons.js');
+    const comparePaths = [hub.path, ...comparisons.map(item => comparePath(item.slug))];
+    assert.equal(comparePaths.length, 6);
+    assert.equal(new Set([hub.title, ...comparisons.map(item => item.title)]).size, 6, 'compare: unique titles');
+    for (const path of comparePaths) {
+      const entry = sitemap.find(item => new URL(item.url).pathname === path);
+      assert.ok(entry && !entry.alternates, `${path}: in sitemap without language alternates`);
+      assert.ok(readFileSync('public/llms.txt', 'utf8').includes(`https://samaanbol.space${path})`), `${path}: in llms.txt`);
+      assert.equal(pageMetadata({ title: 'x', path, languageAlternates: false }).alternates.languages, undefined, `${path}: no hreflang`);
+    }
+    for (const item of [hub, ...comparisons]) assert.ok([...item.description].length <= 160, `${item.title}: description within 160`);
+    assert.match(factsCheckedOn, /^\d{4}-\d{2}-\d{2}$/);
+    const facts = [...Object.entries(products).flatMap(([id, product]) => Object.values(product.cells).map(cell => [id, cell])),
+      ...comparisons.flatMap(item => [item.verdict, ...item.choose.map(c => c.fact), ...(item.intro?.items.map(i => i.fact) ?? [])].map(fact => ['text', fact]))];
+    for (const [id, fact] of facts) {
+      for (const key of fact.from ?? []) assert.ok(sources[key], `compare: source ${key} exists`);
+      if (id === 'samaanbol') assert.ok(!fact.from, 'compare: Samaan Bol cells cite no outside page');
+      else if (id !== 'text' && !fact.from) assert.match(fact.text, /not stated on their public pages/i, `compare: unsourced ${id} cell only says a page did not state something`);
+      assert.doesNotMatch(fact.text, /\b(complicated|expensive|bloated|clunky|confusing|outdated|unreliable|worse|inferior)\b/i, 'compare: no judgement words');
+    }
+    console.log('PASS compare: six pages in sitemap and llms.txt, English only, facts sourced');
+  }
+  assert.ok(readFileSync('public/llms.txt', 'utf8').includes('## Shop types') && readFileSync('public/llms.txt', 'utf8').includes('https://samaanbol.space/voice-billing'));
 } finally {
   rmSync(folder, { recursive: true, force: true });
 }

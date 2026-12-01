@@ -9,6 +9,7 @@ import completion from './landingCompletionCopy.json';
 import preview from './browserPreviewCopy.json';
 import { getLocaleHomeSlots } from './localeHomeSlots';
 import shopTypes from './shopTypesCopy.json';
+import { hasShopPages, shopHref, shopHubPath, tileShopSlugs } from './shopPages/slugs';
 import { phoneLinkHtml } from './socialIcons';
 
 type Copy = (typeof copy)['en'];
@@ -210,7 +211,7 @@ function shops(locale: Locale) {
   const t = (shopTypes as Record<string, { label: string; heading: string; sub: string; types: string[][] }>)[locale] ?? shopTypes.en;
   return `<section class="lr-shops" id="shops" aria-labelledby="shops-title"><div class="container">
     <div class="lr-section-head"><div class="section-label">${esc(t.label)}</div><h2 class="section-heading" id="shops-title">${esc(t.heading)}</h2><p class="section-sub">${esc(t.sub)}</p></div>
-    <ul class="lr-shops-grid">${t.types.map(([name, text], index) => `<li><span class="lr-shop-icon">${shopIcons[index]}</span><strong>${esc(name)}</strong><span>${esc(text)}</span></li>`).join('')}</ul>
+    <ul class="lr-shops-grid">${t.types.map(([name, text], index) => `<li><span class="lr-shop-icon">${shopIcons[index]}</span><strong>${hasShopPages(locale) ? `<a href="${shopHref(locale, `${shopHubPath}/${tileShopSlugs[index]}`)}">${esc(name)}</a>` : esc(name)}</strong><span>${esc(text)}</span></li>`).join('')}</ul>
   </div></section>`;
 }
 

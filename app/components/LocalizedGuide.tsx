@@ -8,16 +8,16 @@ import { socialButtonsHtml } from '../content/socialIcons';
 import { SubscriptionNav, SubscriptionFooter, AppDownloadLinks } from './SubscriptionChrome';
 import { HomeEffects } from './HomeEffects';
 import { LanguageSelectEffects } from './LanguageSelectEffects';
-import { guides } from '../content/guides';
+import { guideLocaleCodes, guides, guidesFor } from '../content/guides';
 import { guideLocales } from '../content/guidesLocales';
 import { guideKeys, localHref, type Block, type GuideSlug, type Section, type TranslatedLocale } from '../content/guidesLocales/types';
-import { getLocaleMeta } from '../i18n';
-import { absoluteUrl, breadcrumbSchema, faqPageSchema, organizationSchema } from '../seo';
+import { getLocaleMeta, type Locale } from '../i18n';
+import { absoluteUrl, breadcrumbSchema, faqPageSchema, guideAuthor, organizationSchema } from '../seo';
 
 const shotFiles = ['cart', 'payment', 'sale', 'stock'];
 
 /** Renders **bold** and [text](href) inside translated copy. */
-function inline(text: string, locale: TranslatedLocale): ReactNode[] {
+export function inline(text: string, locale: TranslatedLocale): ReactNode[] {
   const out: ReactNode[] = [];
   const pattern = /\*\*(.+?)\*\*|\[([^\]]+)\]\(([^)]+)\)/g;
   let last = 0;
@@ -64,9 +64,9 @@ function Sections({ sections, locale, openShot, row = false }: { sections: Secti
   })}</>;
 }
 
-function Frame({ locale, path, kind, children }: { locale: TranslatedLocale; path: string; kind: 'article' | 'hub' | 'about'; children: ReactNode }) {
+function Frame({ locale, path, kind, locales, children }: { locale: TranslatedLocale; path: string; kind: 'article' | 'hub' | 'about'; locales?: readonly Locale[]; children: ReactNode }) {
   return <>
-    <SubscriptionNav locale={locale} page="home" path={path} />
+    <SubscriptionNav locale={locale} page="home" path={path} locales={locales} />
     <main className={`subscription-main guide-main gd gd--${kind}`} lang={getLocaleMeta(locale).hreflang}>{children}</main>
     <SubscriptionFooter locale={locale} page="home" />
     <HomeEffects />
@@ -76,19 +76,20 @@ function Frame({ locale, path, kind, children }: { locale: TranslatedLocale; pat
 
 export function LocalizedGuide({ locale, slug }: { locale: TranslatedLocale; slug: GuideSlug }) {
   const all = guideLocales[locale];
-  const copy = all[guideKeys[slug]];
+  // The route only builds guides that exist in this language.
+  const copy = all[guideKeys[slug]]!;
   const { common } = all;
   const path = `/guides/${slug}`;
   const guide = guides.find((item) => item.path === path)!;
   const { hreflang } = getLocaleMeta(locale);
   const url = absoluteUrl(`/${locale}${path}`);
   const date = new Date(`${guide.modified}T00:00:00Z`).toLocaleDateString(hreflang, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
-  const others = (Object.keys(guideKeys) as GuideSlug[]).filter((item) => item !== slug);
-  return <Frame locale={locale} path={path} kind="article">
+  const others = guidesFor(locale).map((item) => item.path.replace('/guides/', '') as GuideSlug).filter((item) => item !== slug);
+  return <Frame locale={locale} path={path} kind="article" locales={guideLocaleCodes(path)}>
     <JsonLd data={[organizationSchema, {
       '@context': 'https://schema.org', '@type': 'Article', '@id': `${url}#article`,
       headline: copy.title, description: copy.description, inLanguage: hreflang, mainEntityOfPage: url,
-      author: { '@type': 'Organization', name: 'Samaan Bol', url: absoluteUrl(`/${locale}/about`) },
+      author: guideAuthor,
       publisher: { '@id': absoluteUrl('/#organization') }, datePublished: guide.published, dateModified: guide.modified,
     }, breadcrumbSchema([['Samaan Bol', `/${locale}`], [common.guides, `/${locale}/guides`], [copy.title, `/${locale}${path}`]]), faqPageSchema(copy.faq)]} />
     <article>
@@ -114,8 +115,9 @@ export function LocalizedGuide({ locale, slug }: { locale: TranslatedLocale; slu
           </section>
           <section className="subscription-section gd-more">
             <h2>{common.moreGuides}</h2>
-            <div className="gd-cards">{others.map((item) => <GuideCard key={item} href={`/${locale}/guides/${item}`} slug={item} title={all[guideKeys[item]].title} summary={all[guideKeys[item]].summary} />)}</div>
+            <div className="gd-cards">{others.map((item) => <GuideCard key={item} href={`/${locale}/guides/${item}`} slug={item} title={all[guideKeys[item]]!.title} summary={all[guideKeys[item]]!.summary} />)}</div>
           </section>
+          <p className="gd-meta gd-author"><span>{common.authorLine}</span><span><Link href={`/${locale}/about`}>{common.about}</Link></span></p>
         </div>
       </div>
     </article>
@@ -125,11 +127,11 @@ export function LocalizedGuide({ locale, slug }: { locale: TranslatedLocale; slu
 export function LocalizedGuidesHub({ locale }: { locale: TranslatedLocale }) {
   const all = guideLocales[locale];
   const { common } = all;
-  const slugs = guides.map((guide) => guide.path.replace('/guides/', '') as GuideSlug);
+  const slugs = guidesFor(locale).map((guide) => guide.path.replace('/guides/', '') as GuideSlug);
   return <Frame locale={locale} path="/guides" kind="hub">
     <JsonLd data={[organizationSchema, breadcrumbSchema([['Samaan Bol', `/${locale}`], [common.guides, `/${locale}/guides`]]), {
       '@context': 'https://schema.org', '@type': 'ItemList', name: common.hubH1, inLanguage: getLocaleMeta(locale).hreflang,
-      itemListElement: slugs.map((slug, index) => ({ '@type': 'ListItem', position: index + 1, name: all[guideKeys[slug]].title, url: absoluteUrl(`/${locale}/guides/${slug}`) })),
+      itemListElement: slugs.map((slug, index) => ({ '@type': 'ListItem', position: index + 1, name: all[guideKeys[slug]]!.title, url: absoluteUrl(`/${locale}/guides/${slug}`) })),
     }]} />
     <header className="gd-hero">
       <nav aria-label="Breadcrumb" className="gd-crumbs"><Link href={`/${locale}`}>Samaan Bol</Link><i>/</i><span>{common.guides}</span></nav>
@@ -137,7 +139,7 @@ export function LocalizedGuidesHub({ locale }: { locale: TranslatedLocale }) {
       <h1>{common.hubH1}</h1>
       <p className="gd-lead">{common.hubLead}</p>
     </header>
-    <div className="gd-cards">{slugs.map((slug) => <GuideCard key={slug} href={`/${locale}/guides/${slug}`} slug={slug} title={all[guideKeys[slug]].title} summary={all[guideKeys[slug]].summary} />)}</div>
+    <div className="gd-cards">{slugs.map((slug) => <GuideCard key={slug} href={`/${locale}/guides/${slug}`} slug={slug} title={all[guideKeys[slug]]!.title} summary={all[guideKeys[slug]]!.summary} />)}</div>
   </Frame>;
 }
 

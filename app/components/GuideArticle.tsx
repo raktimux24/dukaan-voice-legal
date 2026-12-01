@@ -5,12 +5,17 @@ import { GuideCard } from './GuideCard';
 import { SubscriptionNav, SubscriptionFooter, AppDownloadLinks } from './SubscriptionChrome';
 import { HomeEffects } from './HomeEffects';
 import { LanguageSelectEffects } from './LanguageSelectEffects';
-import { guides, type Guide } from '../content/guides';
-import { absoluteUrl, breadcrumbSchema, faqPageSchema, organizationSchema } from '../seo';
+import { guideLocaleCodes, guides, type Guide } from '../content/guides';
+import { absoluteUrl, breadcrumbSchema, company, faqPageSchema, guideAuthor, organizationSchema } from '../seo';
 
 const displayDate = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 
 type Faq = Array<{ q: string; a: string }>;
+
+/** The closing credit under every English guide. */
+export function GuideAuthorLine() {
+  return <p className="gd-meta gd-author"><span>Written by {company.name}, the Bengaluru company that makes Samaan Bol.</span><span><Link href="/about">About Samaan Bol</Link></span></p>;
+}
 
 /** Shared frame for an English guide (translations render through LocalizedGuide): schema, breadcrumb, byline, questions and links to the other guides. */
 export function GuideArticle({ guide, description, lead, faq, faqHeading, children }: {
@@ -26,10 +31,10 @@ export function GuideArticle({ guide, description, lead, faq, faqHeading, childr
     <JsonLd data={[organizationSchema, {
       '@context': 'https://schema.org', '@type': 'Article', '@id': absoluteUrl(`${guide.path}#article`),
       headline: guide.title, description, inLanguage: 'en-IN', mainEntityOfPage: absoluteUrl(guide.path),
-      author: { '@type': 'Organization', name: 'Samaan Bol', url: absoluteUrl('/about') },
+      author: guideAuthor,
       publisher: { '@id': absoluteUrl('/#organization') }, datePublished: guide.published, dateModified: guide.modified,
     }, breadcrumbSchema([['Samaan Bol', '/'], ['Guides', '/guides'], [guide.title, guide.path]]), faqPageSchema(faq)]} />
-    <SubscriptionNav page="home" path={guide.path} />
+    <SubscriptionNav page="home" path={guide.path} locales={guideLocaleCodes(guide.path)} />
     <main className="subscription-main guide-main gd gd--article">
       <article>
         <header className="gd-hero">
@@ -37,7 +42,7 @@ export function GuideArticle({ guide, description, lead, faq, faqHeading, childr
           <p className="section-label">Guide</p>
           <h1>{guide.title}</h1>
           <p className="gd-lead">{lead}</p>
-          <p className="gd-meta"><span>By <Link href="/about">Samaan Bol</Link></span><span>Updated {displayDate(guide.modified)}</span></p>
+          <p className="gd-meta"><span>By <Link href="/about">{company.name}</Link></span><span>Updated {displayDate(guide.modified)}</span></p>
         </header>
         <div className="gd-layout">
           <GuideToc label={guide.title} />
@@ -56,6 +61,7 @@ export function GuideArticle({ guide, description, lead, faq, faqHeading, childr
               <h2>More guides</h2>
               <div className="gd-cards">{others.map((item) => <GuideCard key={item.path} href={item.path} slug={item.path.replace('/guides/', '')} title={item.title} summary={item.summary} />)}</div>
             </section>
+            <GuideAuthorLine />
           </div>
         </div>
       </article>

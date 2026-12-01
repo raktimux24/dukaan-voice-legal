@@ -1,0 +1,19 @@
+/* Links to guides from the home and pricing pages, and the guides hub once it
+   holds nine guides. Kept apart from guides.css, which styles the pages themselves. */
+
+/* Home: a short list of guides before the footer. */
+.guide-discovery-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.guide-discovery-list a { height: 100%; padding: 20px 24px; line-height: 1.5; }
+.guide-discovery a.guide-discovery-all { display: inline-block; margin-top: 18px; padding: 0 0 2px; border: 0; border-bottom: 1px solid var(--border-dark); border-radius: 0; color: var(--saffron-light); font-size: 14px; }
+.guide-discovery a.guide-discovery-all:hover { border-color: var(--saffron); }
+@media (max-width: 720px) {
+  .guide-discovery-list { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Pricing: a guide link under the GST note and under the questions. */
+.plan-guide-link { margin-top: 12px; text-align: left; }
+
+/* Guides hub: when the last row of three would hold two cards, they share the row. */
+@media (min-width: 1101px) {
+  .gd--hub .gd-card:nth-last-child(2):nth-child(3n + 2), .gd--hub .gd-card:last-child:nth-child(3n) { grid-column: span 3; }
+}

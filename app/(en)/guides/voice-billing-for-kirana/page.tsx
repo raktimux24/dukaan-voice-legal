@@ -1,13 +1,14 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
+import { GuideAuthorLine } from '../../../components/GuideArticle';
 import { GuideToc } from '../../../components/GuideToc';
 import { JsonLd } from '../../../components/JsonLd';
 import { SubscriptionNav, SubscriptionFooter, AppDownloadLinks } from '../../../components/SubscriptionChrome';
 import { HomeEffects } from '../../../components/HomeEffects';
 import { LanguageSelectEffects } from '../../../components/LanguageSelectEffects';
 import { pathLanguageAlternates } from '../../../i18n';
-import { absoluteUrl, pageMetadata, faqPageSchema, organizationSchema } from '../../../seo';
+import { absoluteUrl, company, guideAuthor, pageMetadata, faqPageSchema, organizationSchema } from '../../../seo';
 
 const path = '/guides/voice-billing-for-kirana';
 const title = 'How to use voice billing in your shop — Samaan Bol';
@@ -25,7 +26,7 @@ export default function VoiceBillingGuide() {
     <JsonLd data={[organizationSchema, {
       '@context': 'https://schema.org', '@type': 'Article', '@id': absoluteUrl(path+'#article'),
       headline: title, description, inLanguage: 'en-IN', mainEntityOfPage: absoluteUrl(path),
-      author: { '@type': 'Organization', name: 'Samaan Bol', url: absoluteUrl('/') },
+      author: guideAuthor,
       publisher: { '@id': absoluteUrl('/#organization') }, datePublished: '2026-10-01', dateModified: '2026-10-15',
     }, faqPageSchema(faq)]} />
     <SubscriptionNav page="home" path={path} />
@@ -36,7 +37,7 @@ export default function VoiceBillingGuide() {
           <p className="section-label">Guide</p>
           <h1>How to use voice billing in your shop</h1>
           <p className="gd-lead">Voice billing turns the items you say into a draft bill. With Samaan Bol, you speak on your phone, review the cart, choose cash, UPI or udhaar, then complete and share the bill. Stock updates with the completed sale. Voice processing needs an internet connection.</p>
-          <p className="gd-meta"><span>By <Link href="/about">Samaan Bol</Link></span><span>Updated 15 October 2026</span></p>
+          <p className="gd-meta"><span>By <Link href="/about">{company.name}</Link></span><span>Updated 15 October 2026</span></p>
         </header>
         <div className="gd-layout">
         <GuideToc label="How to use voice billing in your shop" />
@@ -116,6 +117,7 @@ export default function VoiceBillingGuide() {
           <AppDownloadLinks />
           <p><Link href="/contact">Need help with setup?</Link> Contact the Samaan Bol team. <Link href="/guides">Read the other guides</Link> on choosing a billing app, GST bills and stock.</p>
         </section>
+        <GuideAuthorLine />
         </div>
         </div>
       </article>

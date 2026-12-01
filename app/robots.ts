@@ -7,7 +7,8 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: '*',
         allow: '/',
-        disallow: ['/account', '/subscription/', '/shop'],
+        // /account and /shop send noindex themselves, and a crawler must be able to fetch a page to see that.
+        disallow: ['/subscription/'],
       },
     ],
     sitemap: absoluteUrl('/sitemap.xml'),

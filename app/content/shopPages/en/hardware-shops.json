@@ -1,0 +1,77 @@
+{
+  "title": "Billing software for hardware shops — bill by voice or search",
+  "description": "Samaan Bol bills a hardware shop by voice for counted and weighed items and by search for sizes. Receive stock by the box. Billing and stock are free.",
+  "h1": "Billing software for hardware shops",
+  "card": { "name": "Hardware shops", "summary": "Say counted and weighed items, search sizes and part numbers, and receive stock by the box." },
+  "lead": [
+    "Samaan Bol is a billing app for hardware, electrical, plumbing and paint shops: say or search the items, check the bill, take cash, UPI or udhaar, and stock comes down with the sale. Speaking fits the things you count or weigh, such as screws, nails, elbows and bulbs. Search fits the long list of sizes and part numbers.",
+    "Billing by search or barcode, products and stock are free. Voice billing and udhaar are Premium features with a 7-day trial for eligible new shops, and voice needs internet."
+  ],
+  "sections": [
+    {
+      "h": "What a hardware shop sells and how to bill it",
+      "blocks": [
+        { "table": {
+          "caption": "Hardware goods, the fastest way to bill each, and what to set up first",
+          "head": ["What you sell", "Fastest way to bill it", "Set up first"],
+          "rows": [
+            ["Counted fittings: screws, washers, elbows, clamps", "Say the count: “pachaas screw, chhe elbow”.", "Save each size as its own product, with the unit piece."],
+            ["Goods by weight: nails, binding wire, white cement", "Say the weight.", "Unit kg, with a price per kilo."],
+            ["Full boxes and cartons", "Say “ek dabba”, or tap the box quantity.", "A pack size on the product, such as 1 box = 100 pieces."],
+            ["Branded packs: bulbs, switches, tape, adhesive", "Scan the barcode.", "Scan each pack once to save its barcode."],
+            ["Paint tins, tools, taps", "Search by name or short code.", "A short code for the items you sell most."],
+            ["Wire, pipe and hose cut to length", "Search and enter the number of pieces.", "Save a fixed length as one piece, such as “CPVC pipe 3 m”. There is no metre unit."]
+          ]
+        } }
+      ]
+    },
+    {
+      "h": "A hardware bill, worked through",
+      "blocks": [
+        { "p": "A plumber comes in for a small bathroom job. You say the counted and weighed items:" },
+        { "said": "छह पौन इंच एल्बो, दो टेफ़लॉन टेप और आधा किलो एक इंच कील।", "note": "Six ¾-inch elbows, two rolls of Teflon tape and half a kilo of 1-inch nails. The pipe and the solvent cement are added by search." },
+        { "table": {
+          "caption": "The bill the app shows you to check (example prices)",
+          "head": ["Item", "Quantity", "Rate", "Amount"],
+          "rows": [
+            ["CPVC elbow, ¾ inch", "6", "₹18 each", "₹108"],
+            ["CPVC pipe, ¾ inch, 3 m length", "2", "₹240 each", "₹480"],
+            ["Teflon tape", "2", "₹15 each", "₹30"],
+            ["Solvent cement, 50 ml", "1", "₹55", "₹55"],
+            ["Wire nails, 1 inch", "500 g", "₹90 per kg", "₹45"]
+          ],
+          "foot": ["Total", "", "", "₹718"]
+        } },
+        { "p": "He is a regular, so the bill goes on udhaar against his name and ₹718 is added to his balance. Stock falls by six elbows, two pipes, two tapes, one tin and half a kilo of nails." }
+      ]
+    },
+    {
+      "h": "What works well in a hardware shop",
+      "blocks": [
+        { "ul": [
+          "**Counts and weights by voice.** Many small items can be said in one sentence, in pieces, kilos or grams.",
+          "**Stock received by the box.** Set a pack size once. A box of 100 is received as one pack and counted as 100 pieces.",
+          "**Credit for contractors.** Each udhaar sale stays against the customer’s name with the bill, and the balance falls when a payment is recorded.",
+          "**Estimates.** Prepare an estimate for a customer and, when it is eligible, convert it to a bill.",
+          "**A negotiated rate on the bill.** The price of a line can be edited at the counter, and a discount can be given on the whole bill.",
+          "**GST bills for business buyers.** A registered shop can add the buyer’s GST details to an invoice. The app does not file returns."
+        ] }
+      ]
+    },
+    {
+      "h": "What it does not do for a hardware shop",
+      "blocks": [
+        { "p": "One product has one selling unit and one price. A box is billed as its number of pieces at the piece price, so if you sell a full box at a lower rate, save the box as a second product or edit the price on the bill. There is no metre, foot or square-foot unit. The units are kg, gram, litre, millilitre, piece, dozen, pack and box, so wire or pipe cut to an odd length cannot be billed by the metre. Voice needs internet, and sizes that sound alike, such as ½ inch and 1½ inch, are safer to search than to say." }
+      ]
+    }
+  ],
+  "faqHeading": "Questions hardware shop owners ask",
+  "faq": [
+    { "q": "Which billing software is best for a hardware shop?", "a": "One that is quick for small counted items and can find a size or part number fast. Samaan Bol lets you say counted and weighed items and search the rest, and keeps contractor credit with the bill. If you must bill by the metre or square foot, it is not the right choice today." },
+    { "q": "Can I sell the same item by the piece and by the box?", "a": "Partly. You can set a pack size, such as 1 box = 100 pieces, receive stock in boxes and bill a full box as 100 pieces. The price is always per piece, so a cheaper box rate needs a second product or a price edit on the bill." },
+    { "q": "Can I bill pipe or wire by the metre?", "a": "No. Samaan Bol has no metre or foot unit. Save standard lengths as pieces, for example a 3 m pipe or a 90 m coil, and bill the number of pieces." },
+    { "q": "Can I give a contractor credit and keep track of it?", "a": "Yes, with udhaar, which is a Premium feature. Choose udhaar at payment and pick the contractor; the bill is added to his balance. Record each payment when it comes in." },
+    { "q": "Is there a free billing app for a hardware shop?", "a": "Samaan Bol’s free plan covers billing by search and barcode, products and stock, cash and UPI QR bills, and GST-enabled billing. Voice billing, udhaar and full sales reports are in Premium at ₹499 a month or ₹3,999 a year." }
+  ],
+  "guides": ["how-to-choose-a-billing-app-for-your-shop", "stock-tracking-for-small-shops"]
+}

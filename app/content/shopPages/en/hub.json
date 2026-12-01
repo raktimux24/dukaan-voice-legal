@@ -1,0 +1,55 @@
+{
+  "title": "Billing software for every kind of small shop — Samaan Bol",
+  "description": "One billing app, eight shop types: kirana, medical, hardware, clothing, mobile, stationery, food and repair shops. See which way of billing fits yours.",
+  "h1": "Billing software for eight kinds of shop",
+  "lead": [
+    "Samaan Bol is a billing app for small shops in India, set up as one of eight shop types: kirana and general stores, medical stores, hardware shops, clothing shops, mobile and electronics shops, stationery and book shops, food counters, and repair and service shops. Each page below says which way of billing fits that shop (speaking, scanning or searching) and what the app does not do for it.",
+    "Everyday billing and stock are free for every shop type. Voice billing is a Premium feature with a 7-day trial for eligible new shops, and it needs internet."
+  ],
+  "cardsHeading": "Choose your shop",
+  "sections": [
+    {
+      "h": "Which way of billing fits which shop",
+      "blocks": [
+        { "p": "The right way to bill depends on what you sell. Loose and counted goods are quickest to say. Packaged goods with a barcode are quickest to scan. Long lists of sizes and models are quickest to search." },
+        { "table": {
+          "caption": "The usual way to bill in each shop type",
+          "head": ["Shop type", "Mostly billed by", "Why"],
+          "rows": [
+            ["Kirana and general stores", "Speaking, with scanning for packets", "Rice, dal and oil are sold loose by weight."],
+            ["Medical stores", "Scanning and search", "Almost everything is packaged, and many names sound alike."],
+            ["Hardware shops", "Speaking and search", "Fittings are counted or weighed; sizes and part numbers are searched."],
+            ["Clothing shops", "Scanning", "Each size is its own tagged item."],
+            ["Mobile and electronics shops", "Scanning", "Every box carries a barcode."],
+            ["Stationery and book shops", "Speaking, with scanning for books", "Many small items in one sale; books carry a barcode."],
+            ["Bakeries, sweet shops and eateries", "Speaking", "Sweets are weighed and snacks are counted. Nothing has a barcode."],
+            ["Repair and service shops", "Search", "A bill is a job plus the parts used."]
+          ]
+        } },
+        { "p": "[Voice billing is explained in full here](/voice-billing), with its limits." }
+      ]
+    },
+    {
+      "h": "What every shop type gets",
+      "blocks": [
+        { "ul": [
+          "Billing by search or barcode, on the free plan.",
+          "Stock that falls with each completed sale, with no second entry.",
+          "Cash, a UPI QR for the bill amount, and split payments. You confirm each payment yourself.",
+          "The same shop on an iPhone or Android phone and in a browser on a laptop.",
+          "Owner, manager and helper roles, so a helper can bill without changing products.",
+          "GST-enabled billing for a registered shop. The app does not file GST returns."
+        ] },
+        { "p": "You choose the shop type when you set up the shop. It decides which product categories the app offers you. Billing, stock and payment work the same way in all eight." }
+      ]
+    }
+  ],
+  "faqHeading": "Questions about choosing",
+  "faq": [
+    { "q": "Is Samaan Bol only for kirana stores?", "a": "No. It was built first for the kirana counter and now has eight shop types: general, food, fashion, electronics, stationery, medical, hardware and services. The billing, stock and payment features are the same in all of them." },
+    { "q": "Which billing software is best for a small shop?", "a": "The one that is quickest for the goods you sell and that your helper can also use. Count how many of your items are loose and how many carry a barcode, then pick an app that is fast for the larger group. Samaan Bol covers both: speaking for loose goods, scanning for packaged ones." },
+    { "q": "Is there a free billing app for a shop?", "a": "Samaan Bol’s free plan includes billing by search and barcode, products and stock, cash and UPI QR bills, and GST-enabled billing. Voice billing, udhaar and full sales reports are in Premium, at ₹499 a month or ₹3,999 a year per shop." },
+    { "q": "Can I use it on both a mobile and a laptop?", "a": "Yes. The app runs on iPhone and Android, and the same shop opens in a browser on a laptop. Voice billing works in the phone app; in the browser you bill by search or barcode." },
+    { "q": "Does it work for restaurants?", "a": "Restaurants and eateries can bill at the counter. Table orders and kitchen tickets are not supported." }
+  ]
+}

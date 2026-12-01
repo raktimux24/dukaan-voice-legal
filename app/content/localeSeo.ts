@@ -73,16 +73,25 @@ const browserFeature: Partial<Record<Locale, string>> = {
   or: 'ବ୍ରାଉଜରରେ ସେହି ଦୋକାନ: ବିକ୍ରି, ଷ୍ଟକ୍, ବିଲ୍',
 };
 
-/** Whole sentences only, so a search result never ends mid-thought. */
+/**
+ * Whole sentences only, so a search result never ends mid-thought. The limit counts characters
+ * as a reader sees them (code points). A first sentence longer than the limit is cut at a word.
+ */
 export function metaDescription(text: string, limit = 160) {
-  const sentences = text.match(/[^।.!?]+[।.!?]+/g) ?? [text];
+  const clean = text.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+  const size = (value: string) => [...value].length;
+  if (size(clean) <= limit) return clean;
   let out = '';
-  for (const sentence of sentences) {
-    const next = `${out}${sentence.trim()}`;
-    if (out && next.length > limit) break;
-    out = `${next} `;
+  // A sentence ends at a full stop or danda (some Odia text types the danda as a bar) before a space.
+  for (const match of clean.matchAll(/[।.!?|]+(?=\s|$)/g)) {
+    const candidate = clean.slice(0, match.index + match[0].length);
+    if (size(candidate) > limit) break;
+    out = candidate;
   }
-  return out.trim();
+  if (out) return out;
+  const cut = [...clean].slice(0, limit).join('');
+  const lastSpace = cut.lastIndexOf(' ');
+  return (lastSpace > 80 ? cut.slice(0, lastSpace) : cut).trim();
 }
 
 export function getLocaleSeo(locale: Locale): (LocaleSeo & { websiteDescription: string; metaDescription: string }) | undefined {

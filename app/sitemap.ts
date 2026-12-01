@@ -1,7 +1,10 @@
 import type { MetadataRoute } from 'next';
 import { absoluteUrl } from './seo';
 import { defaultLocale, localizedLanguageAlternates, localizedPath, locales, pathLanguageAlternates, type PageKind } from './i18n';
-import { guides } from './content/guides';
+import { guideLanguageAlternates, guideLocaleCodes, guides } from './content/guides';
+import { compareModified, comparePath, comparisons, hub as compareHub } from './content/comparisons';
+import { shopHref, shopHubPath, shopLocales, shopPagesUpdated, shopSlugs, voicePagePath } from './content/shopPages/slugs';
+import { pathLanguageAlternatesFor } from './i18n';
 
 const pages: Array<{ page: PageKind; changeFrequency: 'weekly' | 'monthly'; priority: number }> = [
   { page: 'home', changeFrequency: 'weekly', priority: 1 },
@@ -22,7 +25,7 @@ const day = (iso: string) => new Date(`${iso}T00:00:00+05:30`);
 const contentUpdated: Partial<Record<PageKind, Date>> = {
   home: day('2026-12-01'), // title, hero heading and intro
   pricing: day('2026-11-07'), // multilingual pricing copy refresh
-  udhaar: day('2026-11-07'), // feature coverage expanded
+  udhaar: day('2026-12-02'), // longer titles, links to guides
   contact: day('2026-11-11'), // support email changed
   privacy: day('2026-11-11'), // support email changed; photo disclosure 3 Nov
   terms: day('2026-11-11'), // support email changed
@@ -36,13 +39,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
       { path: '/guides', lastModified: translationsAdded, priority: 0.6 },
       { path: '/about', lastModified: translationsAdded, priority: 0.5 },
     ].flatMap(({ path, lastModified, priority }) =>
-      locales.map((locale) => ({
+      // A guide is listed only in the languages it is published in.
+      locales.filter((locale) => !path.startsWith('/guides/') || guideLocaleCodes(path).includes(locale.code)).map((locale) => ({
         url: absoluteUrl(locale.code === defaultLocale ? path : `/${locale.code}${path}`),
         // A translation is new on the day it was published, whatever the English page's date.
         lastModified: locale.code === defaultLocale || lastModified > translationsAdded ? lastModified : translationsAdded,
         changeFrequency: 'monthly' as const,
         priority,
-        alternates: { languages: pathLanguageAlternates(path, absoluteUrl) },
+        alternates: { languages: path.startsWith('/guides/') ? guideLanguageAlternates(path, absoluteUrl) : pathLanguageAlternates(path, absoluteUrl) },
       })),
     ),
     ...pages.flatMap(({ page, changeFrequency, priority }) =>
@@ -56,11 +60,28 @@ export default function sitemap(): MetadataRoute.Sitemap {
         },
       })),
     ),
+    // The voice page, the shop-types hub and the eight shop-type pages: English and Hindi only.
+    ...[{ path: voicePagePath, priority: 0.8 }, { path: shopHubPath, priority: 0.7 }, ...shopSlugs.map((slug) => ({ path: `${shopHubPath}/${slug}`, priority: 0.7 }))].flatMap(({ path, priority }) =>
+      shopLocales.map((locale) => ({
+        url: absoluteUrl(shopHref(locale, path)),
+        lastModified: day(shopPagesUpdated),
+        changeFrequency: 'monthly' as const,
+        priority,
+        alternates: { languages: pathLanguageAlternatesFor(path, shopLocales, absoluteUrl) },
+      })),
+    ),
     ...englishPages.map(({ path, changeFrequency, priority }) => ({
       url: absoluteUrl(path),
       lastModified: refundUpdated,
       changeFrequency,
       priority,
+    })),
+    // Comparison pages: English only, so no language alternates.
+    ...[compareHub.path, ...comparisons.map(({ slug }) => comparePath(slug))].map((path) => ({
+      url: absoluteUrl(path),
+      lastModified: day(compareModified),
+      changeFrequency: 'monthly' as const,
+      priority: path === compareHub.path ? 0.6 : 0.7,
     })),
   ];
 }

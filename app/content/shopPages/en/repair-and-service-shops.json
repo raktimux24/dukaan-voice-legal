@@ -1,0 +1,74 @@
+{
+  "title": "Billing software for repair and service shops — bill a job and its parts",
+  "description": "Samaan Bol bills a repair or service shop: the job as a service line with no stock, spare parts from stock, on one bill. No job cards. Billing is free.",
+  "h1": "Billing software for repair and service shops",
+  "card": { "name": "Repair and service shops", "summary": "Bill the job as a service line and add the spare parts used from stock." },
+  "lead": [
+    "Samaan Bol is a billing app for repair and service shops, such as mobile repair, two-wheeler garages, electricians and appliance service: you bill the job as a service line, add the spare parts used from stock, and take cash, UPI or udhaar. Search fits a service counter best. Speaking works when a bill is a few common jobs and parts.",
+    "Billing by search or barcode, products and stock are free. Voice billing and udhaar are Premium features with a 7-day trial for eligible new shops, and voice needs internet."
+  ],
+  "sections": [
+    {
+      "h": "What a service shop bills and how to bill it",
+      "blocks": [
+        { "table": {
+          "caption": "Service shop items, the fastest way to bill each, and what to set up first",
+          "head": ["What you bill", "Fastest way to bill it", "Set up first"],
+          "rows": [
+            ["Labour and service charges: general service, fitting, visit charge", "Search or use a short code.", "Save each job as a product with stock tracking turned off."],
+            ["Spare parts: brake shoes, filters, batteries, capacitors", "Scan the barcode if the part has one, otherwise search.", "Stock tracking on, with the buying price and a low-stock level."],
+            ["Consumables: engine oil, grease, coolant", "Say or type the quantity.", "Unit litre, kg or piece."],
+            ["A job whose price changes every time", "Add the service line, then edit its price on the bill.", "A usual price on the product, to start from."]
+          ]
+        } }
+      ]
+    },
+    {
+      "h": "A garage bill, worked through",
+      "blocks": [
+        { "p": "A scooter comes in for a general service. When the work is done you add two service lines and three parts by search." },
+        { "table": {
+          "caption": "The bill for one service job (example prices)",
+          "head": ["Item", "Quantity", "Rate", "Amount"],
+          "rows": [
+            ["General service (labour)", "1", "₹350", "₹350"],
+            ["Engine oil", "1 litre", "₹420 per litre", "₹420"],
+            ["Oil filter", "1", "₹90", "₹90"],
+            ["Brake shoe set", "1", "₹260", "₹260"],
+            ["Chain cleaning and lubrication (labour)", "1", "₹50", "₹50"]
+          ],
+          "foot": ["Total", "", "", "₹1,170"]
+        } },
+        { "p": "The two labour lines add ₹400 and touch no stock. The oil, the filter and the brake shoes add ₹770 and each comes off stock. The customer pays ₹1,170 by UPI and gets the bill on WhatsApp." }
+      ]
+    },
+    {
+      "h": "What works well in a repair or service shop",
+      "blocks": [
+        { "ul": [
+          "**A job billed with no stock behind it.** Turn stock tracking off on a product and it becomes a service line.",
+          "**Labour and parts on one bill.** Parts come off stock; labour does not.",
+          "**A price you can change per job.** Edit the price of a line at the counter when the work was more or less than usual.",
+          "**An estimate first.** Prepare an estimate before starting and, when it is eligible, convert it to a bill.",
+          "**Credit for regulars.** Put a bill on udhaar against a customer’s name and record payments as they come.",
+          "**Parts that warn you when they run low.** Each spare part has its own low-stock level."
+        ] }
+      ]
+    },
+    {
+      "h": "What it does not do for a repair or service shop",
+      "blocks": [
+        { "p": "Each line on a bill comes from an item saved in your shop, so save “Labour” or “Service charge” once and change its price for each job. Samaan Bol has no job cards: you cannot book in a phone or a vehicle, note its fault, follow it from received to ready, or message the customer when it is done. It has no appointments or bookings. It does not record serial numbers or warranty on the parts you fit. It bills the finished job well; it does not manage the workshop." }
+      ]
+    }
+  ],
+  "faqHeading": "Questions service shop owners ask",
+  "faq": [
+    { "q": "Can I bill a repair job that has no stock item?", "a": "Yes. Save the job, for example “General service” or “Labour”, as a product with stock tracking turned off. It can then be added to any bill and never asks for a stock count." },
+    { "q": "Can I put spare parts and labour on the same bill?", "a": "Yes. Add the labour line and the parts together. The parts reduce stock when the sale is completed and the labour line does not." },
+    { "q": "Does it have job cards or repair status tracking?", "a": "No. Samaan Bol does not book in items for repair or track their status. It makes the estimate and the final bill." },
+    { "q": "Can I give an estimate before starting work?", "a": "Yes. Prepare an estimate with the expected labour and parts, and convert it to a bill when the work is done and the estimate is eligible. Check the lines again before completing the sale." },
+    { "q": "The charge is different for every job. How do I bill that?", "a": "Save the job with its usual price, add it to the bill, and edit the price on that line. The saved price stays as it was for next time." }
+  ],
+  "guides": ["how-to-choose-a-billing-app-for-your-shop", "stock-tracking-for-small-shops"]
+}

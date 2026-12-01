@@ -1,0 +1,76 @@
+{
+  "title": "Billing software for kirana and general stores — bill by voice",
+  "description": "Samaan Bol bills a kirana or general store by voice for loose goods and by barcode for packets. Billing and stock are free; voice and udhaar are Premium.",
+  "h1": "Billing software for kirana and general stores",
+  "card": { "name": "Kirana and general stores", "summary": "Say loose items by weight, scan packets, and put udhaar on the bill." },
+  "lead": [
+    "Samaan Bol is a billing app for kirana, grocery and general stores: you say what the customer took, check the bill, and take cash, UPI or udhaar while stock updates itself. Speaking fits a kirana best, because rice, dal, sugar and oil are sold loose by weight and a customer asks for many things at once. Packets with a barcode are quicker to scan.",
+    "Billing by search or barcode, products and stock are free. Voice billing and udhaar are Premium features with a 7-day trial for eligible new shops, and voice needs an internet connection."
+  ],
+  "sections": [
+    {
+      "h": "What a kirana sells and how to bill it",
+      "blocks": [
+        { "table": {
+          "caption": "Kirana goods, the fastest way to bill each, and what to set up first",
+          "head": ["What you sell", "Fastest way to bill it", "Set up first"],
+          "rows": [
+            ["Loose goods by weight: rice, atta, dal, sugar", "Say it: “do kilo chawal, aadha kilo dal”.", "Save each one with the unit kg and a price per kilo."],
+            ["Loose oil and ghee", "Say the litres or millilitres.", "Unit litre, with a price per litre."],
+            ["Packets with a barcode: biscuits, soap, tea", "Scan the barcode.", "Scan each packet once to save its barcode on the product."],
+            ["Counted items: eggs, sachets, matchboxes", "Say the count, or tap the item from search.", "Unit piece or dozen."],
+            ["Goods bought by the sack or carton", "Sell loose by the kilo, or say “ek bori” for a whole sack.", "A pack size on the product, such as 1 bag = 25 kg."]
+          ]
+        } }
+      ]
+    },
+    {
+      "h": "A kirana bill, worked through",
+      "blocks": [
+        { "p": "A regular customer asks for five things and wants them put on her account. You say the sale once, in Hindi:" },
+        { "said": "दो किलो चावल, एक किलो चीनी, आधा किलो अरहर दाल, एक लीटर सरसों तेल और दो साबुन।", "note": "The app matches each item to a product saved in the shop and uses the saved prices." },
+        { "table": {
+          "caption": "The bill the app shows you to check (example prices)",
+          "head": ["Item", "Quantity", "Rate", "Amount"],
+          "rows": [
+            ["Rice", "2 kg", "₹60 per kg", "₹120"],
+            ["Sugar", "1 kg", "₹46 per kg", "₹46"],
+            ["Arhar dal", "500 g", "₹160 per kg", "₹80"],
+            ["Mustard oil", "1 litre", "₹170 per litre", "₹170"],
+            ["Bathing soap", "2 pieces", "₹38 each", "₹76"]
+          ],
+          "foot": ["Total", "", "", "₹492"]
+        } },
+        { "p": "You read the five lines, choose udhaar and pick her name. ₹492 is added to what she owes, and stock falls by 2 kg of rice, 1 kg of sugar, 500 g of dal, 1 litre of oil and two soaps. Nothing is written twice." }
+      ]
+    },
+    {
+      "h": "What works well at a kirana counter",
+      "blocks": [
+        { "ul": [
+          "**Several loose items in one sentence.** Kilos, grams, litres and pieces can be mixed. “Aadha kilo” and “250 gram” are worked out against the price per kilo.",
+          "**Your own language.** Sales can be spoken in Hindi, Bengali, Tamil, Telugu, Marathi, Kannada, Gujarati, Malayalam or English, and in Hindi mixed with English.",
+          "**Udhaar on the bill.** A credit sale stays attached to the customer and the bill, and the balance comes down when you record a payment. [How udhaar works](/udhaar).",
+          "**A UPI QR for the exact amount.** The QR is made from your own UPI ID. You still check that the money arrived.",
+          "**Stock without a register.** Stock falls with each sale, and a product is marked low when it drops below the level you set.",
+          "**A helper on a second phone.** Owner, manager and helper share one shop. A helper can bill but cannot add or edit products."
+        ] }
+      ]
+    },
+    {
+      "h": "What it does not do for a kirana",
+      "blocks": [
+        { "p": "Samaan Bol does not connect to a weighing scale. You weigh the goods and say or type the weight. Voice billing needs internet, so in a network gap you bill by search or barcode. It only recognises products you have saved, so a new item has to be added before it can be billed. It does not file GST returns; its exports are records for you or your accountant to review. And it is not a wholesale system: one product has one selling price, so a different rate for a bulk buyer means editing the price on that bill." }
+      ]
+    }
+  ],
+  "faqHeading": "Questions kirana owners ask",
+  "faq": [
+    { "q": "Which billing software is best for a kirana store?", "a": "One that is fast for loose goods, keeps udhaar with the bill, and works on the phone you already own. Samaan Bol lets you say loose items by weight, scan packets, and put a sale on a customer’s account. If you need a weighing-scale connection, it is not the right choice." },
+    { "q": "Can I make a kirana bill by speaking in Hindi?", "a": "Yes. Say the items and quantities, for example “do kilo chawal, ek kilo cheeni”, and the app prepares the bill for you to check. Voice billing is a Premium feature and needs internet." },
+    { "q": "How do I keep udhaar accounts (udhar ka hisab) in the app?", "a": "Choose udhaar at payment and pick the customer. The amount is added to that customer’s balance with the bill attached, and you record payments as they come in. Udhaar is part of Premium." },
+    { "q": "Is Samaan Bol free for a kirana shop?", "a": "Billing by search and barcode, products, stock, cash and UPI QR bills are free. Voice billing, udhaar and full sales reports need Premium at ₹499 a month or ₹3,999 a year. Eligible new shops get a 7-day Premium trial without a card." },
+    { "q": "Do I need a computer or a printer?", "a": "No. The app runs on a phone, and a bill can be shared on WhatsApp instead of printed. If you have a laptop, the same shop opens in a browser, where you can bill by search or barcode and print a receipt." }
+  ],
+  "guides": ["voice-billing-for-kirana", "stock-tracking-for-small-shops"]
+}

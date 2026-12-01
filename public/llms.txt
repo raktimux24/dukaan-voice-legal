@@ -1,8 +1,21 @@
 # Samaan Bol
 
-> Voice billing, stock and customer dues for small shops in India, with the same shop on phone and browser.
+> Samaan Bol is a voice billing app for small shops in India. You say the items in one of nine languages, check the bill, and choose cash, UPI or udhaar. Stock updates with the sale, and the same shop opens on a phone and in a browser.
 
-Samaan Bol is a billing app made in Bengaluru, India. A shopkeeper speaks, searches or scans the items, reviews the bill, and chooses cash, UPI or udhaar. Tracked stock updates with the completed sale. It was built first for kirana stores. The app has eight shop types: general, food, fashion, electronics, stationery, medical, hardware and services.
+Samaan Bol is made by Karao Digital in Bengaluru, India. Besides speaking, a shopkeeper can search or scan the items. Tracked stock updates with the completed sale. It was built first for kirana stores.
+
+The app has eight shop types:
+
+- General: kirana, grocery or department store.
+- Food: bakery, sweet shop, restaurant or eatery.
+- Fashion: clothing, footwear and accessories.
+- Electronics: mobiles, gadgets and appliances.
+- Stationery: books, office supplies and printing.
+- Medical: pharmacy or chemist.
+- Hardware: tools, plumbing, electrical and auto parts.
+- Services: repairs, maintenance and spare parts.
+
+Restaurants and eateries can bill at the counter. Table orders and kitchen tickets are not supported.
 
 ## Pages
 
@@ -12,17 +25,50 @@ Samaan Bol is a billing app made in Bengaluru, India. A shopkeeper speaks, searc
 - [Pricing as plain text](https://samaanbol.space/pricing.md): Plans, prices, limits and conditions in Markdown.
 - [Udhaar on the bill](https://samaanbol.space/udhaar): How a credit sale stays attached to the customer and the bill. Udhaar is a Premium feature.
 - [Contact](https://samaanbol.space/contact): Product support.
+- [What is voice billing](https://samaanbol.space/voice-billing): Definition, how it works step by step, the nine spoken languages, a comparison with typing, barcode and paper, and its limits. Also in Hindi at https://samaanbol.space/hi/voice-billing.
 - [Refund policy](https://samaanbol.space/refund-policy): Subscription payments, cancellation and refund timelines.
 
+## Shop types
+
+One page for each of the eight shop types. Each says which way of billing fits (speaking, scanning or searching), gives a worked bill, and states what the app does not do for that shop. Everyday billing and stock are free for every shop type; voice billing is Premium. All of these pages are also published in Hindi under https://samaanbol.space/hi/billing-app-for.
+
+- [All shop types](https://samaanbol.space/billing-app-for): Which way of billing fits which shop.
+- [Kirana and general stores](https://samaanbol.space/billing-app-for/kirana-and-general-stores): Speak loose goods by weight, scan packets, udhaar on the bill. No weighing-scale connection.
+- [Medical stores](https://samaanbol.space/billing-app-for/medical-stores): Scan or search. Batch number and expiry on stock; the soonest-expiring batch sells first. No prescription records, no controlled-drug register, no expiry warning at the counter.
+- [Hardware shops](https://samaanbol.space/billing-app-for/hardware-shops): Speak counted and weighed items, search sizes. Stock can be received by the box. One selling unit and price per product; no metre or foot unit.
+- [Clothing shops](https://samaanbol.space/billing-app-for/clothing-shops): Scan the tag or search. Each size and colour is a separate product; there are no variants and no metre unit.
+- [Mobile and electronics shops](https://samaanbol.space/billing-app-for/mobile-and-electronics-shops): Scan the box. GST invoices for business buyers of a registered shop. No serial number, IMEI or warranty tracking.
+- [Stationery and book shops](https://samaanbol.space/billing-app-for/stationery-and-book-shops): Speak many small items, scan books. Photocopies bill as a line with no stock. No book sets or bundles.
+- [Bakeries, sweet shops and eateries](https://samaanbol.space/billing-app-for/bakeries-sweet-shops-and-eateries): Counter billing by weight or piece. Table orders and kitchen tickets are not supported. No recipes or raw-material tracking.
+- [Repair and service shops](https://samaanbol.space/billing-app-for/repair-and-service-shops): A job is billed as a service line with stock tracking off, with spare parts from stock on the same bill. No job cards or repair status tracking.
+
 ## Guides
+
+Every guide is written by Karao Digital (https://karaodigital.com), the company that makes Samaan Bol.
 
 - [All guides](https://samaanbol.space/guides): Index of guides for shop owners.
 - [How to choose a billing app for your shop](https://samaanbol.space/guides/how-to-choose-a-billing-app-for-your-shop): Speaking, typing, barcode and paper billing compared, and eight things to check.
 - [Voice billing guide](https://samaanbol.space/guides/voice-billing-for-kirana): Review products, quantities and prices before completing a sale. Phone-app voice needs internet. Use search or barcode scanning for browser billing.
 - [GST billing for your shop](https://samaanbol.space/guides/gst-billing-for-small-shops): What to set up before the first GST bill and what to check on each bill.
 - [How to keep stock right](https://samaanbol.space/guides/stock-tracking-for-small-shops): The five things that change stock and how to record each one.
+- [How to make a bill on your phone](https://samaanbol.space/guides/how-to-make-a-bill-on-your-phone): Save products once, then speak, search or scan the items, take cash, UPI or udhaar, and share the bill.
+- [How to make a bill without a GST number](https://samaanbol.space/guides/how-to-make-a-bill-without-a-gst-number): What an unregistered shop puts on an ordinary bill, how the app makes it, and where the official GST rules are. Not tax advice.
+- [How to send a bill on WhatsApp](https://samaanbol.space/guides/how-to-send-a-bill-on-whatsapp): Sending a bill as a message, an image or a PDF from the phone or the browser. Nothing is sent until the shopkeeper presses send.
+- [Billing machine or billing app](https://samaanbol.space/guides/billing-machine-or-billing-app): A hardware billing machine and a phone billing app compared, including when the machine is the better choice.
+- [How to keep a stock register on your phone](https://samaanbol.space/guides/how-to-keep-a-stock-register-on-your-phone): Opening stock, goods received, sales, adjustments and balance, entered on a phone.
 
-The About page and every guide are also published in Hindi, Bengali, Tamil, Telugu, Marathi, Kannada, Gujarati, Malayalam, Punjabi and Odia, at the same path under the language code, for example https://samaanbol.space/hi/guides.
+The About page and the first four guides are also published in Hindi, Bengali, Tamil, Telugu, Marathi, Kannada, Gujarati, Malayalam, Punjabi and Odia, at the same path under the language code, for example https://samaanbol.space/hi/guides. The five newer guides are published in English and Hindi only.
+
+## Comparisons
+
+Comparisons of Samaan Bol with other billing apps for Indian shops, in English. Every statement about another company comes from that company's own public pages and links to its source. Facts were checked on 2 December 2026; prices change, so check each company's own page.
+
+- [All comparisons](https://samaanbol.space/compare): The five comparisons and how the facts are checked.
+- [Voice billing apps in India compared](https://samaanbol.space/compare/voice-billing-apps-india): BillZap, Dukaan AI, Total Bill, Pilloo AI, HisaabNow and Samaan Bol on price, languages, platforms, GST and stock.
+- [Vyapar alternative](https://samaanbol.space/compare/vyapar-alternative): Vyapar and Samaan Bol side by side, and who should pick which.
+- [Khatabook alternative](https://samaanbol.space/compare/khatabook-alternative): Khatabook and Samaan Bol side by side, and who should pick which.
+- [myBillBook alternative](https://samaanbol.space/compare/mybillbook-alternative): myBillBook and Samaan Bol side by side, and who should pick which.
+- [Vyapar vs myBillBook vs Khatabook](https://samaanbol.space/compare/vyapar-vs-mybillbook-vs-khatabook): The three compared, with Samaan Bol beside them.
 
 ## Conditions to keep when describing the product
 

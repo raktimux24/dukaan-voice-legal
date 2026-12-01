@@ -27,7 +27,7 @@ export default function AboutPage() {
           <nav aria-label="Breadcrumb" className="gd-crumbs"><Link href="/">Samaan Bol</Link><i>/</i><span>About</span></nav>
           <p className="section-label">About</p>
           <h1>About Samaan Bol</h1>
-          <p className="gd-lead">Samaan Bol is a billing app for small shops in India. The shopkeeper says what the customer took, checks the bill, and chooses cash, UPI or udhaar. Stock updates with the completed sale. The name means “say the goods” in Hindi.</p>
+          <p className="gd-lead">Samaan Bol is a voice billing app for small shops in India. You say the items in one of nine languages, check the bill, and choose cash, UPI or udhaar. Stock updates with the sale, and the same shop opens on a phone and in a browser. The name means “say the goods” in Hindi.</p>
         </header>
         <section className="gd-row">
           <h2>Who it is for</h2>

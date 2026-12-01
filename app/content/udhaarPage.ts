@@ -78,12 +78,12 @@ const english: UdhaarCopy = {
 };
 
 const hindi: UdhaarCopy = {
-  title: 'बिल पर उधार — समान बोल',
+  title: 'उधार का हिसाब रखने वाला ऐप: बिल पर उधार — समान बोल',
   description:
     'उधार उसी बिल पर लिखें जिस पर कैश और UPI है। ग्राहक का नाम बिक्री के साथ रहता है। यह काउंटर है, अलग खता ऐप नहीं।',
-  h1: 'बिल पर उधार',
+  h1: 'उधार का हिसाब रखने वाला ऐप: बिल पर उधार',
   lead:
-    'समान बोल में उधार बिक्री बंद करने का एक तरीका है, कैश और UPI के साथ। ग्राहक अभी काउंटर पर हो, तब सामान उसके नाम पर डालते हैं। यह दूसरी कॉपी नहीं है, और दुकान बंद होने के बाद खोली जाने वाली खता ऐप नहीं है।',
+    'समान बोल में उधार बिक्री बंद करने का एक तरीका है, कैश और UPI के साथ। ग्राहक अभी काउंटर पर हो, तब सामान उसके नाम पर डालते हैं। यह दूसरी कॉपी नहीं है, और दुकान बंद होने के बाद खोली जाने वाली खता ऐप नहीं है। उधार का हिसाब ग्राहक के नाम पर, उसी बिल के साथ रहता है। उधार Premium सुविधा है।',
   stepsHeading: 'उधार बिल पर कैसे चढ़ता है',
   steps: [
     'बिक्री फ़ोन पर बोलें, या लैपटॉप पर खोजें और स्कैन करें। दुकान वही है।',
@@ -132,6 +132,23 @@ const hindi: UdhaarCopy = {
 
 const udhaarCopy: Partial<Record<Locale, UdhaarCopy>> = { hi: hindi, ...udhaarLocales };
 
+/** When the page was first published and when its visible content last changed. */
+export const udhaarDates = { published: '2026-10-27', modified: '2026-12-02' };
+
+// Page titles long enough to say what the page covers: the heading, then customer-wise udhaar accounts.
+const descriptiveTitles: Partial<Record<Locale, string>> = {
+  en: 'Udhaar on the bill: record customer credit by name — Samaan Bol',
+  bn: 'বিলে উধার: কাস্টমারের নামে উধারের হিসাব — সমান বোল',
+  ta: 'பிலில் உதார்: வாடிக்கையாளர் பெயரில் உதார் கணக்கு — சமான் போல்',
+  te: 'బిల్లు మీద ఉధార్: కస్టమర్ పేరు మీద ఉధార్ లెక్క — సమాన్ బోల్',
+  mr: 'बिलावर उधार: ग्राहकाच्या नावावर उधारीचा हिशोब — समान बोल',
+  kn: 'ಬಿಲ್ ಮೇಲೆ ಉಧಾರ್: ಗ್ರಾಹಕನ ಹೆಸರಿನ ಮೇಲೆ ಉಧಾರ್ ಲೆಕ್ಕ — ಸಮಾನ್ ಬೋಲ್',
+  gu: 'બિલ પર ઉધાર: ગ્રાહકના નામ પર ઉધારનો હિસાબ — સમાન બોલ',
+  ml: 'ബില്ലിൽ ഉധാർ: കസ്റ്റമറുടെ പേരിൽ ഉധാർ കണക്ക് — സമാൻ ബോൾ',
+  pa: 'ਬਿੱਲ ’ਤੇ ਉਧਾਰ: ਗਾਹਕ ਦੇ ਨਾਮ ’ਤੇ ਉਧਾਰ ਦਾ ਹਿਸਾਬ — ਸਮਾਨ ਬੋਲ',
+  or: 'ବିଲ୍‌ରେ ଉଧାର: ଗ୍ରାହକଙ୍କ ନାମରେ ଉଧାରର ହିସାବ — ସମାନ୍ ବୋଲ୍',
+};
+
 // The credit-sale gate applies to the bill itself, not only to the outstanding list.
 const creditPremiumDisclosure: Partial<Record<Locale, string>> = {
   hi: 'उधार बिक्री दर्ज करना और बाकी उधार की लिस्ट देखना Premium सुविधाएँ हैं।',
@@ -151,6 +168,7 @@ export function getUdhaarCopy(locale: Locale): UdhaarCopy {
   const disclosure = creditPremiumDisclosure[locale];
   return {
     ...copy,
+    title: descriptiveTitles[locale] ?? copy.title,
     premiumPoints: [disclosure ?? copy.premiumPoints[0], ...copy.premiumPoints.slice(1, -1), offerCorrections[locale].closing],
     faq: disclosure ? copy.faq.map((item, index) => index === 1 ? { ...item, a: disclosure } : item) : copy.faq,
   };
