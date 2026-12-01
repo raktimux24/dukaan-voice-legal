@@ -3,8 +3,10 @@ import { defaultLocale, type Locale, type PageKind, localizedPath, webAppHref } 
 import { getSubscriptionStrings } from '../content/subscriptionStrings';
 import { getUdhaarCopy } from '../content/udhaarPage';
 import { getLocaleHomeSlots } from '../content/localeHomeSlots';
+import { guideLabels } from '../content/guidesLocales/labels';
+import { localHref } from '../content/guidesLocales/types';
 import { languageSwitcher } from '../content/localized';
-import { appStoreUrl, playStoreUrl } from '../seo';
+import { appStoreUrl, playStoreUrl, socialProfiles } from '../seo';
 
 export const appStoreLinkUrl = appStoreUrl;
 export const supportEmail = 'samaan-bol@outlook.com';
@@ -12,15 +14,15 @@ export const supportEmail = 'samaan-bol@outlook.com';
 const stencilSvg = (id: string) =>
   `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><defs><mask id="${id}"><rect x="0" y="0" width="100" height="100" fill="white"/><rect x="24" y="18" width="52" height="8" rx="4" fill="black"/><rect x="38" y="18" width="24" height="36" rx="12" fill="black"/><path d="M 28 42 A 22 22 0 0 0 72 42" fill="none" stroke="black" stroke-width="8" stroke-linecap="round"/><rect x="46" y="72" width="8" height="10" rx="4" fill="black"/><rect x="36" y="32" width="28" height="4" fill="white"/><rect x="36" y="44" width="28" height="4" fill="white"/></mask></defs><circle cx="50" cy="50" r="50" fill="#ea580c" mask="url(#${id})"/></svg>`;
 
-type ChromeProps = { locale?: Locale; page: PageKind; showLanguageSwitcher?: boolean };
+type ChromeProps = { locale?: Locale; page: PageKind; showLanguageSwitcher?: boolean; /** English path of a page translated at the same path in every language. */ path?: string };
 
-export function SubscriptionNav({ locale = defaultLocale, page, showLanguageSwitcher = true }: ChromeProps) {
+export function SubscriptionNav({ locale = defaultLocale, page, showLanguageSwitcher = true, path }: ChromeProps) {
   const t = getSubscriptionStrings(locale);
   const menuLabel = getLocaleHomeSlots(locale)?.ariaMenu ?? 'Menu';
   const home = localizedPath(locale, 'home');
   const pricingHref = localizedPath(locale, 'pricing');
   const webHref = webAppHref(locale);
-  const switcherHtml = languageSwitcher(locale, page);
+  const switcherHtml = languageSwitcher(locale, page, path);
 
   return (
     <nav id="nav">
@@ -41,6 +43,12 @@ export function SubscriptionNav({ locale = defaultLocale, page, showLanguageSwit
             </li>
             <li>
               <Link href={pricingHref}>{t.nav.pricing}</Link>
+            </li>
+            <li>
+              <Link href={localHref(locale, '/guides')}>{guideLabels[locale]?.guides ?? 'Guides'}</Link>
+            </li>
+            <li>
+              <Link href={localHref(locale, '/about')}>{guideLabels[locale]?.about ?? 'About'}</Link>
             </li>
             <li>
               <Link href="/shop" className="nav-cta">
@@ -88,7 +96,7 @@ export function SubscriptionFooter({ locale = defaultLocale, page }: ChromeProps
             <AppDownloadLinks />
           </div>
           <div className="footer-col">
-            <h2>{t.footer.product}</h2>
+            <p className="footer-heading">{t.footer.product}</p>
             <ul>
               <li>
                 <a href={homeAnchor('features')}>{t.footer.features}</a>
@@ -96,7 +104,7 @@ export function SubscriptionFooter({ locale = defaultLocale, page }: ChromeProps
               <li>
                 <Link href={webHref}>{t.nav.webApp ?? 'Web app'}</Link>
               </li>
-              <li><Link href="/guides/voice-billing-for-kirana">Voice billing guide{locale === 'en' ? '' : ' (English)'}</Link></li>
+              <li><Link href={localHref(locale, '/guides/voice-billing-for-kirana')}>{guideLabels[locale]?.voiceGuide ?? 'Voice billing guide'}</Link></li>
               <li>
                 <Link href={udhaarHref}>{getUdhaarCopy(locale).navLabel}</Link>
               </li>
@@ -109,17 +117,17 @@ export function SubscriptionFooter({ locale = defaultLocale, page }: ChromeProps
             </ul>
           </div>
           <div className="footer-col">
-            <h2>{t.footer.company}</h2>
+            <p className="footer-heading">{t.footer.company}</p>
             <ul>
-              <li><Link href="/about" lang="en">About</Link></li>
-              <li><Link href="/guides" lang="en">Guides{locale === 'en' ? '' : ' (English)'}</Link></li>
+              <li><Link href={localHref(locale, '/about')}>{guideLabels[locale]?.about ?? 'About'}</Link></li>
+              <li><Link href={localHref(locale, '/guides')}>{guideLabels[locale]?.guides ?? 'Guides'}</Link></li>
               <li>
                 <Link href={contactHref}>{t.footer.contact}</Link>
               </li>
             </ul>
           </div>
           <div className="footer-col">
-            <h2>{t.footer.support}</h2>
+            <p className="footer-heading">{t.footer.support}</p>
             <ul>
               <li>
                 <Link href={accountHref}>{t.nav.billing ?? 'Billing'}</Link>
@@ -138,6 +146,7 @@ export function SubscriptionFooter({ locale = defaultLocale, page }: ChromeProps
         </div>
         <div className="footer-bottom">
           <span>{t.footer.copyright}</span>
+          <span className="footer-social">{socialProfiles.map((profile) => <a key={profile.url} href={profile.url} rel="noopener">{profile.name}</a>)}</span>
           <span className="made-in-india">Made with ♥ in India 🇮🇳</span>
         </div>
       </div>

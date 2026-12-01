@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { JsonLd } from './JsonLd';
 import { SubscriptionNav, SubscriptionFooter, AppDownloadLinks } from './SubscriptionChrome';
 import { HomeEffects } from './HomeEffects';
+import { LanguageSelectEffects } from './LanguageSelectEffects';
 import { guides, type Guide } from '../content/guides';
 import { absoluteUrl, breadcrumbSchema, faqPageSchema, organizationSchema } from '../seo';
 
@@ -9,7 +10,7 @@ const displayDate = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateSt
 
 type Faq = Array<{ q: string; a: string }>;
 
-/** Shared frame for an English guide: schema, breadcrumb, byline, questions and links to the other guides. */
+/** Shared frame for an English guide (translations render through LocalizedGuide): schema, breadcrumb, byline, questions and links to the other guides. */
 export function GuideArticle({ guide, description, lead, faq, faqHeading, children }: {
   guide: Guide;
   description: string;
@@ -26,12 +27,12 @@ export function GuideArticle({ guide, description, lead, faq, faqHeading, childr
       author: { '@type': 'Organization', name: 'Samaan Bol', url: absoluteUrl('/about') },
       publisher: { '@id': absoluteUrl('/#organization') }, datePublished: guide.published, dateModified: guide.modified,
     }, breadcrumbSchema([['Samaan Bol', '/'], ['Guides', '/guides'], [guide.title, guide.path]]), faqPageSchema(faq)]} />
-    <SubscriptionNav page="home" showLanguageSwitcher={false} />
+    <SubscriptionNav page="home" path={guide.path} />
     <main className="subscription-main guide-main">
       <nav aria-label="Breadcrumb"><Link href="/">Samaan Bol</Link> / <Link href="/guides">Guides</Link> / {guide.title}</nav>
       <article>
         <header className="subscription-section">
-          <p className="guide-byline">By <Link href="/about">Samaan Bol</Link> · Updated {displayDate(guide.modified)} · English guide</p>
+          <p className="guide-byline">By <Link href="/about">Samaan Bol</Link> · Updated {displayDate(guide.modified)}</p>
           <h1>{guide.title}</h1>
           <p className="subscription-lead">{lead}</p>
         </header>
@@ -53,5 +54,6 @@ export function GuideArticle({ guide, description, lead, faq, faqHeading, childr
     </main>
     <SubscriptionFooter page="home" />
     <HomeEffects />
+    <LanguageSelectEffects />
   </>;
 }

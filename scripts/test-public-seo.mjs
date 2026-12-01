@@ -40,7 +40,10 @@ try {
     const html = getLocalizedHtml('home', code);
     const document = new JSDOM(html).window.document;
     assert.equal(document.querySelectorAll('h1').length, 1, `${code}: one clear page title`);
-    assert.deepEqual([...document.querySelectorAll('#hero-title > span')].map(el => el.textContent), openingCopy[code].headline, `${code}: localized hero headline`);
+    // The page title names what the product is (the eyebrow), then carries the two-line headline.
+    assert.deepEqual([...document.querySelectorAll('#hero-title > span')].map(el => el.textContent), [redesignCopy[code].eyebrow, ...openingCopy[code].headline], `${code}: localized hero title`);
+    assert.ok(document.querySelector('.counter-illustration img').alt.length > 20, `${code}: hero illustration is described`);
+    assert.equal(document.querySelectorAll('footer h1, footer h2, footer h3, footer h4').length, 0, `${code}: footer labels are not headings`);
     // Voice and udhaar conditions now sit once, beside the plans, not in the hero.
     assert.ok(!document.querySelector('.counter-hero-conditions'), `${code}: hero stays free of plan conditions`);
     assert.ok(homePricingCopy[code].premiumFeatures.every(item => document.querySelector('#home-plans').textContent.includes(item)), `${code}: voice and udhaar listed under Premium`);

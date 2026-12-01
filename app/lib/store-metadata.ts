@@ -19,3 +19,17 @@ export async function storeMetadata(storeId:string,itemId?:string):Promise<Metad
   return {title:{absolute:title},description,alternates:{canonical:url},robots:{index:true,follow:true},openGraph:{type:'website',title,description,url,images},twitter:{card:images.length?'summary_large_image':'summary',title,description,images:images.map(i=>i.url)}};
  }catch{return fallback;}
 }
+
+/**
+ * True only when the address cannot be a store or product, or the public API says there is none (404).
+ * A slow or failing API is not "missing": the page still renders and the storefront shows its own error.
+ */
+export async function storeMissing(storeId:string,itemId?:string):Promise<boolean>{
+ if(!imageUuid(storeId)||itemId!==undefined&&!imageUuid(itemId))return true;
+ const api=process.env.NEXT_PUBLIC_API_BASE_URL?.replace(/\/$/,'');
+ if(!api)return false;
+ try{
+  const response=await fetch(`${api}/api/storefront/${storeId}${itemId?'/products/'+itemId:''}`,{cache:'no-store',redirect:'error',signal:AbortSignal.timeout(5000)});
+  return response.status===404;
+ }catch{return false;}
+}

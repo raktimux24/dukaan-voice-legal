@@ -1511,7 +1511,7 @@ footer {
   max-width: 280px;
 }
 
-.footer-col h2 {
+.footer-col .footer-heading {
   font-size: 13px;
   font-weight: 600;
   text-transform: uppercase;
@@ -1547,6 +1547,10 @@ footer {
   font-size: 13px;
   color: var(--text-muted);
 }
+
+.footer-social { display: inline-flex; gap: 16px; }
+.footer-social a { color: inherit; text-decoration: none; }
+.footer-social a:hover { color: var(--saffron); }
 
 .made-in-india {
   display: inline-flex;
@@ -2988,7 +2992,8 @@ body::after {
 .counter-hero-copy .section-label { font-size: 11px; letter-spacing: .16em; margin-bottom: 28px; }
 .hero-counter h1 { font-size: clamp(40px, 4.3vw, 62px); line-height: 1.13; letter-spacing: -.045em; margin: 0 0 26px; font-weight: 600; text-wrap: balance; }
 .hero-counter h1 span { display: block; }
-.hero-counter h1 span + span { color: var(--story-accent); }
+.hero-counter h1 span:last-child { color: var(--story-accent); }
+.hero-counter h1 .hero-eyebrow { font-size: 11px; line-height: 1.5; letter-spacing: .16em; font-weight: 600; margin-bottom: 28px; text-wrap: wrap; }
 .counter-hero-intro { font-size: 18px; line-height: 1.7; max-width: 43ch; color: #d0ccc6; margin: 0 0 18px; }
 .counter-hero-conditions { font-size: 13px; line-height: 1.65; max-width: 50ch; color: var(--story-muted); margin: 0; padding-left: 13px; border-left: 1px solid var(--story-accent); }
 .counter-hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 22px; margin-top: 30px; }
@@ -3391,3 +3396,10 @@ body::after {
 .guide-main .step-list a { color: var(--saffron-light); text-decoration: underline; text-underline-offset: 3px; }
 .lr-footer-more { margin-top: 12px; }
 .lr-footer-more a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Six header links plus the language menu are tight just above the mobile breakpoint, most of all in Tamil and Malayalam. */
+@media (min-width: 1025px) and (max-width: 1240px) {
+  .nav-inner { gap: 20px; }
+  .nav-links { gap: 20px; }
+  .nav-links a { font-size: 13px; }
+}
