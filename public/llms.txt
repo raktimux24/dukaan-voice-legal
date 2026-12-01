@@ -1,8 +1,8 @@
 # Samaan Bol
 
-> Voice billing, stock and customer dues for kirana stores and other small shops in India, with the same shop on phone and browser.
+> Voice billing, stock and customer dues for small shops in India, with the same shop on phone and browser.
 
-Samaan Bol is a billing app made in Bengaluru, India. A shopkeeper speaks, searches or scans the items, reviews the bill, and chooses cash, UPI or udhaar. Tracked stock updates with the completed sale. It is built first for kirana stores and also suits general stores, provision stores and other small retail counters.
+Samaan Bol is a billing app made in Bengaluru, India. A shopkeeper speaks, searches or scans the items, reviews the bill, and chooses cash, UPI or udhaar. Tracked stock updates with the completed sale. It was built first for kirana stores. The app has eight shop types: general, food, fashion, electronics, stationery, medical, hardware and services.
 
 ## Pages
 
@@ -17,9 +17,9 @@ Samaan Bol is a billing app made in Bengaluru, India. A shopkeeper speaks, searc
 ## Guides
 
 - [All guides](https://samaanbol.space/guides): Index of guides for shop owners.
-- [How to choose a billing app for a kirana or small shop](https://samaanbol.space/guides/how-to-choose-a-billing-app-for-your-shop): Speaking, typing, barcode and paper billing compared, and eight things to check.
+- [How to choose a billing app for your shop](https://samaanbol.space/guides/how-to-choose-a-billing-app-for-your-shop): Speaking, typing, barcode and paper billing compared, and eight things to check.
 - [Voice billing guide](https://samaanbol.space/guides/voice-billing-for-kirana): Review products, quantities and prices before completing a sale. Phone-app voice needs internet. Use search or barcode scanning for browser billing.
-- [GST billing for a kirana or small shop](https://samaanbol.space/guides/gst-billing-for-small-shops): What to set up before the first GST bill and what to check on each bill.
+- [GST billing for your shop](https://samaanbol.space/guides/gst-billing-for-small-shops): What to set up before the first GST bill and what to check on each bill.
 - [How to keep stock right](https://samaanbol.space/guides/stock-tracking-for-small-shops): The five things that change stock and how to record each one.
 
 The About page and every guide are also published in Hindi, Bengali, Tamil, Telugu, Marathi, Kannada, Gujarati, Malayalam, Punjabi and Odia, at the same path under the language code, for example https://samaanbol.space/hi/guides.

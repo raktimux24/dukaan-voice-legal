@@ -1,11 +1,11 @@
 {
   "en": {
-    "eyebrow": "Voice billing for your kirana",
+    "eyebrow": "Voice billing for your shop",
     "headline": [
       "Say the items.",
       "Review the bill."
     ],
-    "intro": "Samaan Bol is a billing app for kirana stores and other small shops. Speak items on your phone, check the bill, and keep sales and tracked stock together. The same shop is on your laptop, too.",
+    "intro": "Samaan Bol is a billing app for small shops in India: general stores, food, fashion, electronics, stationery, medical, hardware and services. Speak items on your phone, check the bill, and keep sales and tracked stock together. The same shop is on your laptop, too.",
     "conditions": "Phone voice billing and udhaar need Premium. Voice needs an internet connection.",
     "appLabel": "For voice on your phone",
     "phone": "Phone app",
@@ -25,7 +25,7 @@
     "faqJump": "Jump to a topic"
   },
   "hi": {
-    "eyebrow": "आपकी किराना दुकान के लिए वॉइस बिलिंग",
+    "eyebrow": "आपकी दुकान के लिए वॉइस बिलिंग",
     "headline": [
       "सामान बोलें।",
       "बिल जाँचें।"
@@ -50,7 +50,7 @@
     "faqJump": "विषय के उत्तर देखें"
   },
   "bn": {
-    "eyebrow": "আপনার মুদির দোকানের জন্য ভয়েস বিলিং",
+    "eyebrow": "আপনার দোকানের জন্য ভয়েস বিলিং",
     "headline": [
       "পণ্যের নাম বলুন।",
       "বিল দেখে নিন।"
@@ -75,7 +75,7 @@
     "faqJump": "একটি বিষয়ের উত্তরে যান"
   },
   "ta": {
-    "eyebrow": "உங்கள் மளிகைக் கடைக்கு குரல் பில்லிங்",
+    "eyebrow": "உங்கள் கடைக்கு குரல் பில்லிங்",
     "headline": [
       "பொருட்களைச் சொல்லுங்கள்.",
       "பில்லைச் சரிபாருங்கள்."
@@ -100,7 +100,7 @@
     "faqJump": "தலைப்பின் பதில்களுக்குச் செல்லவும்"
   },
   "te": {
-    "eyebrow": "మీ కిరాణా దుకాణానికి వాయిస్ బిల్లింగ్",
+    "eyebrow": "మీ దుకాణానికి వాయిస్ బిల్లింగ్",
     "headline": [
       "వస్తువుల పేర్లు చెప్పండి.",
       "బిల్లు చూసుకోండి."
@@ -125,7 +125,7 @@
     "faqJump": "అంశం సమాధానాలకు వెళ్లండి"
   },
   "mr": {
-    "eyebrow": "तुमच्या किराणा दुकानासाठी व्हॉइस बिलिंग",
+    "eyebrow": "तुमच्या दुकानासाठी व्हॉइस बिलिंग",
     "headline": [
       "वस्तूंची नावे बोला.",
       "बिल तपासा."
@@ -150,7 +150,7 @@
     "faqJump": "विषयाची उत्तरे पाहा"
   },
   "kn": {
-    "eyebrow": "ನಿಮ್ಮ ಕಿರಾಣಿ ಅಂಗಡಿಗೆ ವಾಯ್ಸ್ ಬಿಲ್ಲಿಂಗ್",
+    "eyebrow": "ನಿಮ್ಮ ಅಂಗಡಿಗೆ ವಾಯ್ಸ್ ಬಿಲ್ಲಿಂಗ್",
     "headline": [
       "ವಸ್ತುಗಳ ಹೆಸರು ಹೇಳಿ.",
       "ಬಿಲ್ ಪರಿಶೀಲಿಸಿ."
@@ -175,7 +175,7 @@
     "faqJump": "ವಿಷಯದ ಉತ್ತರಗಳಿಗೆ ಹೋಗಿ"
   },
   "gu": {
-    "eyebrow": "તમારી કરિયાણાની દુકાન માટે વૉઇસ બિલિંગ",
+    "eyebrow": "તમારી દુકાન માટે વૉઇસ બિલિંગ",
     "headline": [
       "વસ્તુઓનાં નામ બોલો.",
       "બિલ તપાસો."
@@ -200,7 +200,7 @@
     "faqJump": "વિષયના જવાબો જુઓ"
   },
   "ml": {
-    "eyebrow": "നിങ്ങളുടെ പലചരക്ക് കടയ്ക്ക് വോയ്‌സ് ബില്ലിംഗ്",
+    "eyebrow": "നിങ്ങളുടെ കടയ്ക്ക് വോയ്‌സ് ബില്ലിംഗ്",
     "headline": [
       "സാധനങ്ങൾ പറയൂ.",
       "ബിൽ പരിശോധിക്കൂ."
@@ -225,7 +225,7 @@
     "faqJump": "വിഷയത്തിന്റെ ഉത്തരങ്ങളിലേക്ക്"
   },
   "pa": {
-    "eyebrow": "ਤੁਹਾਡੀ ਕਰਿਆਨਾ ਦੁਕਾਨ ਲਈ ਵੌਇਸ ਬਿਲਿੰਗ",
+    "eyebrow": "ਤੁਹਾਡੀ ਦੁਕਾਨ ਲਈ ਵੌਇਸ ਬਿਲਿੰਗ",
     "headline": [
       "ਸਮਾਨ ਦੇ ਨਾਂ ਬੋਲੋ।",
       "ਬਿੱਲ ਜਾਂਚੋ।"
@@ -250,7 +250,7 @@
     "faqJump": "ਵਿਸ਼ੇ ਦੇ ਜਵਾਬ ਵੇਖੋ"
   },
   "or": {
-    "eyebrow": "ଆପଣଙ୍କ କିରାଣା ଦୋକାନ ପାଇଁ ଭଏସ୍ ବିଲିଂ",
+    "eyebrow": "ଆପଣଙ୍କ ଦୋକାନ ପାଇଁ ଭଏସ୍ ବିଲିଂ",
     "headline": [
       "ସାମଗ୍ରୀର ନାମ କୁହନ୍ତୁ।",
       "ବିଲ୍ ଯାଞ୍ଚ କରନ୍ତୁ।"

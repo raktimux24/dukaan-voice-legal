@@ -8,10 +8,10 @@ import { pageMetadata } from '../../../seo';
 const guide = guideFor('/guides/how-to-choose-a-billing-app-for-your-shop');
 const description = 'Compare voice, typing, barcode and paper billing for a kirana, general store or other small shop, then check eight things before choosing a billing app.';
 const faq = [
-  { q: 'What is the fastest way to make a bill in a small shop?', a: 'It depends on what you sell. Barcode scanning is fastest for packaged goods that already carry a barcode. Speaking is fastest for loose items sold by weight or count, such as rice, dal or sugar, because nothing needs to be scanned or typed. Most shops use both, with search as the fallback.' },
+  { q: 'What is the fastest way to make a bill in a small shop?', a: 'It depends on what you sell. Barcode scanning is fastest for packaged goods that already carry a barcode, such as a phone charger or a packet of biscuits. Speaking is fastest for loose items sold by weight, length or count, such as rice, cloth by the metre or screws, because nothing needs to be scanned or typed. Most shops use both, with search as the fallback.' },
   { q: 'Can a billing app replace my paper khata?', a: 'It can replace the parts that are records: bills, customer dues, stock and the day’s cash. It does this only if every sale goes through it. A shop that bills some sales on the app and some on paper ends up with two incomplete records.' },
   { q: 'Do I need a laptop or a printer to use a billing app?', a: 'No. Samaan Bol works on a phone, and a bill can be shared on WhatsApp instead of printed. The same shop also opens in a browser, where you can search or scan products, complete a sale and print a receipt.' },
-  { q: 'Is Samaan Bol only for kirana stores?', a: 'No. It was built first for the kirana counter, and it suits other small shops that sell from a product list at a counter, such as general and provision stores, stationery shops and similar retail counters. It is not designed for restaurant table orders.' },
+  { q: 'Which kinds of shop is Samaan Bol for?', a: 'Small shops that sell from a product list at a counter: general and food stores, and fashion, electronics, stationery, medical and hardware shops. It was built first for the kirana counter. It is not designed for restaurant table orders.' },
   { q: 'How much does Samaan Bol cost?', a: 'The app is free to download and the Free plan includes manual and barcode billing, products and stock, cash and UPI QR bills and GST-enabled billing. Premium adds voice billing on the phone, udhaar and customer balances, and full sales reports. Premium costs ₹499 a month or ₹3,999 a year per shop.' },
 ];
 
@@ -35,7 +35,7 @@ export default function ChooseBillingAppGuide() {
           <tr><th scope="row">Barcode scanning</th><td>Packaged goods with a printed barcode.</td><td>The barcode saved against the product once.</td><td>Loose items have no barcode, so you still need another method.</td></tr>
           <tr><th scope="row">Paper bill book</th><td>A shop with few sales and no stock to track.</td><td>Nothing.</td><td>No totals, no stock, no list of who owes you. Everything is added up by hand later.</td></tr>
         </tbody></table></div>
-        <p>In Samaan Bol you can speak a sale in the phone app, or search and scan in the phone app or the browser. Voice billing needs Premium access and an internet connection. <Link href="/guides/voice-billing-for-kirana">See how a spoken sale works step by step</Link>.</p>
+        <p>In Samaan Bol you can speak a sale in the phone app, or search and scan in the phone app or the browser. Voice billing needs Premium access and an internet connection. Shops that sell mostly packaged or labelled goods, such as fashion, electronics and medical shops, will mostly scan or search. Voice suits loose and counted goods. <Link href="/guides/voice-billing-for-kirana">See how a spoken sale works step by step</Link>.</p>
       </section>
       <section className="subscription-section">
         <h2>Paper khata or billing app</h2>
@@ -63,7 +63,7 @@ export default function ChooseBillingAppGuide() {
       </section>
       <section className="subscription-section">
         <h2>Where Samaan Bol fits, and where it does not</h2>
-        <p>Samaan Bol fits a shop that sells from a counter and wants the bill, the stock and customer dues in one place: kirana stores first, and also general and provision stores, stationery shops and similar small retailers. It runs on iPhone and Android, and the same shop opens in a browser on a laptop.</p>
+        <p>Samaan Bol fits a shop that sells from a counter and wants the bill, the stock and customer dues in one place: general and food stores, and fashion, electronics, stationery, medical and hardware shops. It runs on iPhone and Android, and the same shop opens in a browser on a laptop.</p>
         <p>It is the wrong choice in three cases. Voice billing will not work without an internet connection. It does not file GST returns; its exports are records for you or your accountant to review. And it is a retail counter app, not software for restaurant table orders.</p>
       </section>
     </GuideArticle>

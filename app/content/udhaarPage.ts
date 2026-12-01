@@ -25,10 +25,10 @@ export type UdhaarCopy = {
 };
 
 const english: UdhaarCopy = {
-  title: 'Udhaar on the kirana bill — Samaan Bol',
+  title: 'Udhaar on the bill — Samaan Bol',
   description:
     'Record udhaar on the same bill as cash and UPI. The customer’s name stays with the sale. This is the counter, not a separate khata app.',
-  h1: 'Udhaar on the kirana bill',
+  h1: 'Udhaar on the bill',
   lead:
     'Record the unpaid part of a sale against the customer, then find the outstanding balance when they return. The bill, customer and tracked stock stay connected. Udhaar is a Premium feature.',
   stepsHeading: 'How udhaar gets onto the bill',
@@ -112,7 +112,7 @@ const hindi: UdhaarCopy = {
   faq: [
     {
       q: 'क्या यह खता ऐप है?',
-      a: 'नहीं। उधार किराना बिल खत्म करने का एक तरीका है, कैश और UPI के साथ। नाम उस बिक्री पर रहता है। यह बिल की जगह दूसरी कॉपी नहीं है।',
+      a: 'नहीं। उधार बिल खत्म करने का एक तरीका है, कैश और UPI के साथ। नाम उस बिक्री पर रहता है। यह बिल की जगह दूसरी कॉपी नहीं है।',
     },
     {
       q: 'क्या सबके बाकी उधार एक साथ दिखेंगे?',

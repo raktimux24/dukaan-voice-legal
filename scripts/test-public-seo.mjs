@@ -57,7 +57,9 @@ try {
     assert.ok(demo.hasAttribute('data-voice-motion'), `${code}: hero demo pauses with the motion controls`);
     assert.equal(demo.querySelector('[data-demo-total]').textContent, '₹295', `${code}: demo bill adds up (₹250 + ₹45)`);
     assert.equal(document.querySelectorAll('.lr-proof li').length, 4, `${code}: proof strip`);
-    assert.deepEqual([...document.querySelectorAll('main > section')].map(el => el.id).filter(Boolean), ['how', 'shop-workflows', 'ai', 'web', 'languages', 'home-plans', 'questions', 'download'], `${code}: section order`);
+    assert.deepEqual([...document.querySelectorAll('main > section')].map(el => el.id).filter(Boolean), ['shops', 'how', 'shop-workflows', 'ai', 'web', 'languages', 'home-plans', 'questions', 'download'], `${code}: section order`);
+    assert.equal(document.querySelectorAll('#shops .lr-shops-grid li').length, 8, `${code}: eight shop types`);
+    assert.ok([...document.querySelectorAll('#shops .lr-shops-grid li')].every(el => el.querySelector('strong').textContent.trim() && el.lastElementChild.textContent.trim()), `${code}: every shop type is named and described`);
     assert.ok(!document.querySelector('#features') && !document.querySelector('#comparison'), `${code}: repeated sections removed`);
     assert.equal(document.querySelector('.counter-hero-scene figcaption').textContent, offerCopy[code].exampleLabel, `${code}: illustrative hero identified`);
     assert.equal(document.querySelector('.counter-bill-note').textContent, openingCopy[code].payment, `${code}: human payment confirmation`);

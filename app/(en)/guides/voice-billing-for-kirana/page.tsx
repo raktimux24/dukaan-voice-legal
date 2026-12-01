@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
+import { GuideToc } from '../../../components/GuideToc';
 import { JsonLd } from '../../../components/JsonLd';
 import { SubscriptionNav, SubscriptionFooter, AppDownloadLinks } from '../../../components/SubscriptionChrome';
 import { HomeEffects } from '../../../components/HomeEffects';
@@ -9,7 +10,7 @@ import { pathLanguageAlternates } from '../../../i18n';
 import { absoluteUrl, pageMetadata, faqPageSchema, organizationSchema } from '../../../seo';
 
 const path = '/guides/voice-billing-for-kirana';
-const title = 'How to use voice billing in a kirana store — Samaan Bol';
+const title = 'How to use voice billing in your shop — Samaan Bol';
 const description = 'A practical Samaan Bol guide: set up products, speak a sale, check quantities, take cash or UPI, record udhaar and share the bill. Voice needs internet.';
 const faq = [
   { q: 'What should I check before completing a voice bill?', a: 'Check the matched product, quantity, unit, price and customer. A spoken command can be misheard, especially in a noisy shop. Correct the cart before you complete the sale.' },
@@ -28,16 +29,22 @@ export default function VoiceBillingGuide() {
       publisher: { '@id': absoluteUrl('/#organization') }, datePublished: '2026-10-01', dateModified: '2026-10-15',
     }, faqPageSchema(faq)]} />
     <SubscriptionNav page="home" path={path} />
-    <main className="subscription-main guide-main">
-      <nav aria-label="Breadcrumb"><Link href="/">Samaan Bol</Link> / <Link href="/guides">Guides</Link> / Voice billing guide</nav>
+    <main className="subscription-main guide-main gd gd--article">
       <article>
-        <header className="subscription-section">
-          <p className="guide-byline">By Samaan Bol · Updated 15 October 2026</p>
-          <h1>How to use voice billing in a kirana store</h1>
-          <p className="subscription-lead">Voice billing turns the items you say into a draft bill. With Samaan Bol, you speak on your phone, review the cart, choose cash, UPI or udhaar, then complete and share the bill. Stock updates with the completed sale. Voice processing needs an internet connection.</p>
+        <header className="gd-hero">
+          <nav aria-label="Breadcrumb" className="gd-crumbs"><Link href="/">Samaan Bol</Link><i>/</i><Link href="/guides">Guides</Link><i>/</i><span>Voice billing guide</span></nav>
+          <p className="section-label">Guide</p>
+          <h1>How to use voice billing in your shop</h1>
+          <p className="gd-lead">Voice billing turns the items you say into a draft bill. With Samaan Bol, you speak on your phone, review the cart, choose cash, UPI or udhaar, then complete and share the bill. Stock updates with the completed sale. Voice processing needs an internet connection.</p>
+          <p className="gd-meta"><span>By <Link href="/about">Samaan Bol</Link></span><span>Updated 15 October 2026</span></p>
+        </header>
+        <div className="gd-layout">
+        <GuideToc label="How to use voice billing in your shop" />
+        <div className="gd-prose" data-guide-body>
+        <section className="subscription-section">
           <AppDownloadLinks />
           <p>Free to download. Voice is a Premium feature, with a trial available to eligible owners. Check your current access and trial eligibility in Billing. <Link href="/pricing">See the free plan and Premium pricing</Link>.</p>
-        </header>
+        </section>
         <section className="subscription-section" lang="hi-IN" id="hindi-steps">
           <h2>हिन्दी में: बोलकर बिल कैसे बनाएँ</h2>
           <ol className="step-list">
@@ -99,16 +106,18 @@ export default function VoiceBillingGuide() {
           <p>If the shop is noisy or a name is repeatedly misheard, use manual product selection or barcode scanning and check the quantity. If there is no internet connection, do not rely on voice processing. Avoid repeating a sale until you know whether the previous attempt completed.</p>
           <p>On a laptop, use search or barcode scanning in the browser. The phone app supports voice billing with Premium access and internet; review recognized items before checkout. <Link href="/#web">Explore the web app</Link>.</p>
         </section>
-        <section className="subscription-section">
+        <section className="subscription-section gd-faq">
           <h2>Questions at the counter</h2>
           <div className="faq-list">{faq.map(({q,a})=><details key={q} open><summary>{q}</summary><p>{a}</p></details>)}</div>
         </section>
-        <section className="subscription-section">
+        <section className="subscription-section gd-cta">
           <h2>Try it with your own products</h2>
           <p>Start with a few familiar products and verify the quantities, prices and stock changes before using voice at a busy counter.</p>
           <AppDownloadLinks />
           <p><Link href="/contact">Need help with setup?</Link> Contact the Samaan Bol team. <Link href="/guides">Read the other guides</Link> on choosing a billing app, GST bills and stock.</p>
         </section>
+        </div>
+        </div>
       </article>
     </main>
     <SubscriptionFooter page="home" />

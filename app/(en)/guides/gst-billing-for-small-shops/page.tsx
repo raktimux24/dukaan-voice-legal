@@ -6,7 +6,7 @@ import { pathLanguageAlternates } from '../../../i18n';
 import { pageMetadata } from '../../../seo';
 
 const guide = guideFor('/guides/gst-billing-for-small-shops');
-const description = 'What a GST-registered kirana or small shop should set up in Samaan Bol before its first GST bill, what to check on each bill, and what the app does not do.';
+const description = 'What a GST-registered shop should set up in Samaan Bol before its first GST bill, what to check on each bill, and what the app does not do.';
 const faq = [
   { q: 'Is GST billing free in Samaan Bol?', a: 'Yes. GST-enabled billing is part of the Free plan. Which GST features you see depends on your shop’s registration details and the capabilities enabled for your shop.' },
   { q: 'Does Samaan Bol file my GST returns?', a: 'No. Samaan Bol keeps billing and purchase records and produces report exports. The exports are for preparation and review by you or your accountant. They are not a return filing.' },

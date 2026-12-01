@@ -12,6 +12,7 @@ import { applyPrivacyDisclosures } from './privacy-disclosure-html';
 import { termsHtml } from './terms';
 import { guideLabels } from './guidesLocales/labels';
 import { localHref } from './guidesLocales/types';
+import { socialButtonsHtml } from './socialIcons';
 
 /** Links to the guides hub and the About page, in the reader's language. */
 function guideNavItems(locale: Locale, aboutFirst = false) {
@@ -194,10 +195,11 @@ function adaptHome(html: string, locale: Locale) {
     .replace(/<div class="lang-grid reveal">[\s\S]*?<\/div>/, `<div class="lang-grid reveal">${locales.map(item => `<a class="lang-chip" href="${localizedPath(item.code, 'home')}" lang="${item.hreflang}">${item.nativeLabel}</a>`).join('')}</div>`)
 
     .replace('</nav>', '</nav><main id="main-content">')
-    .replace('<footer>', `${productAnswersHtml(locale)}<section class="guide-discovery"><div class="container"><a href="${localHref(locale, '/guides/voice-billing-for-kirana')}">${guideLabels[locale]?.voiceGuide ?? 'How to use voice billing in your kirana store'} →</a></div></section></main><footer>`)
+    .replace('<footer>', `${productAnswersHtml(locale)}<section class="guide-discovery"><div class="container"><a href="${localHref(locale, '/guides/voice-billing-for-kirana')}">${guideLabels[locale]?.voiceGuide ?? 'How to use voice billing in your shop'} →</a></div></section></main><footer>`)
     .replace(/(<section class="web-section"[\s\S]*?<p class="section-sub">)[\s\S]*?(<\/p>)/, (_match, before, after) => `${before}${offerCorrections[locale].laptopAnswer}${after}`)
     .replace(/<h4>/g, '<h2>').replace(/<\/h4>/g, '</h2>')
     .replace(/(<div class="footer-col">\s*)<h2>([^<]*)<\/h2>/g, '$1<p class="footer-heading">$2</p>')
+    .replace(/(<div class="footer-brand">[\s\S]*?<\/p>)/, `$1${socialButtonsHtml()}`)
     // Guides and About sit in the header before the shop button, and lead the footer's Company column.
     .replace(/(<ul class="nav-links">[\s\S]*?)(<li><a href="[^"]*" class="nav-cta")/, `$1${guideNavItems(locale)}$2`)
     .replace(/(<div class="footer-col">\s*<p class="footer-heading">[^<]*<\/p>\s*<ul>\s*)(<li><a href="[^"]*\/contact")/, `$1${guideNavItems(locale, true)}$2`);
