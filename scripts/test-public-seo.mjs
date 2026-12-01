@@ -193,7 +193,7 @@ try {
     console.log('PASS public product metadata: anonymous visibility, no cached private images, canonical link and unavailable fallback');
   }finally{globalThis.fetch=originalFetch;if(originalApi===undefined)delete process.env.NEXT_PUBLIC_API_BASE_URL;else process.env.NEXT_PUBLIC_API_BASE_URL=originalApi;if(originalSite===undefined)delete process.env.NEXT_PUBLIC_SITE_URL;else process.env.NEXT_PUBLIC_SITE_URL=originalSite;}
   assert.deepEqual(pricingOfferSchema.offers.map(x => x.price), ['499', '3999']);
-  const guide = readFileSync('app/guides/voice-billing-for-kirana/page.tsx', 'utf8');
+  const guide = readFileSync('app/(en)/guides/voice-billing-for-kirana/page.tsx', 'utf8');
   assert.ok(guide.includes('lang="hi-IN"'));
   assert.ok(guide.includes('we selected') || guide.includes('We selected the product manually'));
   assert.ok(readFileSync('public/llms.txt', 'utf8').includes('not government return filing'));

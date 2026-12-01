@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: LocaleParams): Promise<Metada
 
   return pageMetadata({
     title: localeSeo?.title ?? defaultTitle,
-    description: localeSeo?.description ?? defaultDescription,
+    description: localeSeo?.metaDescription ?? defaultDescription,
     path: `/${locale}`,
     page: 'home',
     locale: resolved,

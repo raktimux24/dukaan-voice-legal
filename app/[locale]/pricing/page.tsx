@@ -6,7 +6,7 @@ import { AmbientBackground } from '../../components/AmbientBackground';
 import { HomeEffects } from '../../components/HomeEffects';
 import { LanguageSelectEffects } from '../../components/LanguageSelectEffects';
 import { SubscriptionFooter, SubscriptionNav } from '../../components/SubscriptionChrome';
-import { PricingClient } from '../../pricing/PricingClient';
+import { PricingClient } from '../../(en)/pricing/PricingClient';
 import { getLocale, isLocale, translatedLocales } from '../../i18n';
 import { faqPageSchema, pageMetadata, pricingOfferSchema } from '../../seo';
 import { JsonLd } from '../../components/JsonLd';

@@ -6,7 +6,7 @@ import { AmbientBackground } from '../../components/AmbientBackground';
 import { HomeEffects } from '../../components/HomeEffects';
 import { LanguageSelectEffects } from '../../components/LanguageSelectEffects';
 import { SubscriptionFooter, SubscriptionNav } from '../../components/SubscriptionChrome';
-import { AccountClient } from '../../account/AccountClient';
+import { AccountClient } from '../../(en)/account/AccountClient';
 import { getSubscriptionStrings } from '../../content/subscriptionStrings';
 import { getLocale, isLocale, translatedLocales } from '../../i18n';
 import { pageMetadata } from '../../seo';

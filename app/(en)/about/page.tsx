@@ -1,0 +1,67 @@
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { JsonLd } from '../../components/JsonLd';
+import { SubscriptionNav, SubscriptionFooter, AppDownloadLinks } from '../../components/SubscriptionChrome';
+import { HomeEffects } from '../../components/HomeEffects';
+import { absoluteUrl, breadcrumbSchema, businessAddress, organizationSchema, pageMetadata, supportEmailAddress } from '../../seo';
+
+const path = '/about';
+const title = 'About Samaan Bol — voice billing for kirana and small shops';
+const description = 'Samaan Bol is a voice billing, stock and customer dues app for kirana stores and other small shops in India, made in Bengaluru. What it does and how to reach us.';
+
+export const metadata: Metadata = pageMetadata({ title, description, path, languageAlternates: false });
+
+export default function AboutPage() {
+  return <>
+    <JsonLd data={[organizationSchema, breadcrumbSchema([['Samaan Bol', '/'], ['About', path]]), {
+      '@context': 'https://schema.org', '@type': 'AboutPage', '@id': absoluteUrl(`${path}#page`), url: absoluteUrl(path),
+      name: title, description, inLanguage: 'en-IN', about: { '@id': absoluteUrl('/#organization') },
+    }]} />
+    <SubscriptionNav page="home" showLanguageSwitcher={false} />
+    <main className="subscription-main guide-main">
+      <nav aria-label="Breadcrumb"><Link href="/">Samaan Bol</Link> / About</nav>
+      <article>
+        <header className="subscription-section">
+          <h1>About Samaan Bol</h1>
+          <p className="subscription-lead">Samaan Bol is a billing app for kirana stores and other small shops in India. The shopkeeper says what the customer took, checks the bill, and chooses cash, UPI or udhaar. Stock updates with the completed sale. The name means “say the goods” in Hindi.</p>
+        </header>
+        <section className="subscription-section">
+          <h2>Who it is for</h2>
+          <p>Samaan Bol was built for the kirana counter, where one person serves, weighs, bills and takes payment at the same time. It also suits general and provision stores, stationery shops and other small retailers that sell from a product list at a counter.</p>
+          <p>It runs on iPhone and Android, and the same shop opens in a browser on a laptop. An owner, managers and helpers can work in one shop with access suited to their role.</p>
+        </section>
+        <section className="subscription-section">
+          <h2>What it does</h2>
+          <ul className="guide-points">
+            <li>Makes a bill from spoken items on the phone, or from search and barcode scanning on the phone or in the browser.</li>
+            <li>Takes spoken sales in Hindi, Bengali, Tamil, Telugu, Marathi, Kannada, Gujarati, Malayalam and English, including Hindi mixed with English.</li>
+            <li>Records cash, UPI and udhaar on the bill, and shows a UPI QR for the bill amount.</li>
+            <li>Updates tracked stock when a sale is completed, and lists low-stock and near-expiry items.</li>
+            <li>Keeps customer dues, purchases, expenses and the day’s cash in the same shop.</li>
+            <li>Supports GST-enabled billing and record exports for registered shops.</li>
+          </ul>
+          <p>Everyday billing and stock are free. Voice billing, udhaar and full sales reports are part of Premium, at ₹499 a month or ₹3,999 a year per shop. <Link href="/pricing">See the plans</Link>.</p>
+        </section>
+        <section className="subscription-section">
+          <h2>How we think about it</h2>
+          <p><strong>You check every bill.</strong> Speech recognition makes mistakes, especially in a noisy shop. A spoken sale becomes a draft that you read before it is saved.</p>
+          <p><strong>You confirm every payment.</strong> The app can show a UPI QR. It never treats a displayed QR as money received.</p>
+          <p><strong>We say what it does not do.</strong> Voice billing needs an internet connection. GST exports are records for review, not return filing. Reorder suggestions are not forecasts.</p>
+        </section>
+        <section className="subscription-section">
+          <h2>Where we are</h2>
+          <p>Samaan Bol is made in Bengaluru, India.</p>
+          <p>{businessAddress.street}, {businessAddress.locality} {businessAddress.postalCode}, {businessAddress.region}, India</p>
+          <p>Email: <a href={`mailto:${supportEmailAddress}`}>{supportEmailAddress}</a> · <Link href="/contact">Contact support</Link></p>
+          <AppDownloadLinks />
+        </section>
+        <section className="subscription-section">
+          <h2>Read more</h2>
+          <p><Link href="/guides">Guides for shop owners</Link> · <Link href="/udhaar">Udhaar on the bill</Link> · <Link href="/privacy-policy">Privacy policy</Link> · <Link href="/terms-of-service">Terms of service</Link></p>
+        </section>
+      </article>
+    </main>
+    <SubscriptionFooter page="home" />
+    <HomeEffects />
+  </>;
+}

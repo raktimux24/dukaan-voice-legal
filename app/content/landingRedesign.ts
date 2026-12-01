@@ -51,6 +51,7 @@ function hero(original: string, locale: Locale, t: Copy) {
   const o = opening[locale];
   const languageNote = original.match(/<p class="language-support-note">[\s\S]*?<\/p>/)?.[0] ?? '';
   const seeHow = getLocaleHomeSlots(locale)?.ctaSeeHow ?? 'See how a sale works';
+  const heroAlt = locale === 'en' ? 'Illustration of a shopkeeper at a kirana counter holding a phone, with sacks of rice and shelves behind.' : '';
   const spoken = spokenSale[locale] ?? spokenSale.hi!;
   const spokenLang = locale in spokenSale ? locales.find(item => item.code === locale)!.hreflang : 'hi-IN';
   return `<section class="hero hero-counter lr-hero" aria-labelledby="hero-title"><div class="container">
@@ -69,7 +70,7 @@ function hero(original: string, locale: Locale, t: Copy) {
         </div>
       </div>
       <figure class="counter-hero-scene lr-scene">
-        <div class="counter-illustration"><img src="/illustrations/kirana-hero.webp" width="1536" height="1024" alt="" fetchpriority="high" decoding="async"/></div>
+        <div class="counter-illustration"><img src="/illustrations/kirana-hero.webp" width="1536" height="1024" alt="${esc(heroAlt)}" fetchpriority="high" decoding="async"/></div>
         <div class="lr-demo voice-motion" data-voice-motion data-hero-demo>
           <div class="lr-demo-voice">
             <span class="counter-voice-mark">${mic}</span>
@@ -187,7 +188,7 @@ function pricingValue(t: Copy) {
 function footerExtra(locale: Locale, t: Copy) {
   return `<div class="lr-footer-extra">
     <div><h2>${esc(t.readSite)}</h2><ul class="lr-footer-langs">${locales.map(item => `<li><a href="${localizedPath(item.code, 'home')}" lang="${item.hreflang}"${item.code === locale ? ' aria-current="page"' : ''}>${item.nativeLabel}</a></li>`).join('')}</ul></div>
-    <div class="lr-footer-contact"><a href="mailto:samaan-bol@outlook.com">${esc(t.email)} · samaan-bol@outlook.com</a><p>${esc(t.payments)}</p></div>
+    <div class="lr-footer-contact"><a href="mailto:samaan-bol@outlook.com">${esc(t.email)} · samaan-bol@outlook.com</a><p>${esc(t.payments)}</p><p class="lr-footer-more"><a href="/about" lang="en">About</a> · <a href="/guides" lang="en">Guides${locale === 'en' ? '' : ' (English)'}</a></p></div>
   </div>`;
 }
 

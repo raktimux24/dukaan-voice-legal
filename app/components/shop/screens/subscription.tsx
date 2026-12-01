@@ -1,6 +1,6 @@
 'use client';
 
-import { AccountDashboard } from '../../../account/AccountClient';
+import { AccountDashboard } from '../../../(en)/account/AccountClient';
 import { getLocale } from '../../../i18n';
 import { useShop } from '../context';
 import { PageHeader, Spinner } from '../ui';

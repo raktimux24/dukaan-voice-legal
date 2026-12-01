@@ -111,6 +111,8 @@ export function SubscriptionFooter({ locale = defaultLocale, page }: ChromeProps
           <div className="footer-col">
             <h2>{t.footer.company}</h2>
             <ul>
+              <li><Link href="/about" lang="en">About</Link></li>
+              <li><Link href="/guides" lang="en">Guides{locale === 'en' ? '' : ' (English)'}</Link></li>
               <li>
                 <Link href={contactHref}>{t.footer.contact}</Link>
               </li>
