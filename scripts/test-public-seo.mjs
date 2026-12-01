@@ -202,6 +202,30 @@ try {
   assert.ok(guide.includes('lang="hi-IN"'));
   assert.ok(guide.includes('we selected') || guide.includes('We selected the product manually'));
   assert.ok(readFileSync('public/llms.txt', 'utf8').includes('not government return filing'));
+  // Comparison pages: English only, all in the sitemap and llms.txt, facts sourced and dated.
+  {
+    const { comparisons, hub, products, sources, comparePath, factsCheckedOn } = require('./content/comparisons.js');
+    const comparePaths = [hub.path, ...comparisons.map(item => comparePath(item.slug))];
+    assert.equal(comparePaths.length, 6);
+    assert.equal(new Set([hub.title, ...comparisons.map(item => item.title)]).size, 6, 'compare: unique titles');
+    for (const path of comparePaths) {
+      const entry = sitemap.find(item => new URL(item.url).pathname === path);
+      assert.ok(entry && !entry.alternates, `${path}: in sitemap without language alternates`);
+      assert.ok(readFileSync('public/llms.txt', 'utf8').includes(`https://samaanbol.space${path})`), `${path}: in llms.txt`);
+      assert.equal(pageMetadata({ title: 'x', path, languageAlternates: false }).alternates.languages, undefined, `${path}: no hreflang`);
+    }
+    for (const item of [hub, ...comparisons]) assert.ok([...item.description].length <= 160, `${item.title}: description within 160`);
+    assert.match(factsCheckedOn, /^\d{4}-\d{2}-\d{2}$/);
+    const facts = [...Object.entries(products).flatMap(([id, product]) => Object.values(product.cells).map(cell => [id, cell])),
+      ...comparisons.flatMap(item => [item.verdict, ...item.choose.map(c => c.fact), ...(item.intro?.items.map(i => i.fact) ?? [])].map(fact => ['text', fact]))];
+    for (const [id, fact] of facts) {
+      for (const key of fact.from ?? []) assert.ok(sources[key], `compare: source ${key} exists`);
+      if (id === 'samaanbol') assert.ok(!fact.from, 'compare: Samaan Bol cells cite no outside page');
+      else if (id !== 'text' && !fact.from) assert.match(fact.text, /not stated on their public pages/i, `compare: unsourced ${id} cell only says a page did not state something`);
+      assert.doesNotMatch(fact.text, /\b(complicated|expensive|bloated|clunky|confusing|outdated|unreliable|worse|inferior)\b/i, 'compare: no judgement words');
+    }
+    console.log('PASS compare: six pages in sitemap and llms.txt, English only, facts sourced');
+  }
 } finally {
   rmSync(folder, { recursive: true, force: true });
 }

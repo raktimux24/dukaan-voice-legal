@@ -202,7 +202,7 @@ function adaptHome(html: string, locale: Locale) {
     .replace(/(<div class="footer-brand">[\s\S]*?<\/p>)/, `$1${socialButtonsHtml()}`)
     // Guides and About sit in the header before the shop button, and lead the footer's Company column.
     .replace(/(<ul class="nav-links">[\s\S]*?)(<li><a href="[^"]*" class="nav-cta")/, `$1${guideNavItems(locale)}$2`)
-    .replace(/(<div class="footer-col">\s*<p class="footer-heading">[^<]*<\/p>\s*<ul>\s*)(<li><a href="[^"]*\/contact")/, `$1${guideNavItems(locale, true)}$2`);
+    .replace(/(<div class="footer-col">\s*<p class="footer-heading">[^<]*<\/p>\s*<ul>\s*)(<li><a href="[^"]*\/contact")/, `$1${guideNavItems(locale, true)}${locale === defaultLocale ? '<li><a href="/compare">Compare</a></li>' : ''}$2`);
 
   acquisitionHtml = acquisitionHtml
     .replace(/<p class="hero-sub">[\s\S]*?<\/p>/, `<p class="hero-sub">${productAnswers(locale)[0].a}</p>`)

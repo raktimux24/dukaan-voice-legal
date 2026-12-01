@@ -39,6 +39,17 @@ Every guide is written by Karao Digital (https://karaodigital.com), the company 
 
 The About page and every guide are also published in Hindi, Bengali, Tamil, Telugu, Marathi, Kannada, Gujarati, Malayalam, Punjabi and Odia, at the same path under the language code, for example https://samaanbol.space/hi/guides.
 
+## Comparisons
+
+Comparisons of Samaan Bol with other billing apps for Indian shops, in English. Every statement about another company comes from that company's own public pages and links to its source. Facts were checked on 2 December 2026; prices change, so check each company's own page.
+
+- [All comparisons](https://samaanbol.space/compare): The five comparisons and how the facts are checked.
+- [Voice billing apps in India compared](https://samaanbol.space/compare/voice-billing-apps-india): BillZap, Dukaan AI, Total Bill, Pilloo AI, HisaabNow and Samaan Bol on price, languages, platforms, GST and stock.
+- [Vyapar alternative](https://samaanbol.space/compare/vyapar-alternative): Vyapar and Samaan Bol side by side, and who should pick which.
+- [Khatabook alternative](https://samaanbol.space/compare/khatabook-alternative): Khatabook and Samaan Bol side by side, and who should pick which.
+- [myBillBook alternative](https://samaanbol.space/compare/mybillbook-alternative): myBillBook and Samaan Bol side by side, and who should pick which.
+- [Vyapar vs myBillBook vs Khatabook](https://samaanbol.space/compare/vyapar-vs-mybillbook-vs-khatabook): The three compared, with Samaan Bol beside them.
+
 ## Conditions to keep when describing the product
 
 Voice choices: Hindi, Bengali, Tamil, Telugu, Marathi, Kannada, Gujarati, Malayalam, English and Hinglish. Website reading is available in eleven languages, including Punjabi and Odia; this does not imply Punjabi or Odia voice or app-interface support.
