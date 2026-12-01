@@ -53,7 +53,7 @@ export function languageSwitcher(locale: Locale, page: PageKind, path?: string) 
     .join('');
 
   return `<div class="language-switcher" data-language-switcher>
-    <button class="language-button" type="button" data-language-button aria-expanded="false" aria-label="${selectLanguage}">
+    <button class="language-button" type="button" data-language-button aria-expanded="false" aria-label="${selectLanguage}: ${currentLocale.nativeLabel}">
       <span class="language-icon" aria-hidden="true">
         <svg viewBox="0 0 24 24" focusable="false">
           <circle cx="12" cy="12" r="9"></circle>

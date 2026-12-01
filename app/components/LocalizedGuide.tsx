@@ -12,7 +12,7 @@ import { guides } from '../content/guides';
 import { guideLocales } from '../content/guidesLocales';
 import { guideKeys, localHref, type Block, type GuideSlug, type Section, type TranslatedLocale } from '../content/guidesLocales/types';
 import { getLocaleMeta } from '../i18n';
-import { absoluteUrl, breadcrumbSchema, faqPageSchema, organizationSchema } from '../seo';
+import { absoluteUrl, breadcrumbSchema, faqPageSchema, guideAuthor, organizationSchema } from '../seo';
 
 const shotFiles = ['cart', 'payment', 'sale', 'stock'];
 
@@ -88,7 +88,7 @@ export function LocalizedGuide({ locale, slug }: { locale: TranslatedLocale; slu
     <JsonLd data={[organizationSchema, {
       '@context': 'https://schema.org', '@type': 'Article', '@id': `${url}#article`,
       headline: copy.title, description: copy.description, inLanguage: hreflang, mainEntityOfPage: url,
-      author: { '@type': 'Organization', name: 'Samaan Bol', url: absoluteUrl(`/${locale}/about`) },
+      author: guideAuthor,
       publisher: { '@id': absoluteUrl('/#organization') }, datePublished: guide.published, dateModified: guide.modified,
     }, breadcrumbSchema([['Samaan Bol', `/${locale}`], [common.guides, `/${locale}/guides`], [copy.title, `/${locale}${path}`]]), faqPageSchema(copy.faq)]} />
     <article>
@@ -116,6 +116,7 @@ export function LocalizedGuide({ locale, slug }: { locale: TranslatedLocale; slu
             <h2>{common.moreGuides}</h2>
             <div className="gd-cards">{others.map((item) => <GuideCard key={item} href={`/${locale}/guides/${item}`} slug={item} title={all[guideKeys[item]].title} summary={all[guideKeys[item]].summary} />)}</div>
           </section>
+          <p className="gd-meta gd-author"><span>{common.authorLine}</span><span><Link href={`/${locale}/about`}>{common.about}</Link></span></p>
         </div>
       </div>
     </article>

@@ -24,7 +24,7 @@ export default function StockTrackingGuide() {
       description={description}
       faq={faq}
       faqHeading="Questions about stock"
-      lead="Stock goes wrong in a small shop for one reason: something changed on the shelf and nobody wrote it down. Only five things change stock. If each one is recorded where it happens, the number in the app stays close to the number on the shelf. This guide covers all five for a kirana, general store or any small shop that sells from a product list."
+      lead="Stock goes wrong in a small shop for one reason: something changed on the shelf and nobody wrote it down. Only five things change stock. If each one is recorded where it happens, the number in the app stays close to the number on the shelf. This guide covers all five for a kirana, general store or any other small shop that keeps stock."
     >
       <section className="subscription-section">
         <h2>The five things that change stock</h2>

@@ -12,6 +12,8 @@
   --text-primary: #EAEAE6;
   --text-secondary: #8A8A90;
   --text-muted: #5A5A62;
+  /* Quiet footer text. --text-muted is 2.9:1 on the page background; this is 5:1. */
+  --footer-quiet: #818188;
   --border-dark: #2A2A34;
   --success: #32D583;
   --warning: #FFB547;
@@ -1516,7 +1518,7 @@ footer {
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  color: var(--text-muted);
+  color: var(--footer-quiet);
   margin-bottom: 16px;
 }
 
@@ -1545,7 +1547,7 @@ footer {
   padding-top: 32px;
   border-top: 1px solid var(--border-dark);
   font-size: 13px;
-  color: var(--text-muted);
+  color: var(--footer-quiet);
 }
 
 .made-in-india {

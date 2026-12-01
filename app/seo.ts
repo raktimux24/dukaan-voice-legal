@@ -8,6 +8,8 @@ export const appStoreUrl = 'https://apps.apple.com/in/app/samaan-bol/id675973944
 export const playStoreUrl = 'https://play.google.com/store/apps/details?id=com.samaan.bol';
 /** The company that makes Samaan Bol. */
 export const company = { name: 'Karao Digital', url: 'https://karaodigital.com' };
+/** Every guide is credited to the company, never to the product or a person. */
+export const guideAuthor = { '@type': 'Organization', name: company.name, url: company.url } as const;
 /** Samaan Bol's own public profiles, shown in the footer and listed as sameAs. */
 export const socialProfiles = [
   { name: 'Instagram', url: 'https://www.instagram.com/samaan_bol/' },
@@ -45,7 +47,7 @@ export const seoKeywords = [
 export const defaultDescription =
   'Voice billing, stock and customer dues for Indian shops. Import records, manage purchasing and review cash. GST tools depend on your shop setup.';
 
-export const defaultTitle = 'Samaan Bol — Voice billing app for your shop';
+export const defaultTitle = 'Samaan Bol — Voice billing app for shops in India';
 
 export const defaultOpenGraphImage = '/opengraph-image';
 

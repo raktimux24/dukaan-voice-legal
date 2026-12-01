@@ -1,6 +1,7 @@
 import type { Locale } from '../i18n';
 import { planCopy } from '../lib/subscriptions';
 import { getSubscriptionStrings } from './subscriptionStrings';
+import { metaDescription } from './localeSeo';
 import homeCopy from './homePricingCopy.json';
 import pageCopy from './pricingPageCopy.json';
 
@@ -17,6 +18,6 @@ export function getPricingMetadataCopy(locale: Locale) {
   const home = homeCopy[locale];
   return {
     title: `${getSubscriptionStrings(locale).nav.pricing} — ${home.free} & Premium | Samaan Bol`,
-    description: `${pageCopy[locale].gstHeading} Premium: ${planCopy.monthly.price}${home.month} ${home.or} ${planCopy.annual.price}${home.year}. ${home.trial}. ${home.trialEligibility}`,
+    description: metaDescription(`${pageCopy[locale].gstHeading} Premium: ${planCopy.monthly.price}${home.month} ${home.or} ${planCopy.annual.price}${home.year}. ${home.trial}. ${home.trialEligibility}`),
   };
 }

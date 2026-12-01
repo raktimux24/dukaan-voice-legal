@@ -1,8 +1,21 @@
 # Samaan Bol
 
-> Voice billing, stock and customer dues for small shops in India, with the same shop on phone and browser.
+> Samaan Bol is a voice billing app for small shops in India. You say the items in one of nine languages, check the bill, and choose cash, UPI or udhaar. Stock updates with the sale, and the same shop opens on a phone and in a browser.
 
-Samaan Bol is a billing app made in Bengaluru, India. A shopkeeper speaks, searches or scans the items, reviews the bill, and chooses cash, UPI or udhaar. Tracked stock updates with the completed sale. It was built first for kirana stores. The app has eight shop types: general, food, fashion, electronics, stationery, medical, hardware and services.
+Samaan Bol is made by Karao Digital in Bengaluru, India. Besides speaking, a shopkeeper can search or scan the items. Tracked stock updates with the completed sale. It was built first for kirana stores.
+
+The app has eight shop types:
+
+- General: kirana, grocery or department store.
+- Food: bakery, sweet shop, restaurant or eatery.
+- Fashion: clothing, footwear and accessories.
+- Electronics: mobiles, gadgets and appliances.
+- Stationery: books, office supplies and printing.
+- Medical: pharmacy or chemist.
+- Hardware: tools, plumbing, electrical and auto parts.
+- Services: repairs, maintenance and spare parts.
+
+Restaurants and eateries can bill at the counter. Table orders and kitchen tickets are not supported.
 
 ## Pages
 
@@ -15,6 +28,8 @@ Samaan Bol is a billing app made in Bengaluru, India. A shopkeeper speaks, searc
 - [Refund policy](https://samaanbol.space/refund-policy): Subscription payments, cancellation and refund timelines.
 
 ## Guides
+
+Every guide is written by Karao Digital (https://karaodigital.com), the company that makes Samaan Bol.
 
 - [All guides](https://samaanbol.space/guides): Index of guides for shop owners.
 - [How to choose a billing app for your shop](https://samaanbol.space/guides/how-to-choose-a-billing-app-for-your-shop): Speaking, typing, barcode and paper billing compared, and eight things to check.

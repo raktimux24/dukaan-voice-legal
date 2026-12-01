@@ -31,6 +31,8 @@ export type CommonCopy = {
   about: string;
   guides: string;
   byline: string;
+  /** One sentence under each guide saying who wrote it; the renderer adds the About link. */
+  authorLine: string;
   moreGuides: string;
   tryHeading: string;
   tryText: string;
