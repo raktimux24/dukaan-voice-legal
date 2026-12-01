@@ -2,6 +2,7 @@ import type { MetadataRoute } from 'next';
 import { absoluteUrl } from './seo';
 import { defaultLocale, localizedLanguageAlternates, localizedPath, locales, pathLanguageAlternates, type PageKind } from './i18n';
 import { guideLanguageAlternates, guideLocaleCodes, guides } from './content/guides';
+import { compareModified, comparePath, comparisons, hub as compareHub } from './content/comparisons';
 
 const pages: Array<{ page: PageKind; changeFrequency: 'weekly' | 'monthly'; priority: number }> = [
   { page: 'home', changeFrequency: 'weekly', priority: 1 },
@@ -62,6 +63,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: refundUpdated,
       changeFrequency,
       priority,
+    })),
+    // Comparison pages: English only, so no language alternates.
+    ...[compareHub.path, ...comparisons.map(({ slug }) => comparePath(slug))].map((path) => ({
+      url: absoluteUrl(path),
+      lastModified: day(compareModified),
+      changeFrequency: 'monthly' as const,
+      priority: path === compareHub.path ? 0.6 : 0.7,
     })),
   ];
 }

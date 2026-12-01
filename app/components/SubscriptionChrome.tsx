@@ -123,6 +123,7 @@ export function SubscriptionFooter({ locale = defaultLocale, page }: ChromeProps
             <ul>
               <li><Link href={localHref(locale, '/about')}>{guideLabels[locale]?.about ?? 'About'}</Link></li>
               <li><Link href={localHref(locale, '/guides')}>{guideLabels[locale]?.guides ?? 'Guides'}</Link></li>
+              {locale === defaultLocale ? <li><Link href="/compare">Compare</Link></li> : null}
               <li>
                 <Link href={contactHref}>{t.footer.contact}</Link>
               </li>
