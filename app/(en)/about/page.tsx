@@ -4,6 +4,7 @@ import { pathLanguageAlternates } from '../../i18n';
 import { JsonLd } from '../../components/JsonLd';
 import { SubscriptionNav, SubscriptionFooter, AppDownloadLinks } from '../../components/SubscriptionChrome';
 import { HomeEffects } from '../../components/HomeEffects';
+import { LanguageSelectEffects } from '../../components/LanguageSelectEffects';
 import { absoluteUrl, breadcrumbSchema, businessAddress, company, organizationSchema, pageMetadata, socialProfiles, supportEmailAddress } from '../../seo';
 
 const path = '/about';
@@ -18,7 +19,7 @@ export default function AboutPage() {
       '@context': 'https://schema.org', '@type': 'AboutPage', '@id': absoluteUrl(`${path}#page`), url: absoluteUrl(path),
       name: title, description, inLanguage: 'en-IN', about: { '@id': absoluteUrl('/#organization') },
     }]} />
-    <SubscriptionNav page="home" showLanguageSwitcher={false} />
+    <SubscriptionNav page="home" path={path} />
     <main className="subscription-main guide-main">
       <nav aria-label="Breadcrumb"><Link href="/">Samaan Bol</Link> / About</nav>
       <article>
@@ -65,5 +66,6 @@ export default function AboutPage() {
     </main>
     <SubscriptionFooter page="home" />
     <HomeEffects />
+    <LanguageSelectEffects />
   </>;
 }

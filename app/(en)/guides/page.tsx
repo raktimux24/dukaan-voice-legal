@@ -4,6 +4,7 @@ import { pathLanguageAlternates } from '../../i18n';
 import { JsonLd } from '../../components/JsonLd';
 import { SubscriptionNav, SubscriptionFooter } from '../../components/SubscriptionChrome';
 import { HomeEffects } from '../../components/HomeEffects';
+import { LanguageSelectEffects } from '../../components/LanguageSelectEffects';
 import { guides } from '../../content/guides';
 import { absoluteUrl, breadcrumbSchema, organizationSchema, pageMetadata } from '../../seo';
 
@@ -19,7 +20,7 @@ export default function GuidesPage() {
       '@context': 'https://schema.org', '@type': 'ItemList', name: 'Samaan Bol guides',
       itemListElement: guides.map((guide, index) => ({ '@type': 'ListItem', position: index + 1, name: guide.title, url: absoluteUrl(guide.path) })),
     }]} />
-    <SubscriptionNav page="home" showLanguageSwitcher={false} />
+    <SubscriptionNav page="home" path={path} />
     <main className="subscription-main guide-main">
       <nav aria-label="Breadcrumb"><Link href="/">Samaan Bol</Link> / Guides</nav>
       <section className="subscription-section">
@@ -30,5 +31,6 @@ export default function GuidesPage() {
     </main>
     <SubscriptionFooter page="home" />
     <HomeEffects />
+    <LanguageSelectEffects />
   </>;
 }

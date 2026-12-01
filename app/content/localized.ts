@@ -12,6 +12,13 @@ import { applyPrivacyDisclosures } from './privacy-disclosure-html';
 import { termsHtml } from './terms';
 import { guideLabels } from './guidesLocales/labels';
 import { localHref } from './guidesLocales/types';
+
+/** Links to the guides hub and the About page, in the reader's language. */
+function guideNavItems(locale: Locale, aboutFirst = false) {
+  const guides = `<li><a href="${localHref(locale, '/guides')}">${guideLabels[locale]?.guides ?? 'Guides'}</a></li>`;
+  const about = `<li><a href="${localHref(locale, '/about')}">${guideLabels[locale]?.about ?? 'About'}</a></li>`;
+  return aboutFirst ? about + guides : guides + about;
+}
 import { translatedHtml } from './translated';
 import { getSubscriptionStrings } from './subscriptionStrings';
 import { appStoreUrl, playStoreUrl } from '../seo';
@@ -25,7 +32,8 @@ const englishHtml: Record<ContentPageKind, string> = {
   terms: termsHtml,
 };
 
-export function languageSwitcher(locale: Locale, page: PageKind) {
+/** `path` is for pages that sit at the same path under every language prefix, such as /about or a guide. */
+export function languageSwitcher(locale: Locale, page: PageKind, path?: string) {
   const currentLocale = locales.find((item) => item.code === locale) ?? locales[0];
   const homeSlots = getLocaleHomeSlots(locale);
   const languageLabel = homeSlots?.chromeLanguage ?? 'Language';
@@ -33,7 +41,7 @@ export function languageSwitcher(locale: Locale, page: PageKind) {
   const options = locales
     .map((item) => {
       const selected = item.code === locale ? ' aria-current="true"' : '';
-      return `<a class="language-option" href="${localizedPath(item.code, page)}"${selected}>
+      return `<a class="language-option" href="${path ? (item.code === defaultLocale ? path : `/${item.code}${path}`) : localizedPath(item.code, page)}"${selected}>
         <span class="language-local-icon" aria-hidden="true">${item.icon}</span>
         <span class="language-option-copy">
           <span class="language-option-native">${item.nativeLabel}</span>
@@ -189,7 +197,10 @@ function adaptHome(html: string, locale: Locale) {
     .replace('<footer>', `${productAnswersHtml(locale)}<section class="guide-discovery"><div class="container"><a href="${localHref(locale, '/guides/voice-billing-for-kirana')}">${guideLabels[locale]?.voiceGuide ?? 'How to use voice billing in your kirana store'} →</a></div></section></main><footer>`)
     .replace(/(<section class="web-section"[\s\S]*?<p class="section-sub">)[\s\S]*?(<\/p>)/, (_match, before, after) => `${before}${offerCorrections[locale].laptopAnswer}${after}`)
     .replace(/<h4>/g, '<h2>').replace(/<\/h4>/g, '</h2>')
-    .replace(/(<div class="footer-col">\s*)<h2>([^<]*)<\/h2>/g, '$1<p class="footer-heading">$2</p>');
+    .replace(/(<div class="footer-col">\s*)<h2>([^<]*)<\/h2>/g, '$1<p class="footer-heading">$2</p>')
+    // Guides and About sit in the header before the shop button, and lead the footer's Company column.
+    .replace(/(<ul class="nav-links">[\s\S]*?)(<li><a href="[^"]*" class="nav-cta")/, `$1${guideNavItems(locale)}$2`)
+    .replace(/(<div class="footer-col">\s*<p class="footer-heading">[^<]*<\/p>\s*<ul>\s*)(<li><a href="[^"]*\/contact")/, `$1${guideNavItems(locale, true)}$2`);
 
   acquisitionHtml = acquisitionHtml
     .replace(/<p class="hero-sub">[\s\S]*?<\/p>/, `<p class="hero-sub">${productAnswers(locale)[0].a}</p>`)

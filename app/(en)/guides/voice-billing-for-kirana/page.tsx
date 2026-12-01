@@ -4,6 +4,7 @@ import Image from 'next/image';
 import { JsonLd } from '../../../components/JsonLd';
 import { SubscriptionNav, SubscriptionFooter, AppDownloadLinks } from '../../../components/SubscriptionChrome';
 import { HomeEffects } from '../../../components/HomeEffects';
+import { LanguageSelectEffects } from '../../../components/LanguageSelectEffects';
 import { pathLanguageAlternates } from '../../../i18n';
 import { absoluteUrl, pageMetadata, faqPageSchema, organizationSchema } from '../../../seo';
 
@@ -26,7 +27,7 @@ export default function VoiceBillingGuide() {
       author: { '@type': 'Organization', name: 'Samaan Bol', url: absoluteUrl('/') },
       publisher: { '@id': absoluteUrl('/#organization') }, datePublished: '2026-10-01', dateModified: '2026-10-15',
     }, faqPageSchema(faq)]} />
-    <SubscriptionNav page="home" showLanguageSwitcher={false} />
+    <SubscriptionNav page="home" path={path} />
     <main className="subscription-main guide-main">
       <nav aria-label="Breadcrumb"><Link href="/">Samaan Bol</Link> / <Link href="/guides">Guides</Link> / Voice billing guide</nav>
       <article>
@@ -112,5 +113,6 @@ export default function VoiceBillingGuide() {
     </main>
     <SubscriptionFooter page="home" />
     <HomeEffects />
+    <LanguageSelectEffects />
   </>;
 }

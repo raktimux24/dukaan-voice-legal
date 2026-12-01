@@ -3396,3 +3396,10 @@ body::after {
 .guide-main .step-list a { color: var(--saffron-light); text-decoration: underline; text-underline-offset: 3px; }
 .lr-footer-more { margin-top: 12px; }
 .lr-footer-more a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Six header links plus the language menu are tight just above the mobile breakpoint, most of all in Tamil and Malayalam. */
+@media (min-width: 1025px) and (max-width: 1240px) {
+  .nav-inner { gap: 20px; }
+  .nav-links { gap: 20px; }
+  .nav-links a { font-size: 13px; }
+}

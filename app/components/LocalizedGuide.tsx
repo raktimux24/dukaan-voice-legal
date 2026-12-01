@@ -59,9 +59,9 @@ function Sections({ sections, locale, openShot }: { sections: Section[]; locale:
   </section>)}</>;
 }
 
-function Frame({ locale, children }: { locale: TranslatedLocale; children: ReactNode }) {
+function Frame({ locale, path, children }: { locale: TranslatedLocale; path: string; children: ReactNode }) {
   return <>
-    <SubscriptionNav locale={locale} page="home" showLanguageSwitcher={false} />
+    <SubscriptionNav locale={locale} page="home" path={path} />
     <main className="subscription-main guide-main" lang={getLocaleMeta(locale).hreflang}>{children}</main>
     <SubscriptionFooter locale={locale} page="home" />
     <HomeEffects />
@@ -79,7 +79,7 @@ export function LocalizedGuide({ locale, slug }: { locale: TranslatedLocale; slu
   const url = absoluteUrl(`/${locale}${path}`);
   const date = new Date(`${guide.modified}T00:00:00Z`).toLocaleDateString(hreflang, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
   const others = (Object.keys(guideKeys) as GuideSlug[]).filter((item) => item !== slug);
-  return <Frame locale={locale}>
+  return <Frame locale={locale} path={path}>
     <JsonLd data={[organizationSchema, {
       '@context': 'https://schema.org', '@type': 'Article', '@id': `${url}#article`,
       headline: copy.title, description: copy.description, inLanguage: hreflang, mainEntityOfPage: url,
@@ -115,7 +115,7 @@ export function LocalizedGuidesHub({ locale }: { locale: TranslatedLocale }) {
   const all = guideLocales[locale];
   const { common } = all;
   const slugs = guides.map((guide) => guide.path.replace('/guides/', '') as GuideSlug);
-  return <Frame locale={locale}>
+  return <Frame locale={locale} path="/guides">
     <JsonLd data={[organizationSchema, breadcrumbSchema([['Samaan Bol', `/${locale}`], [common.guides, `/${locale}/guides`]]), {
       '@context': 'https://schema.org', '@type': 'ItemList', name: common.hubH1, inLanguage: getLocaleMeta(locale).hreflang,
       itemListElement: slugs.map((slug, index) => ({ '@type': 'ListItem', position: index + 1, name: all[guideKeys[slug]].title, url: absoluteUrl(`/${locale}/guides/${slug}`) })),
@@ -132,7 +132,7 @@ export function LocalizedGuidesHub({ locale }: { locale: TranslatedLocale }) {
 export function LocalizedAbout({ locale }: { locale: TranslatedLocale }) {
   const { about, common } = guideLocales[locale];
   const url = absoluteUrl(`/${locale}/about`);
-  return <Frame locale={locale}>
+  return <Frame locale={locale} path="/about">
     <JsonLd data={[organizationSchema, breadcrumbSchema([['Samaan Bol', `/${locale}`], [common.about, `/${locale}/about`]]), {
       '@context': 'https://schema.org', '@type': 'AboutPage', '@id': `${url}#page`, url,
       name: about.title, description: about.description, inLanguage: getLocaleMeta(locale).hreflang, about: { '@id': absoluteUrl('/#organization') },

@@ -8,8 +8,6 @@ import workflows from './shopWorkflowsLocales.json';
 import completion from './landingCompletionCopy.json';
 import preview from './browserPreviewCopy.json';
 import { getLocaleHomeSlots } from './localeHomeSlots';
-import { guideLabels } from './guidesLocales/labels';
-import { localHref } from './guidesLocales/types';
 
 type Copy = (typeof copy)['en'];
 
@@ -204,7 +202,7 @@ function pricingValue(t: Copy) {
 function footerExtra(locale: Locale, t: Copy) {
   return `<div class="lr-footer-extra">
     <div><p class="footer-heading">${esc(t.readSite)}</p><ul class="lr-footer-langs">${locales.map(item => `<li><a href="${localizedPath(item.code, 'home')}" lang="${item.hreflang}"${item.code === locale ? ' aria-current="page"' : ''}>${item.nativeLabel}</a></li>`).join('')}</ul></div>
-    <div class="lr-footer-contact"><a href="mailto:samaan-bol@outlook.com">${esc(t.email)} · samaan-bol@outlook.com</a><p>${esc(t.payments)}</p><p class="lr-footer-more"><a href="${localHref(locale, '/about')}">${esc(guideLabels[locale]?.about ?? 'About')}</a> · <a href="${localHref(locale, '/guides')}">${esc(guideLabels[locale]?.guides ?? 'Guides')}</a></p><p class="lr-footer-more">${socialProfiles.map(profile => `<a href="${profile.url}" rel="noopener">${profile.name}</a>`).join(' · ')}</p></div>
+    <div class="lr-footer-contact"><a href="mailto:samaan-bol@outlook.com">${esc(t.email)} · samaan-bol@outlook.com</a><p>${esc(t.payments)}</p><p class="lr-footer-more">${socialProfiles.map(profile => `<a href="${profile.url}" rel="noopener">${profile.name}</a>`).join(' · ')}</p></div>
   </div>`;
 }
 
