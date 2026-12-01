@@ -12,13 +12,26 @@ import { applyPrivacyDisclosures } from './privacy-disclosure-html';
 import { termsHtml } from './terms';
 import { guideLabels } from './guidesLocales/labels';
 import { localHref } from './guidesLocales/types';
+import { hasShopPages, shopHref, shopHubPath, shopNavLabels, voicePagePath } from './shopPages/slugs';
 import { socialButtonsHtml } from './socialIcons';
 
 /** Links to the guides hub and the About page, in the reader's language. */
 function guideNavItems(locale: Locale, aboutFirst = false) {
   const guides = `<li><a href="${localHref(locale, '/guides')}">${guideLabels[locale]?.guides ?? 'Guides'}</a></li>`;
   const about = `<li><a href="${localHref(locale, '/about')}">${guideLabels[locale]?.about ?? 'About'}</a></li>`;
-  return aboutFirst ? about + guides : guides + about;
+  return aboutFirst ? about + guides : shopNavItem(locale) + guides + about;
+}
+
+/** The shop-types hub, linked only in the languages it is written in. */
+function shopNavItem(locale: Locale) {
+  return hasShopPages(locale) ? `<li><a href="${shopHref(locale, shopHubPath)}">${shopNavLabels[locale].shops}</a></li>` : '';
+}
+
+/** The hub and the voice page, for the footer's Product column. */
+function shopFooterItems(locale: Locale) {
+  if (!hasShopPages(locale)) return '';
+  const t = shopNavLabels[locale];
+  return `<li><a href="${shopHref(locale, shopHubPath)}">${t.hub}</a></li><li><a href="${shopHref(locale, voicePagePath)}">${t.voice}</a></li>`;
 }
 import { translatedHtml } from './translated';
 import { getSubscriptionStrings } from './subscriptionStrings';
@@ -34,12 +47,13 @@ const englishHtml: Record<ContentPageKind, string> = {
 };
 
 /** `path` is for pages that sit at the same path under every language prefix, such as /about or a guide. */
-export function languageSwitcher(locale: Locale, page: PageKind, path?: string) {
+export function languageSwitcher(locale: Locale, page: PageKind, path?: string, only?: readonly Locale[]) {
   const currentLocale = locales.find((item) => item.code === locale) ?? locales[0];
   const homeSlots = getLocaleHomeSlots(locale);
   const languageLabel = homeSlots?.chromeLanguage ?? 'Language';
   const selectLanguage = homeSlots?.ariaSelectLanguage ?? 'Select language';
   const options = locales
+    .filter((item) => !only || only.includes(item.code))
     .map((item) => {
       const selected = item.code === locale ? ' aria-current="true"' : '';
       return `<a class="language-option" href="${path ? (item.code === defaultLocale ? path : `/${item.code}${path}`) : localizedPath(item.code, page)}"${selected}>
@@ -202,7 +216,9 @@ function adaptHome(html: string, locale: Locale) {
     .replace(/(<div class="footer-brand">[\s\S]*?<\/p>)/, `$1${socialButtonsHtml()}`)
     // Guides and About sit in the header before the shop button, and lead the footer's Company column.
     .replace(/(<ul class="nav-links">[\s\S]*?)(<li><a href="[^"]*" class="nav-cta")/, `$1${guideNavItems(locale)}$2`)
-    .replace(/(<div class="footer-col">\s*<p class="footer-heading">[^<]*<\/p>\s*<ul>\s*)(<li><a href="[^"]*\/contact")/, `$1${guideNavItems(locale, true)}$2`);
+    .replace(/(<div class="footer-col">\s*<p class="footer-heading">[^<]*<\/p>\s*<ul>\s*)(<li><a href="[^"]*\/contact")/, `$1${guideNavItems(locale, true)}$2`)
+    // The shop-types hub and the voice page join the footer's Product column, before Pricing.
+    .replace(/(<footer>[\s\S]*?)(<li><a href="[^"]*\/pricing")/, (_match, before, pricing) => `${before}${shopFooterItems(locale)}${pricing}`);
 
   acquisitionHtml = acquisitionHtml
     .replace(/<p class="hero-sub">[\s\S]*?<\/p>/, `<p class="hero-sub">${productAnswers(locale)[0].a}</p>`)

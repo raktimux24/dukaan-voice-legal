@@ -1,0 +1,64 @@
+/* The voice page, the shop-types hub and the shop-type pages. They reuse the
+   guide system in guides.css; only what those pages add lives here. */
+
+/* The second opening paragraph: what is free and what is Premium, in quieter type. */
+.gd .sp-lead-more { margin-top: 16px !important; font-size: clamp(15.5px, 1.3vw, 17px); color: var(--story-muted); }
+.gd .gd-lead a { color: var(--story-accent); text-decoration: none; border-bottom: 1px solid rgba(255, 147, 75, .35); }
+.gd .gd-lead a:hover { border-color: var(--story-accent); }
+
+/* Something said at the counter. */
+.gd .sp-said { position: relative; margin: 24px 0 0; padding: 22px 24px 22px 76px; border-radius: 16px; background: linear-gradient(180deg, #1b1b20, #141417); border: 1px solid rgba(255, 147, 75, .24); }
+.gd .sp-said-icon { position: absolute; left: 22px; top: 22px; width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; background: rgba(255, 107, 0, .12); color: var(--story-accent); }
+.gd .sp-said-icon svg { width: 20px; height: 20px; display: block; }
+.gd .sp-said blockquote { margin: 0; font-family: var(--font-display), var(--font-devanagari), sans-serif; font-size: clamp(17px, 1.7vw, 20px); line-height: 1.55; letter-spacing: -.01em; color: var(--story-paper); overflow-wrap: anywhere; }
+.gd .sp-said figcaption { margin-top: 10px; font-size: 13.5px; line-height: 1.6; color: var(--story-muted); }
+.gd .sp-said + p, .gd .sp-said + .guide-table { margin-top: 22px; }
+
+/* A bill's closing row. */
+.gd .guide-table tfoot th, .gd .guide-table tfoot td { border-top: 1px solid var(--story-rule); border-bottom: 0; font-weight: 600; color: var(--story-paper); background: rgba(255, 107, 0, .06); }
+.gd .guide-table td, .gd .guide-table th { overflow-wrap: anywhere; }
+.gd .guide-table td a { color: var(--story-accent); text-decoration: none; border-bottom: 1px solid rgba(255, 147, 75, .35); }
+
+/* Links to the other shop types: a wrapped row of chips. */
+.gd .sp-chips { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.gd .sp-chips li { min-width: 0; }
+.gd .sp-chips a { display: inline-flex; align-items: center; gap: 10px; max-width: 100%; padding: 10px 16px 10px 12px; border-radius: 999px; border: 1px solid var(--gd-tile-border); background: var(--story-surface); color: var(--story-paper); font-size: 14.5px; line-height: 1.4; text-decoration: none; transition: border-color .2s, background .2s; }
+.gd .sp-chips a:hover { border-color: rgba(255, 147, 75, .45); background: rgba(255, 107, 0, .08); }
+.gd .sp-chips a:focus-visible { outline: 2px solid var(--story-accent); outline-offset: 3px; }
+.gd .sp-chips span { flex: 0 0 auto; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: rgba(255, 107, 0, .1); color: var(--story-accent); }
+.gd .sp-chips svg { width: 15px; height: 15px; display: block; }
+.gd-prose > .sp-others { margin-top: clamp(36px, 4vw, 48px) !important; }
+
+/* ── Hub: eight cards, then the text in one readable column ── */
+.gd--shops .sp-hub-cards { padding-top: clamp(36px, 4vw, 56px); border-top: 1px solid var(--story-rule); }
+.gd--shops .sp-hub-cards > h2 { margin: 0 0 4px; font-size: clamp(24px, 2.6vw, 32px); line-height: 1.2; letter-spacing: -.03em; font-weight: 600; color: var(--story-paper); }
+.gd--shops .gd-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.gd--shops .sp-hub-cards .gd-card { padding: 24px; min-height: 250px; }
+.gd--shops .sp-hub-cards .gd-card-top { margin-bottom: 24px; }
+.gd--shops .sp-hub-cards .gd-card strong { font-size: clamp(18px, 1.5vw, 20px); }
+.gd--shops .sp-hub-cards .gd-card-sum { font-size: 14px; }
+.gd--shops .sp-hub-prose { max-width: 800px; margin-top: clamp(56px, 7vw, 88px); }
+.gd--shops .sp-hub-prose .gd-cards { grid-template-columns: minmax(0, 1fr); }
+
+/* ── Home page: a "Who it's for" tile is one link to its shop-type page ── */
+.lr-shops-grid li { position: relative; }
+.lr-shops-grid strong a { color: inherit; text-decoration: none; }
+.lr-shops-grid strong a::after { content: ''; position: absolute; inset: 0; border-radius: 18px; }
+.lr-shops-grid strong a:focus-visible { outline: none; }
+.lr-shops-grid strong a:focus-visible::after { outline: 2px solid #ff934b; outline-offset: 3px; }
+.lr-shops-grid li:has(a):hover strong { color: #ff934b; }
+
+@media (max-width: 1100px) {
+  .gd--shops .gd-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gd--shops .sp-hub-cards .gd-card { min-height: 0; }
+  .gd--shops .sp-hub-prose .gd-cards { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  .gd--shops .gd-cards { grid-template-columns: minmax(0, 1fr); }
+  .gd .sp-said { padding: 70px 18px 18px; }
+  .gd .sp-said-icon { left: 18px; top: 18px; }
+  .gd .sp-chips a { font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gd .sp-chips a { transition: none; }
+}

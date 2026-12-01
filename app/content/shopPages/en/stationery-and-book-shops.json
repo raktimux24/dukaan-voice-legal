@@ -1,0 +1,76 @@
+{
+  "title": "Billing software for stationery and book shops — voice and barcode",
+  "description": "Samaan Bol bills a stationery or book shop by voice for many small items and by barcode for books. Photocopies bill without stock. Billing is free.",
+  "h1": "Billing software for stationery and book shops",
+  "card": { "name": "Stationery and book shops", "summary": "Say many small items in one breath, scan books, and bill photocopies with no stock behind them." },
+  "lead": [
+    "Samaan Bol is a billing app for stationery and book shops: say or scan the items, check the bill, and take cash or UPI while stock updates. Speaking fits the small loose items, such as pens, pencils and chart paper, because one student asks for six things worth eighty rupees. Scanning fits books and notebooks, which carry a barcode.",
+    "Billing by search or barcode, products and stock are free. Voice billing and udhaar are Premium features with a 7-day trial for eligible new shops, and voice needs internet."
+  ],
+  "sections": [
+    {
+      "h": "What a stationery shop sells and how to bill it",
+      "blocks": [
+        { "table": {
+          "caption": "Stationery goods, the fastest way to bill each, and what to set up first",
+          "head": ["What you sell", "Fastest way to bill it", "Set up first"],
+          "rows": [
+            ["Pens, pencils, erasers, sharpeners", "Say the items and counts in one go.", "Unit piece, with short, distinct names."],
+            ["Notebooks and registers", "Scan the barcode, or say the count.", "Scan one of each to save its barcode."],
+            ["Textbooks and guides", "Scan the barcode on the back cover.", "The barcode saved once on the product."],
+            ["Paper by the sheet or the ream", "Say the sheets, or “ek bundle” for a ream.", "Unit piece (one sheet), with a pack size of 500."],
+            ["Photocopy, printing, lamination, binding", "Say it or use a short code, with the number of pages.", "Save it as a product with stock tracking turned off, priced per page or per job."]
+          ]
+        } }
+      ]
+    },
+    {
+      "h": "A stationery bill, worked through",
+      "blocks": [
+        { "p": "A parent comes in at the start of term, with a child and a list. You say the sale once:" },
+        { "said": "छह लंबी कॉपी, पाँच बॉल पेन, चार पेंसिल, एक ज्योमेट्री बॉक्स और तीस फ़ोटोकॉपी।", "note": "Five kinds of item in one sentence. The photocopies are a service line with no stock behind it." },
+        { "table": {
+          "caption": "The bill the app shows you to check (example prices)",
+          "head": ["Item", "Quantity", "Rate", "Amount"],
+          "rows": [
+            ["Long notebook, 200 pages", "6", "₹55 each", "₹330"],
+            ["Ball pen", "5", "₹10 each", "₹50"],
+            ["Pencil", "4", "₹5 each", "₹20"],
+            ["Geometry box", "1", "₹120", "₹120"],
+            ["Photocopy", "30 pages", "₹2 per page", "₹60"]
+          ],
+          "foot": ["Total", "", "", "₹580"]
+        } },
+        { "p": "The parent pays ₹580 in cash. Stock falls by six notebooks, five pens, four pencils and one geometry box. The photocopy line adds ₹60 to the bill and changes no stock." }
+      ]
+    },
+    {
+      "h": "What works well in a stationery or book shop",
+      "blocks": [
+        { "ul": [
+          "**Many small items in one sentence.** A recording can run up to 30 seconds, which covers a long school list.",
+          "**Books by barcode.** The barcode printed on a book or notebook can be saved on the product and scanned at the counter.",
+          "**Services on the same bill.** Photocopy, printing and lamination are saved with stock tracking off, so they bill without a stock count.",
+          "**A box that opens into pieces.** Receive a box of 20 pens as one pack and sell the pens singly; stock stays in pens.",
+          "**Low-stock marks before the rush.** Each product has its own low level, so you can see what to reorder before schools reopen.",
+          "**A long book list from a file.** Import titles and prices from an Excel or CSV file and review them before saving."
+        ] }
+      ]
+    },
+    {
+      "h": "What it does not do for a stationery or book shop",
+      "blocks": [
+        { "p": "A barcode only finds a product you have already saved. Scanning a new book does not fill in its title and price; you add the product first. There are no sets or bundles, so a “Class 5 book set” cannot be sold as one line that reduces the stock of each book inside it; bill the books one by one. Voice billing needs internet, and two products with nearly the same name, such as two brands of blue ball pen, will make the app ask which one you meant." }
+      ]
+    }
+  ],
+  "faqHeading": "Questions stationery shop owners ask",
+  "faq": [
+    { "q": "Which billing software is best for a stationery shop?", "a": "One that handles many low-value items quickly and still keeps stock. Samaan Bol lets you say a list of small items in one go and scan books and notebooks. It does not sell book sets as a single line." },
+    { "q": "Can I bill photocopies and printing along with goods?", "a": "Yes. Save photocopy or printing as a product with stock tracking turned off and a price per page. It then goes on the same bill as pens and notebooks and does not affect stock." },
+    { "q": "Can I scan books by the barcode on the back?", "a": "Yes, once the book is saved in your shop with that barcode. The scan finds your own product and price. It does not look up an unknown book for you." },
+    { "q": "Can I sell single pens from a box and keep stock right?", "a": "Yes. Save the pen with the unit piece and a pack size, such as 1 box = 20. Stock is received by the box and counted in pens, so single sales and full boxes come from the same stock." },
+    { "q": "Is voice billing worth it for a stationery shop?", "a": "It helps most at a counter where customers ask for several small items at once. If most of your sales are books and branded packs, scanning will be quicker. Voice is a Premium feature and needs internet." }
+  ],
+  "guides": ["voice-billing-for-kirana", "stock-tracking-for-small-shops"]
+}
