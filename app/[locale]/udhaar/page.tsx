@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     path: localizedPath(locale, 'udhaar'),
     page: 'udhaar',
     locale,
-    keywords: [copy.h1, 'udhaar on the bill', ...(locale === 'hi' ? ['उधार का हिसाब रखने वाला ऐप', 'udhar ka hisab rakhne wala app', 'udhar ka hisab kaise rakhe'] : [])],
+    keywords: [copy.h1, 'udhaar on the bill', ...(locale === 'hi' ? ['उधार का हिसाब', 'udhar ka hisab', 'udhar ka hisab kaise rakhe'] : [])],
   });
 }
 
