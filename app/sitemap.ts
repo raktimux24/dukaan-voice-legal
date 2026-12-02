@@ -5,6 +5,7 @@ import { guideLanguageAlternates, guideLocaleCodes, guides } from './content/gui
 import { compareModified, comparePath, comparisons, hub as compareHub } from './content/comparisons';
 import { shopHref, shopHubPath, shopLocales, shopPagesUpdated, shopSlugs, voicePagePath } from './content/shopPages/slugs';
 import { pathLanguageAlternatesFor } from './i18n';
+import { gstBillToolPath, gstBillToolUpdated } from './content/tools';
 
 const pages: Array<{ page: PageKind; changeFrequency: 'weekly' | 'monthly'; priority: number }> = [
   { page: 'home', changeFrequency: 'weekly', priority: 1 },
@@ -76,6 +77,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency,
       priority,
     })),
+    // The free GST bill maker: English only.
+    { url: absoluteUrl(gstBillToolPath), lastModified: day(gstBillToolUpdated), changeFrequency: 'monthly' as const, priority: 0.7 },
     // Comparison pages: English only, so no language alternates.
     ...[compareHub.path, ...comparisons.map(({ slug }) => comparePath(slug))].map((path) => ({
       url: absoluteUrl(path),

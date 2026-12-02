@@ -28,6 +28,10 @@ Restaurants and eateries can bill at the counter. Table orders and kitchen ticke
 - [What is voice billing](https://samaanbol.space/voice-billing): Definition, how it works step by step, the nine spoken languages, a comparison with typing, barcode and paper, and its limits. Also in Hindi at https://samaanbol.space/hi/voice-billing.
 - [Refund policy](https://samaanbol.space/refund-policy): Subscription payments, cancellation and refund timelines.
 
+## Free tools
+
+- [GST bill format maker](https://samaanbol.space/tools/gst-bill-format): Fill in shop, customer and items; print the bill, save it as a PDF, or download it for Excel or Word. Works in the browser, no sign-up, nothing is stored. Also lists what a GST tax invoice must show.
+
 ## Shop types
 
 One page for each of the eight shop types. Each says which way of billing fits (speaking, scanning or searching), gives a worked bill, and states what the app does not do for that shop. Everyday billing and stock are free for every shop type; voice billing is Premium. All of these pages are also published in Hindi under https://samaanbol.space/hi/billing-app-for.

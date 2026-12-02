@@ -187,7 +187,7 @@ try {
     for (const locale of locales) assert.equal(meta.alternates.languages[locale.hreflang], localizedPath(locale.code, 'home'));
     assert.ok(sitemap.some(item => new URL(item.url).pathname.replace(/\/$/, '') === path.replace(/\/$/, '')), `${code}: sitemap`);
     assert.ok(!html.includes('microphone-supported browsers') && !html.includes('browser shop includes Premium voice'), `${code}: no unaccepted browser-voice availability claim`);
-    assert.equal(document.querySelector(`#nav a[href="${webAppHref(code)}"]`).textContent, webAppCopy[code].label, `${code}: localized web-app navigation`);
+    assert.equal(document.querySelector(`#nav a[href="${webAppHref(code)}"]`), null, `${code}: the header no longer links to the web app section`);
     assert.equal(document.querySelector(`footer a[href="${webAppHref(code)}"]`).textContent, webAppCopy[code].label, `${code}: localized web-app footer`);
     assert.equal(getSubscriptionStrings(code).nav.webApp, webAppCopy[code].label, `${code}: React navigation agrees`);
     assert.ok(!html.includes('billing-on-a-laptop'), `${code}: no obsolete article links`);
