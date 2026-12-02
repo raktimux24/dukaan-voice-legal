@@ -39,7 +39,7 @@ export default function StockRegisterGuide() {
       <section className="subscription-section">
         <h2>Move your register onto your phone</h2>
         <ol className="step-list">
-          <li><strong>List your products with the right unit.</strong> Decide for each item whether you count it in pieces, kilograms, litres, metres or packs. The register is only as good as its units.</li>
+          <li><strong>List your products with the right unit.</strong> Decide for each item whether you count it in pieces, kilograms, litres, dozens or packs. The register is only as good as its units.</li>
           <li><strong>Count and enter the opening stock.</strong> Use today’s shelf count, not last month’s page. If your list is already in Excel, import it and review the rows before confirming.</li>
           <li><strong>Set a low-stock level on the items that matter.</strong> Choose the quantity at which you want to be told. Start with the items you cannot afford to run out of.</li>
           <li><strong>Bill every sale from the next morning.</strong> Speak, search or scan the items. Each completed bill is an entry in the outward column. <Link href="/guides/how-to-make-a-bill-on-your-phone">See how to make a bill on your phone</Link>.</li>

@@ -25,7 +25,7 @@ Restaurants and eateries can bill at the counter. Table orders and kitchen ticke
 - [Pricing as plain text](https://samaanbol.space/pricing.md): Plans, prices, limits and conditions in Markdown.
 - [Udhaar on the bill](https://samaanbol.space/udhaar): How a credit sale stays attached to the customer and the bill. Udhaar is a Premium feature.
 - [Contact](https://samaanbol.space/contact): Product support.
-- [What is voice billing](https://samaanbol.space/voice-billing): Definition, how it works step by step, the nine spoken languages, a comparison with typing, barcode and paper, and its limits. Also in Hindi at https://samaanbol.space/hi/voice-billing.
+- [What is voice billing](https://samaanbol.space/voice-billing): Definition, how it works step by step, the nine spoken languages, a comparison with typing, barcode and paper, and its limits. Also in ten Indian languages, for example https://samaanbol.space/hi/voice-billing.
 - [Refund policy](https://samaanbol.space/refund-policy): Subscription payments, cancellation and refund timelines.
 
 ## Free tools
@@ -34,7 +34,7 @@ Restaurants and eateries can bill at the counter. Table orders and kitchen ticke
 
 ## Shop types
 
-One page for each of the eight shop types. Each says which way of billing fits (speaking, scanning or searching), gives a worked bill, and states what the app does not do for that shop. Everyday billing and stock are free for every shop type; voice billing is Premium. All of these pages are also published in Hindi under https://samaanbol.space/hi/billing-app-for.
+One page for each of the eight shop types. Each says which way of billing fits (speaking, scanning or searching), gives a worked bill, and states what the app does not do for that shop. Everyday billing and stock are free for every shop type; voice billing is Premium. All of these pages are also published in ten Indian languages, for example https://samaanbol.space/hi/billing-app-for.
 
 - [All shop types](https://samaanbol.space/billing-app-for): Which way of billing fits which shop.
 - [Kirana and general stores](https://samaanbol.space/billing-app-for/kirana-and-general-stores): Speak loose goods by weight, scan packets, udhaar on the bill. No weighing-scale connection.
@@ -61,7 +61,7 @@ Every guide is written by Karao Digital (https://karaodigital.com), the company 
 - [Billing machine or billing app](https://samaanbol.space/guides/billing-machine-or-billing-app): A hardware billing machine and a phone billing app compared, including when the machine is the better choice.
 - [How to keep a stock register on your phone](https://samaanbol.space/guides/how-to-keep-a-stock-register-on-your-phone): Opening stock, goods received, sales, adjustments and balance, entered on a phone.
 
-The About page and the first four guides are also published in Hindi, Bengali, Tamil, Telugu, Marathi, Kannada, Gujarati, Malayalam, Punjabi and Odia, at the same path under the language code, for example https://samaanbol.space/hi/guides. The five newer guides are published in English and Hindi only.
+The About page, every guide, the voice billing page and the shop-type pages are also published in Hindi, Bengali, Tamil, Telugu, Marathi, Kannada, Gujarati, Malayalam, Punjabi and Odia, at the same path under the language code, for example https://samaanbol.space/hi/guides. The comparisons and the GST bill tool are in English only.
 
 ## Comparisons
 

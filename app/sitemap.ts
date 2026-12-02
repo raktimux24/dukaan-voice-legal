@@ -61,7 +61,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         },
       })),
     ),
-    // The voice page, the shop-types hub and the eight shop-type pages: English and Hindi only.
+    // The voice page, the shop-types hub and the eight shop-type pages, in the languages they are published in.
     ...[{ path: voicePagePath, priority: 0.8 }, { path: shopHubPath, priority: 0.7 }, ...shopSlugs.map((slug) => ({ path: `${shopHubPath}/${slug}`, priority: 0.7 }))].flatMap(({ path, priority }) =>
       shopLocales.map((locale) => ({
         url: absoluteUrl(shopHref(locale, path)),

@@ -36,7 +36,7 @@ try {
   const { faqPageSchema, pageMetadata, softwareApplicationSchemaFor, pricingOfferSchema } = require('./seo.js');
   const sitemap = require('./sitemap.js').default();
   const { shopLocales: shopPageLocales, tileShopSlugs, shopHref, shopHubPath, voicePagePath } = require('./content/shopPages/slugs.js');
-  for (const item of sitemap.filter(entry => /^(\/hi)?\/(voice-billing$|billing-app-for)/.test(new URL(entry.url).pathname))) assert.deepEqual(Object.keys(item.alternates.languages).sort(), ['en-IN', 'hi-IN', 'x-default'], 'Shop pages list only English, Hindi and the default');
+  for (const item of sitemap.filter(entry => /^(\/[a-z]{2})?\/(voice-billing$|billing-app-for)/.test(new URL(entry.url).pathname))) assert.equal(Object.keys(item.alternates.languages).length, shopPageLocales.length + 1, 'Shop pages list every published language and the default');
   for (const { code, hreflang } of locales) {
     const answers = productAnswers(code);
     const html = getLocalizedHtml('home', code);
@@ -63,7 +63,7 @@ try {
     assert.equal(document.querySelectorAll('#shops .lr-shops-grid li').length, 8, `${code}: eight shop types`);
     assert.ok([...document.querySelectorAll('#shops .lr-shops-grid li')].every(el => el.querySelector('strong').textContent.trim() && el.lastElementChild.textContent.trim()), `${code}: every shop type is named and described`);
     assert.ok(!document.querySelector('#features') && !document.querySelector('#comparison'), `${code}: repeated sections removed`);
-    // Shop-type pages exist in English and Hindi only: there each tile links to its page, elsewhere tiles stay plain.
+    // Where shop-type pages are published, each tile links to its page; elsewhere tiles stay plain.
     const tileLinks = [...document.querySelectorAll('#shops .lr-shops-grid li a')].map(el => el.getAttribute('href'));
     if (shopPageLocales.includes(code)) {
       assert.deepEqual(tileLinks, tileShopSlugs.map(slug => shopHref(code, `${shopHubPath}/${slug}`)), `${code}: eight tiles link to their shop-type pages`);

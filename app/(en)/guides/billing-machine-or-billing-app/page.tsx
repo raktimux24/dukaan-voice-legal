@@ -60,7 +60,7 @@ export default function BillingMachineOrAppGuide() {
         <ul className="guide-points">
           <li>You want stock to go down by itself when a sale is made.</li>
           <li>You sell on udhaar and want each amount kept against a name.</li>
-          <li>Your product list is long, changes often, or includes loose goods sold by weight or length.</li>
+          <li>Your product list is long, changes often, or includes loose goods sold by weight.</li>
           <li>You want to see today’s sales from home, or bill from a laptop as well as the phone.</li>
           <li>You would rather say the items than type codes. <Link href="/voice-billing">See how voice billing works</Link>.</li>
         </ul>

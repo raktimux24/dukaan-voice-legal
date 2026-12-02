@@ -6,12 +6,22 @@ import bnChoose from './bn/choose.json';
 import bnVoice from './bn/voice.json';
 import bnGst from './bn/gst.json';
 import bnStock from './bn/stock.json';
+import bnPhoneBill from './bn/phoneBill.json';
+import bnNoGstBill from './bn/noGstBill.json';
+import bnWhatsappBill from './bn/whatsappBill.json';
+import bnMachineOrApp from './bn/machineOrApp.json';
+import bnStockRegister from './bn/stockRegister.json';
 import guCommon from './gu/common.json';
 import guAbout from './gu/about.json';
 import guChoose from './gu/choose.json';
 import guVoice from './gu/voice.json';
 import guGst from './gu/gst.json';
 import guStock from './gu/stock.json';
+import guPhoneBill from './gu/phoneBill.json';
+import guNoGstBill from './gu/noGstBill.json';
+import guWhatsappBill from './gu/whatsappBill.json';
+import guMachineOrApp from './gu/machineOrApp.json';
+import guStockRegister from './gu/stockRegister.json';
 import hiCommon from './hi/common.json';
 import hiAbout from './hi/about.json';
 import hiChoose from './hi/choose.json';
@@ -29,52 +39,87 @@ import knChoose from './kn/choose.json';
 import knVoice from './kn/voice.json';
 import knGst from './kn/gst.json';
 import knStock from './kn/stock.json';
+import knPhoneBill from './kn/phoneBill.json';
+import knNoGstBill from './kn/noGstBill.json';
+import knWhatsappBill from './kn/whatsappBill.json';
+import knMachineOrApp from './kn/machineOrApp.json';
+import knStockRegister from './kn/stockRegister.json';
 import mlCommon from './ml/common.json';
 import mlAbout from './ml/about.json';
 import mlChoose from './ml/choose.json';
 import mlVoice from './ml/voice.json';
 import mlGst from './ml/gst.json';
 import mlStock from './ml/stock.json';
+import mlPhoneBill from './ml/phoneBill.json';
+import mlNoGstBill from './ml/noGstBill.json';
+import mlWhatsappBill from './ml/whatsappBill.json';
+import mlMachineOrApp from './ml/machineOrApp.json';
+import mlStockRegister from './ml/stockRegister.json';
 import mrCommon from './mr/common.json';
 import mrAbout from './mr/about.json';
 import mrChoose from './mr/choose.json';
 import mrVoice from './mr/voice.json';
 import mrGst from './mr/gst.json';
 import mrStock from './mr/stock.json';
+import mrPhoneBill from './mr/phoneBill.json';
+import mrNoGstBill from './mr/noGstBill.json';
+import mrWhatsappBill from './mr/whatsappBill.json';
+import mrMachineOrApp from './mr/machineOrApp.json';
+import mrStockRegister from './mr/stockRegister.json';
 import orCommon from './or/common.json';
 import orAbout from './or/about.json';
 import orChoose from './or/choose.json';
 import orVoice from './or/voice.json';
 import orGst from './or/gst.json';
 import orStock from './or/stock.json';
+import orPhoneBill from './or/phoneBill.json';
+import orNoGstBill from './or/noGstBill.json';
+import orWhatsappBill from './or/whatsappBill.json';
+import orMachineOrApp from './or/machineOrApp.json';
+import orStockRegister from './or/stockRegister.json';
 import paCommon from './pa/common.json';
 import paAbout from './pa/about.json';
 import paChoose from './pa/choose.json';
 import paVoice from './pa/voice.json';
 import paGst from './pa/gst.json';
 import paStock from './pa/stock.json';
+import paPhoneBill from './pa/phoneBill.json';
+import paNoGstBill from './pa/noGstBill.json';
+import paWhatsappBill from './pa/whatsappBill.json';
+import paMachineOrApp from './pa/machineOrApp.json';
+import paStockRegister from './pa/stockRegister.json';
 import taCommon from './ta/common.json';
 import taAbout from './ta/about.json';
 import taChoose from './ta/choose.json';
 import taVoice from './ta/voice.json';
 import taGst from './ta/gst.json';
 import taStock from './ta/stock.json';
+import taPhoneBill from './ta/phoneBill.json';
+import taNoGstBill from './ta/noGstBill.json';
+import taWhatsappBill from './ta/whatsappBill.json';
+import taMachineOrApp from './ta/machineOrApp.json';
+import taStockRegister from './ta/stockRegister.json';
 import teCommon from './te/common.json';
 import teAbout from './te/about.json';
 import teChoose from './te/choose.json';
 import teVoice from './te/voice.json';
 import teGst from './te/gst.json';
 import teStock from './te/stock.json';
+import tePhoneBill from './te/phoneBill.json';
+import teNoGstBill from './te/noGstBill.json';
+import teWhatsappBill from './te/whatsappBill.json';
+import teMachineOrApp from './te/machineOrApp.json';
+import teStockRegister from './te/stockRegister.json';
 
 export const guideLocales = {
-  bn: { common: bnCommon, about: bnAbout, choose: bnChoose, voice: bnVoice, gst: bnGst, stock: bnStock },
-  gu: { common: guCommon, about: guAbout, choose: guChoose, voice: guVoice, gst: guGst, stock: guStock },
+  bn: { common: bnCommon, about: bnAbout, choose: bnChoose, voice: bnVoice, gst: bnGst, stock: bnStock, phoneBill: bnPhoneBill, noGstBill: bnNoGstBill, whatsappBill: bnWhatsappBill, machineOrApp: bnMachineOrApp, stockRegister: bnStockRegister },
+  gu: { common: guCommon, about: guAbout, choose: guChoose, voice: guVoice, gst: guGst, stock: guStock, phoneBill: guPhoneBill, noGstBill: guNoGstBill, whatsappBill: guWhatsappBill, machineOrApp: guMachineOrApp, stockRegister: guStockRegister },
   hi: { common: hiCommon, about: hiAbout, choose: hiChoose, voice: hiVoice, gst: hiGst, stock: hiStock, phoneBill: hiPhoneBill, noGstBill: hiNoGstBill, whatsappBill: hiWhatsappBill, machineOrApp: hiMachineOrApp, stockRegister: hiStockRegister },
-  kn: { common: knCommon, about: knAbout, choose: knChoose, voice: knVoice, gst: knGst, stock: knStock },
-  ml: { common: mlCommon, about: mlAbout, choose: mlChoose, voice: mlVoice, gst: mlGst, stock: mlStock },
-  mr: { common: mrCommon, about: mrAbout, choose: mrChoose, voice: mrVoice, gst: mrGst, stock: mrStock },
-  or: { common: orCommon, about: orAbout, choose: orChoose, voice: orVoice, gst: orGst, stock: orStock },
-  pa: { common: paCommon, about: paAbout, choose: paChoose, voice: paVoice, gst: paGst, stock: paStock },
-  ta: { common: taCommon, about: taAbout, choose: taChoose, voice: taVoice, gst: taGst, stock: taStock },
-  te: { common: teCommon, about: teAbout, choose: teChoose, voice: teVoice, gst: teGst, stock: teStock },
+  kn: { common: knCommon, about: knAbout, choose: knChoose, voice: knVoice, gst: knGst, stock: knStock, phoneBill: knPhoneBill, noGstBill: knNoGstBill, whatsappBill: knWhatsappBill, machineOrApp: knMachineOrApp, stockRegister: knStockRegister },
+  ml: { common: mlCommon, about: mlAbout, choose: mlChoose, voice: mlVoice, gst: mlGst, stock: mlStock, phoneBill: mlPhoneBill, noGstBill: mlNoGstBill, whatsappBill: mlWhatsappBill, machineOrApp: mlMachineOrApp, stockRegister: mlStockRegister },
+  mr: { common: mrCommon, about: mrAbout, choose: mrChoose, voice: mrVoice, gst: mrGst, stock: mrStock, phoneBill: mrPhoneBill, noGstBill: mrNoGstBill, whatsappBill: mrWhatsappBill, machineOrApp: mrMachineOrApp, stockRegister: mrStockRegister },
+  or: { common: orCommon, about: orAbout, choose: orChoose, voice: orVoice, gst: orGst, stock: orStock, phoneBill: orPhoneBill, noGstBill: orNoGstBill, whatsappBill: orWhatsappBill, machineOrApp: orMachineOrApp, stockRegister: orStockRegister },
+  pa: { common: paCommon, about: paAbout, choose: paChoose, voice: paVoice, gst: paGst, stock: paStock, phoneBill: paPhoneBill, noGstBill: paNoGstBill, whatsappBill: paWhatsappBill, machineOrApp: paMachineOrApp, stockRegister: paStockRegister },
+  ta: { common: taCommon, about: taAbout, choose: taChoose, voice: taVoice, gst: taGst, stock: taStock, phoneBill: taPhoneBill, noGstBill: taNoGstBill, whatsappBill: taWhatsappBill, machineOrApp: taMachineOrApp, stockRegister: taStockRegister },
+  te: { common: teCommon, about: teAbout, choose: teChoose, voice: teVoice, gst: teGst, stock: teStock, phoneBill: tePhoneBill, noGstBill: teNoGstBill, whatsappBill: teWhatsappBill, machineOrApp: teMachineOrApp, stockRegister: teStockRegister },
 } as unknown as Record<TranslatedLocale, LocaleGuides>;
