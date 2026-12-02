@@ -1,0 +1,49 @@
+/* The free GST bill maker. The form follows the site's dark theme; the bill itself is paper. */
+.gbt-section { margin: 0 0 clamp(48px, 6vw, 72px); }
+.gbt { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 28px; align-items: start; }
+.gbt-form { display: grid; gap: 18px; min-width: 0; }
+.gbt-group { margin: 0; padding: 18px 20px 20px; border: 1px solid var(--story-rule, rgba(255, 255, 255, .12)); border-radius: 16px; display: grid; gap: 12px; min-width: 0; }
+.gbt-group legend { padding: 0 8px; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--story-muted, #a8a29a); }
+.gbt-group label { display: grid; gap: 6px; font-size: 13px; color: var(--story-muted, #a8a29a); min-width: 0; }
+.gbt input:not([type='radio']):not([type='checkbox']), .gbt select, .gbt textarea { width: 100%; min-height: 44px; padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, .16); background: rgba(255, 255, 255, .04); color: var(--story-paper, #f5efe6); font: inherit; font-size: 15px; box-sizing: border-box; }
+.gbt textarea { resize: vertical; }
+.gbt select option { color: #17120e; }
+.gbt input:focus-visible, .gbt select:focus-visible, .gbt textarea:focus-visible, .gbt button:focus-visible { outline: 2px solid var(--story-accent, #ff934b); outline-offset: 2px; }
+.gbt-group label.gbt-check { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 15px; color: var(--story-paper, #f5efe6); cursor: pointer; }
+.gbt-check input { width: 18px; height: 18px; accent-color: var(--story-accent, #ff934b); flex: 0 0 auto; }
+.gbt-pair { grid-template-columns: 1fr 1fr; }
+.gbt-wide { grid-column: 1 / -1; }
+.gbt-warn { color: #ffb37d; font-size: 12px; }
+.gbt-item { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; padding-bottom: 14px; border-bottom: 1px dashed rgba(255, 255, 255, .12); }
+.gbt-item .gbt-desc { grid-column: 1 / -1; }
+.gbt button { min-height: 44px; padding: 10px 16px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .22); background: transparent; color: var(--story-paper, #f5efe6); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+.gbt button:hover { border-color: var(--story-accent, #ff934b); }
+.gbt .gbt-primary { background: var(--story-accent, #ff934b); border-color: var(--story-accent, #ff934b); color: #17120e; }
+.gbt .gbt-remove { grid-column: 1 / -1; justify-self: start; min-height: 36px; padding: 6px 14px; font-weight: 500; color: var(--story-muted, #a8a29a); }
+.gbt .gbt-add { justify-self: start; }
+.gbt-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.gbt-note { margin: 0; font-size: 13px; line-height: 1.6; color: var(--story-muted, #a8a29a); }
+.gbt-preview { position: sticky; top: 96px; min-width: 0; overflow-x: auto; }
+.gbt-sheet { background: #fff; color: #111; padding: 24px; border-radius: 6px; font: 13px/1.5 Arial, Helvetica, sans-serif; min-width: 460px; }
+.gbt-sheet h2 { margin: 0 0 14px; text-align: center; font: 700 18px Arial, Helvetica, sans-serif; letter-spacing: .04em; text-transform: uppercase; color: #111; }
+.gbt-sheet table { width: 100%; border-collapse: collapse; margin: 0 0 12px; }
+.gbt-sheet th, .gbt-sheet td { border: 1px solid #888; padding: 6px 8px; text-align: left; vertical-align: top; font-size: 12.5px; color: #111; word-break: break-word; }
+.gbt-sheet th { background: #f0f0f0; font-weight: 700; word-break: normal; }
+.gbt-sheet .gbt-num { text-align: right; white-space: nowrap; }
+.gbt-sheet-parties td { width: 50%; }
+.gbt-sheet-totals { width: 55% !important; margin-left: auto !important; }
+.gbt-sheet p { margin: 8px 0 0 !important; font-size: 12.5px; color: #111; }
+.gbt-sheet .gbt-sign { margin-top: 28px !important; text-align: right; }
+
+@media (max-width: 900px) {
+  .gbt { grid-template-columns: 1fr; }
+  .gbt-preview { position: static; }
+  .gbt-item { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media print {
+  body * { visibility: hidden !important; }
+  #gbt-bill, #gbt-bill * { visibility: visible !important; }
+  #gbt-bill { position: absolute; left: 0; top: 0; width: 100%; min-width: 0; padding: 0; border-radius: 0; }
+  .gd::before { display: none !important; }
+}

@@ -8,6 +8,7 @@ import '../styles/guides.css';
 import '../styles/guide-links.css';
 import '../styles/compare.css';
 import '../styles/shops.css';
+import '../styles/tools.css';
 
 const shopDisplay = DM_Sans({ subsets: ['latin'], display: 'swap', variable: '--font-dm-sans' });
 const inter = Inter({ subsets: ['latin'], display: 'swap', variable: '--font-inter' });

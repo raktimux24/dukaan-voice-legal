@@ -29,7 +29,7 @@ export default function PhoneBillGuide() {
         <h2>What you need before the first bill</h2>
         <div className="guide-table"><table><caption>The four things to have ready</caption><thead><tr><th scope="col">You need</th><th scope="col">Why</th></tr></thead><tbody>
           <tr><th scope="row">An Android phone or an iPhone</th><td>Samaan Bol runs on both. The same shop also opens in a browser on a laptop.</td></tr>
-          <tr><th scope="row">Your product list</th><td>Each product needs a name, a selling price and a unit, such as piece, kilogram or metre. A bill is built from saved products.</td></tr>
+          <tr><th scope="row">Your product list</th><td>Each product needs a name, a selling price and a unit, such as piece, kilogram or litre. A bill is built from saved products.</td></tr>
           <tr><th scope="row">An internet connection</th><td>Needed to set up the shop, for voice billing and for udhaar.</td></tr>
           <tr><th scope="row">Your shop’s UPI ID</th><td>Optional. With it, checkout can show a UPI QR for the exact bill amount.</td></tr>
         </tbody></table></div>
@@ -48,7 +48,7 @@ export default function PhoneBillGuide() {
         <ol className="step-list">
           <li><strong>Download the app and create your shop.</strong> Samaan Bol is free to download from Google Play and the App Store. Choose your shop type when you set up. There are eight, from general stores to service shops.</li>
           <li><strong>Save the products you sell.</strong> Enter the name, selling price and unit, and the stock you have today. Start with the twenty items you sell most. If you already keep a list, import it from Excel or CSV and review the rows before confirming.</li>
-          <li><strong>Start a sale and add the items.</strong> Speak them, search for them or scan them. Set the quantity for each: 2 kg, 3 pieces, 1.5 metres.</li>
+          <li><strong>Start a sale and add the items.</strong> Speak them, search for them or scan them. Set the quantity for each: 2 kg, 3 pieces, 1.5 litres.</li>
           <li><strong>Check the bill.</strong> Read the product, quantity, unit and price on every line. Fix a wrong line now. It is harder to correct after the customer has left.</li>
           <li><strong>Choose how the customer paid.</strong> Pick cash, UPI or udhaar, or split the bill between them. For UPI, show the QR and confirm on your own phone that the money arrived. Udhaar is a Premium feature and needs the customer’s name.</li>
           <li><strong>Complete the sale once, then share the bill.</strong> The bill gets its number, the stock of each item goes down, and the sale joins today’s totals. Send the bill on WhatsApp if the customer wants it.</li>

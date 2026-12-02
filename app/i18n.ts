@@ -62,7 +62,7 @@ export function pathLanguageAlternates(path: string, absoluteUrl: (path: string)
   );
 }
 
-/** The same map for a page published only in some languages, such as the shop-type pages (English and Hindi). */
+/** The same map for a page published only in some languages, such as a guide that is not yet translated everywhere. */
 export function pathLanguageAlternatesFor(path: string, codes: readonly Locale[], absoluteUrl: (path: string) => string = (value) => value) {
   return locales.filter((locale) => codes.includes(locale.code)).reduce<Record<string, string>>(
     (acc, locale) => {

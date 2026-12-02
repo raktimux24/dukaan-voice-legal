@@ -5,6 +5,7 @@ import { guideLanguageAlternates, guideLocaleCodes, guides } from './content/gui
 import { compareModified, comparePath, comparisons, hub as compareHub } from './content/comparisons';
 import { shopHref, shopHubPath, shopLocales, shopPagesUpdated, shopSlugs, voicePagePath } from './content/shopPages/slugs';
 import { pathLanguageAlternatesFor } from './i18n';
+import { gstBillToolPath, gstBillToolUpdated } from './content/tools';
 
 const pages: Array<{ page: PageKind; changeFrequency: 'weekly' | 'monthly'; priority: number }> = [
   { page: 'home', changeFrequency: 'weekly', priority: 1 },
@@ -60,7 +61,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         },
       })),
     ),
-    // The voice page, the shop-types hub and the eight shop-type pages: English and Hindi only.
+    // The voice page, the shop-types hub and the eight shop-type pages, in the languages they are published in.
     ...[{ path: voicePagePath, priority: 0.8 }, { path: shopHubPath, priority: 0.7 }, ...shopSlugs.map((slug) => ({ path: `${shopHubPath}/${slug}`, priority: 0.7 }))].flatMap(({ path, priority }) =>
       shopLocales.map((locale) => ({
         url: absoluteUrl(shopHref(locale, path)),
@@ -76,6 +77,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency,
       priority,
     })),
+    // The free GST bill maker: English only.
+    { url: absoluteUrl(gstBillToolPath), lastModified: day(gstBillToolUpdated), changeFrequency: 'monthly' as const, priority: 0.7 },
     // Comparison pages: English only, so no language alternates.
     ...[compareHub.path, ...comparisons.map(({ slug }) => comparePath(slug))].map((path) => ({
       url: absoluteUrl(path),

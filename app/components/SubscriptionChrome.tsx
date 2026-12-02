@@ -41,9 +41,6 @@ export function SubscriptionNav({ locale = defaultLocale, page, showLanguageSwit
               <a href={`${home}#features`}>{t.nav.features}</a>
             </li>
             <li>
-              <Link href={webHref}>{t.nav.webApp ?? 'Web app'}</Link>
-            </li>
-            <li>
               <Link href={pricingHref}>{t.nav.pricing}</Link>
             </li>
             {hasShopPages(locale) ? <li><Link href={shopHref(locale, shopHubPath)}>{shopNavLabels[locale].shops}</Link></li> : null}
@@ -130,6 +127,7 @@ export function SubscriptionFooter({ locale = defaultLocale, page }: ChromeProps
               <li><Link href={localHref(locale, '/about')}>{guideLabels[locale]?.about ?? 'About'}</Link></li>
               <li><Link href={localHref(locale, '/guides')}>{guideLabels[locale]?.guides ?? 'Guides'}</Link></li>
               {locale === defaultLocale ? <li><Link href="/compare">Compare</Link></li> : null}
+              {locale === defaultLocale ? <li><Link href="/tools/gst-bill-format">GST bill format</Link></li> : null}
               <li>
                 <Link href={contactHref}>{t.footer.contact}</Link>
               </li>

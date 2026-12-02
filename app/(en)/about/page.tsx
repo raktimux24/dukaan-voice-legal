@@ -61,7 +61,7 @@ export default function AboutPage() {
         <section className="gd-row">
           <h2>Where we are</h2>
           <div className="gd-body">
-            <p>Samaan Bol is made by <a href={company.url} rel="noopener">{company.name}</a> in Bengaluru, India.</p>
+            <p>Samaan Bol is made by <a href={company.url} rel="noopener">{company.name}</a>, a design-led website and growth studio in Bengaluru that works across India and the US. Samaan Bol is its own product.</p>
             <p>Phone: <a href={`tel:${supportPhone.tel}`}>{supportPhone.display}</a> · <Link href="/contact">Contact support</Link></p>
             <p className="gd-follow">Follow Samaan Bol:</p>
             <div dangerouslySetInnerHTML={{ __html: socialButtonsHtml() }} />

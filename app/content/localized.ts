@@ -231,9 +231,11 @@ function adaptHome(html: string, locale: Locale) {
     .replace(/<h4>/g, '<h2>').replace(/<\/h4>/g, '</h2>')
     .replace(/(<div class="footer-col">\s*)<h2>([^<]*)<\/h2>/g, '$1<p class="footer-heading">$2</p>')
     .replace(/(<div class="footer-brand">[\s\S]*?<\/p>)/, `$1${socialButtonsHtml()}`)
+    // The header no longer links to the web app section; the footer still does.
+    .replace(/(<ul class="nav-links">[\s\S]*?)\s*<li><a href="[^"]*#web">[^<]*<\/a><\/li>/, '$1')
     // Guides and About sit in the header before the shop button, and lead the footer's Company column.
     .replace(/(<ul class="nav-links">[\s\S]*?)(<li><a href="[^"]*" class="nav-cta")/, `$1${guideNavItems(locale)}$2`)
-    .replace(/(<div class="footer-col">\s*<p class="footer-heading">[^<]*<\/p>\s*<ul>\s*)(<li><a href="[^"]*\/contact")/, `$1${guideNavItems(locale, true)}${locale === defaultLocale ? '<li><a href="/compare">Compare</a></li>' : ''}$2`)
+    .replace(/(<div class="footer-col">\s*<p class="footer-heading">[^<]*<\/p>\s*<ul>\s*)(<li><a href="[^"]*\/contact")/, `$1${guideNavItems(locale, true)}${locale === defaultLocale ? '<li><a href="/compare">Compare</a></li><li><a href="/tools/gst-bill-format">GST bill format</a></li>' : ''}$2`)
     // The shop-types hub and the voice page join the footer's Product column, before Pricing.
     .replace(/(<footer>[\s\S]*?)(<li><a href="[^"]*\/pricing")/, (_match, before, pricing) => `${before}${shopFooterItems(locale)}${pricing}`);
 
