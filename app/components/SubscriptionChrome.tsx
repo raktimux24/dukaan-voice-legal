@@ -41,9 +41,6 @@ export function SubscriptionNav({ locale = defaultLocale, page, showLanguageSwit
               <a href={`${home}#features`}>{t.nav.features}</a>
             </li>
             <li>
-              <Link href={webHref}>{t.nav.webApp ?? 'Web app'}</Link>
-            </li>
-            <li>
               <Link href={pricingHref}>{t.nav.pricing}</Link>
             </li>
             {hasShopPages(locale) ? <li><Link href={shopHref(locale, shopHubPath)}>{shopNavLabels[locale].shops}</Link></li> : null}

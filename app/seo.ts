@@ -7,7 +7,12 @@ export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://samaanbol.sp
 export const appStoreUrl = 'https://apps.apple.com/in/app/samaan-bol/id6759739444';
 export const playStoreUrl = 'https://play.google.com/store/apps/details?id=com.samaan.bol';
 /** The company that makes Samaan Bol. */
-export const company = { name: 'Karao Digital', url: 'https://karaodigital.com' };
+export const company = {
+  name: 'Karao Digital',
+  url: 'https://karaodigital.com',
+  /** In the words of karaodigital.com, read on 2 December 2026. */
+  description: 'Karao Digital is a design-led website and growth studio in Bengaluru, working across India and the US.',
+};
 /** Every guide is credited to the company, never to the product or a person. */
 export const guideAuthor = { '@type': 'Organization', name: company.name, url: company.url } as const;
 /** Samaan Bol's own public profiles, shown in the footer and listed as sameAs. */
@@ -20,13 +25,6 @@ export const socialProfiles = [
 export const supportEmailAddress = 'samaan-bol@outlook.com';
 /** Support phone line, as shown to people and as a tel: target. */
 export const supportPhone = { display: '+91 88678 68882', tel: '+918867868882' };
-export const businessAddress = {
-  street: '3/1, 1st Main, Mahadevpura, Outer Ring Road',
-  locality: 'Bengaluru',
-  region: 'Karnataka',
-  postalCode: '560048',
-};
-
 export const seoKeywords = [
   'voice billing app for shops',
   'shop billing app India',
@@ -156,26 +154,16 @@ export const organizationSchema = {
   logo: absoluteUrl('/logo1.svg'),
   image: absoluteUrl('/opengraph-image'),
   description: 'Samaan Bol makes a voice billing, stock and customer dues app for small shops in India.',
-  email: supportEmailAddress,
   telephone: supportPhone.tel,
-  address: {
-    '@type': 'PostalAddress',
-    streetAddress: businessAddress.street,
-    addressLocality: businessAddress.locality,
-    postalCode: businessAddress.postalCode,
-    addressRegion: businessAddress.region,
-    addressCountry: 'IN',
-  },
   contactPoint: {
     '@type': 'ContactPoint',
     contactType: 'customer support',
-    email: supportEmailAddress,
     telephone: supportPhone.tel,
     url: absoluteUrl('/contact'),
     areaServed: 'IN',
   },
   areaServed: { '@type': 'Country', name: 'India' },
-  parentOrganization: { '@type': 'Organization', name: company.name, url: company.url },
+  parentOrganization: { '@type': 'Organization', name: company.name, url: company.url, description: company.description },
   sameAs: [...socialProfiles.map((profile) => profile.url), appStoreUrl, playStoreUrl],
 };
 
